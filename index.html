@@ -2412,6 +2412,7 @@
       },
       ar: {
         langBtn: 'EN',
+        installBtn: 'تثبيت التطبيق',
         navCalc: 'الحاسبة',
         navTable: 'الجدول',
         navSplit: 'Split-Range',
@@ -2718,6 +2719,7 @@
       document.getElementById('icon-moon').classList.toggle('hidden', state.theme === 'dark');
 
       setText('btn-lang-toggle', t.langBtn);
+      setText('installBtn', t.installBtn);
       setText('nav-label-calc', t.navCalc);
       setText('nav-label-table', t.navTable);
       setText('nav-label-split', t.navSplit);
@@ -3915,7 +3917,44 @@
   </script>
 
 
-  
+  <script>
+    (function () {
+      const tabs = ['calc', 'table', 'split'];
+      let startX = 0;
+      let startY = 0;
+      let ignoreSwipe = false;
+
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        // تجاهل السحب لو المستخدم بيحرك السلايدر أو منحنى الـ Split-Range أو بيكتب في خانة
+        ignoreSwipe = !!e.target.closest('input, select, textarea, #sr-curve-svg, .sr-slider');
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (ignoreSwipe || e.changedTouches.length !== 1) return;
+
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+
+        // التأكد إنها سحبة أفقية واضحة (أكتر من 60px ومش سكرول لفوق وتحت)
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+
+        const currentIndex = tabs.indexOf(state.activeTab);
+        if (currentIndex === -1) return;
+
+        // عكس اتجاه السحب تلقائياً لو اللغة عربي (RTL)
+        const isRTL = document.documentElement.dir === 'rtl';
+        const goNext = isRTL ? (dx > 0) : (dx < 0);
+
+        const nextIndex = goNext ? currentIndex + 1 : currentIndex - 1;
+        if (nextIndex >= 0 && nextIndex < tabs.length) {
+          switchTab(tabs[nextIndex]);
+        }
+      }, { passive: true });
+    })();
+  </script>
  
   
 </body>
