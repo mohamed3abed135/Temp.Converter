@@ -239,7 +239,9 @@
     }
     .hdr-btn:active { transform: scale(0.95); }
     .hdr-btn.icon-only { width: 34px; padding: 0; }
-
+<button id="installBtn" style="display: none; width: 100%; padding: 12px; margin: 10px 0; background: #161b22; color: #c9d1d9; border: 1px solid #30363d; border-radius: 8px; font-size: 16px; cursor: pointer;">
+  Install app
+</button>
     /* ==========================================================================
        5. MAIN CONTAINER & CARDS
        ========================================================================== */
@@ -3871,5 +3873,33 @@
     navigator.serviceWorker.register('./sw.js');
   }
 </script>
+  <script>
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+
+  // إظهار الزرار لما المتصفح يجهز التثبيت
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'block';
+  });
+
+  // تشغيل نافذة التثبيت عند الضغط على الزرار
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      installBtn.style.display = 'none';
+    }
+    deferredPrompt = null;
+  });
+
+  // إخفاء الزرار تلقائياً بعد إتمام التثبيت
+  window.addEventListener('appinstalled', () => {
+    installBtn.style.display = 'none';
+  });
+</script>
+  
 </body>
 </html>
