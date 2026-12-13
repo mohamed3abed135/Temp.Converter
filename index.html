@@ -1334,6 +1334,11 @@
          ====================================================================== -->
     <section id="view-calc" class="stack">
 
+<button id="installBtn" style="display: block; width: 100%; padding: 12px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-main); border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer;">
+        Install app
+      </button>
+
+      
       <!-- 3-Column Compact Sensor Selector -->
       <div class="sensor-grid" role="tablist" aria-label="Sensor Type">
         <button type="button" data-sensor="K" class="sensor-btn active-K">
@@ -3870,11 +3875,44 @@
 
     window.onload = initApp;
   </script>
+
+
+  
   <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      installBtn.style.display = 'none';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installBtn.style.display = 'none';
+        }
+        deferredPrompt = null;
+      } else {
+        alert('لتثبيت التطبيق: اضغط على الثلاث نقاط (⋮) في أعلى المتصفح ثم اختر "Install app" أو "Add to Home screen".');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.style.display = 'none';
+    });
+  </script>
 
 
   
