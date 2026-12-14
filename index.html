@@ -1208,13 +1208,13 @@
               </div>
 
               <div class="wiring-segmented" role="tablist" aria-label="Pt100 Wiring Mode">
-                <button type="button" data-wiring="2W" class="wiring-btn active">2-Wire</button>
-                <button type="button" data-wiring="3W" class="wiring-btn">3-Wire</button>
+                <button type="button" data-wiring="2W" class="wiring-btn">2-Wire</button>
+                <button type="button" data-wiring="3W" class="wiring-btn active">3-Wire</button>
                 <button type="button" data-wiring="4W" class="wiring-btn">4-Wire</button>
               </div>
 
               <!-- 2-Wire Controls -->
-              <div id="rtd-2w-body">
+              <div id="rtd-2w-body" class="hidden">
                 <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
                   <span id="rtd-2w-label" class="input-label" style="font-size:11.5px;">Total Loop Lead Resistance (R_lead)</span>
                   <span class="range-hint num-ltr">Ω</span>
@@ -1234,7 +1234,7 @@
               </div>
 
               <!-- 3-Wire Controls -->
-              <div id="rtd-3w-body" class="hidden">
+              <div id="rtd-3w-body">
                 <div class="wiring-status-box" style="margin-bottom:8px;">
                   <span>✓</span>
                   <span id="rtd-3w-status">Balanced 3-Wire: Equal lead resistance auto-cancelled</span>
@@ -1331,11 +1331,11 @@
                   </div>
                 </div>
                 <div class="wiring-segmented" style="margin-bottom:8px;">
-                  <button type="button" data-wiring="2W" class="wiring-btn active">2-Wire</button>
-                  <button type="button" data-wiring="3W" class="wiring-btn">3-Wire</button>
+                  <button type="button" data-wiring="2W" class="wiring-btn">2-Wire</button>
+                  <button type="button" data-wiring="3W" class="wiring-btn active">3-Wire</button>
                   <button type="button" data-wiring="4W" class="wiring-btn">4-Wire</button>
                 </div>
-                <div id="tbl-rtd-lead-pill" class="pill-badge emerald num-ltr" style="width:100%; text-align:center; height:36px; display:flex; align-items:center; justify-content:center;">2-Wire • Standard Element (0.00 Ω)</div>
+                <div id="tbl-rtd-lead-pill" class="pill-badge emerald num-ltr" style="width:100%; text-align:center; height:36px; display:flex; align-items:center; justify-content:center;">3-Wire • Standard Element (0.00 Ω)</div>
 
                 <!-- Offset Editor inside Reference Table when "With Offset" is active -->
                 <div id="tbl-rtd-offset-editor" class="hidden" style="margin-top:8px;">
@@ -1563,12 +1563,12 @@
               </div>
 
               <div class="wiring-segmented" role="tablist" aria-label="RTD Wiring Mode">
-                <button type="button" data-more-wiring="2W" class="wiring-btn more-wiring-btn active">2-Wire</button>
-                <button type="button" data-more-wiring="3W" class="wiring-btn more-wiring-btn">3-Wire</button>
+                <button type="button" data-more-wiring="2W" class="wiring-btn more-wiring-btn">2-Wire</button>
+                <button type="button" data-more-wiring="3W" class="wiring-btn more-wiring-btn active">3-Wire</button>
                 <button type="button" data-more-wiring="4W" class="wiring-btn more-wiring-btn">4-Wire</button>
               </div>
 
-              <div id="more-rtd-2w-body">
+              <div id="more-rtd-2w-body" class="hidden">
                 <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
                   <span id="more-rtd-2w-label" class="input-label" style="font-size:11.5px;">Total Loop Lead Resistance (R_lead)</span>
                   <span class="range-hint num-ltr">Ω</span>
@@ -1587,7 +1587,7 @@
                 </div>
               </div>
 
-              <div id="more-rtd-3w-body" class="hidden">
+              <div id="more-rtd-3w-body">
                 <div class="wiring-status-box" style="margin-bottom:8px;">
                   <span>✓</span>
                   <span id="more-rtd-3w-status">Balanced 3-Wire: Equal lead resistance auto-cancelled</span>
@@ -2079,7 +2079,7 @@
      * 3. APPLICATION STATE & PERSISTENCE
      * ============================================================================
      */
-    const STORAGE_KEY = 'temp_converter_v10';
+    const STORAGE_KEY = 'temp_converter_v11';
     const TAB_ORDER = ['calc', 'table', 'more'];
 
     const state = {
@@ -2091,7 +2091,7 @@
       cjcEnabled: true,
       ambientUnit: 'C',
       ambientValue: 20.0,
-      rtdWiring: '2W',
+      rtdWiring: '3W',
       wireResistance: 0.0,
       rtdMismatch: 0.0,
       tableStep: 10,
@@ -2102,7 +2102,7 @@
       moreSensor: 'J',
       moreMode: 'MEAS_TO_TEMP',
       moreCjcEnabled: true,
-      moreRtdWiring: '2W',
+      moreRtdWiring: '3W',
       moreWireResistance: 0.0,
       moreRtdMismatch: 0.0,
       moreLastValidResult: null
@@ -2958,6 +2958,11 @@
           if (s === state.sensor) return;
           state.sensor = s;
           const meta = SENSOR_META[s];
+          if (!meta.isTC) {
+            state.rtdWiring = '3W';
+            elTblWireResInput.value = getEffectiveRtdOffset().toFixed(2);
+            updateWirePresetHighlight();
+          }
           elMainInput.value = state.mode === 'MEAS_TO_TEMP' ? meta.defaultMeas : meta.defaultTemp;
           savePersistedState();
           updateSensorUI();
@@ -3155,6 +3160,9 @@
           if (s === state.moreSensor) return;
           state.moreSensor = s;
           const meta = MORE_SENSOR_META[s];
+          if (!meta.isTC) {
+            state.moreRtdWiring = '3W';
+          }
           elMoreMainInput.value = state.moreMode === 'MEAS_TO_TEMP' ? meta.defaultMeas : meta.defaultTemp;
           savePersistedState();
           updateMoreUI();
