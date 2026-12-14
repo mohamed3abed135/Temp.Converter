@@ -34,8 +34,6 @@
       --accent-emerald-bg: rgba(5, 150, 105, 0.14);
       --accent-blue: #2563eb;
       --accent-blue-bg: rgba(37, 99, 235, 0.14);
-      --accent-violet: #7c3aed;
-      --accent-violet-bg: rgba(124, 58, 237, 0.14);
       --accent-rose: #e11d48;
       --accent-rose-bg: rgba(225, 29, 72, 0.12);
       --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.06);
@@ -63,8 +61,6 @@
       --accent-emerald-bg: rgba(52, 211, 153, 0.15);
       --accent-blue: #60a5fa;
       --accent-blue-bg: rgba(96, 165, 250, 0.15);
-      --accent-violet: #a78bfa;
-      --accent-violet-bg: rgba(167, 139, 250, 0.15);
       --accent-rose: #fb7185;
       --accent-rose-bg: rgba(251, 113, 133, 0.15);
       --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
@@ -243,33 +239,36 @@
     .hdr-btn.icon-only { width: 34px; padding: 0; }
 
     /* ==========================================================================
-       5. MAIN CONTAINER, SMOOTH SWIPE PAGER & CARDS
+       5. SMOOTH HARDWARE-ACCELERATED SWIPE PAGER
        ========================================================================== */
-    .main-container {
+    .pager-viewport {
       max-width: 760px;
       margin: 0 auto;
-      padding: 0;
-    }
-    .tabs-viewport {
-      width: 100%;
       overflow: hidden;
+      width: 100%;
       touch-action: pan-y;
     }
-    .tabs-track {
+    .pager-track {
       display: flex;
-      align-items: flex-start;
-      width: 100%;
+      width: 300%;
+      direction: ltr;
       will-change: transform;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .tabs-track.dragging {
+    .pager-track.dragging {
       transition: none !important;
     }
     .tab-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      min-width: 100%;
+      width: 33.333333%;
+      flex-shrink: 0;
       padding: 12px;
+      min-width: 0;
+    }
+    html[dir="rtl"] .tab-slide {
+      direction: rtl;
+    }
+    html[dir="ltr"] .tab-slide {
+      direction: ltr;
     }
     .stack {
       display: flex;
@@ -285,36 +284,22 @@
     }
 
     /* ==========================================================================
-       6. SENSOR SELECTORS & ALLOY DETAIL BAR
+       6. SENSOR SELECTORS (TAB 1/2 & TAB 3 ALL SENSORS)
        ========================================================================== */
     .sensor-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
     }
-    .more-sensor-grid-6 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-    @media (min-width: 540px) {
-      .more-sensor-grid-6 {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-      }
-    }
-    .more-sensor-grid-4 {
+    .more-sensor-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px;
     }
-    .group-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    @media (min-width: 540px) {
+      .more-sensor-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
     }
     .sensor-btn {
       height: 50px;
@@ -332,12 +317,20 @@
       transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
       overflow: hidden;
     }
+    .more-sensor-grid .sensor-btn {
+      height: 46px;
+      padding: 3px 2px;
+      border-radius: 10px;
+    }
     .sensor-btn:active { transform: scale(0.96); }
     .sensor-btn-name {
       font-size: 13px;
       font-weight: 800;
       line-height: 1.1;
       white-space: nowrap;
+    }
+    .more-sensor-grid .sensor-btn-name {
+      font-size: 11.8px;
     }
     .sensor-btn-alloy {
       font-size: 9.5px;
@@ -348,6 +341,9 @@
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .more-sensor-grid .sensor-btn-alloy {
+      font-size: 8.6px;
     }
     .sensor-btn.active-K,
     .sensor-btn.active-tc {
@@ -365,6 +361,17 @@
       background: var(--accent-blue-bg);
       border-color: var(--accent-blue);
       color: var(--accent-blue);
+    }
+    .group-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
     .sensor-detail-bar {
       padding: 7px 10px;
@@ -417,7 +424,7 @@
     }
 
     /* ==========================================================================
-       7. PRIMARY READOUT CARD (ABOVE-THE-FOLD)
+       7. PRIMARY READOUT CARD
        ========================================================================== */
     .readout-card {
       background: var(--bg-readout);
@@ -793,9 +800,6 @@
       font-weight: 800;
     }
 
-    /* ==========================================================================
-       10. BREAKDOWN DETAILS
-       ========================================================================== */
     details.breakdown-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -829,7 +833,7 @@
     .breakdown-row:last-child { border-bottom: none; }
 
     /* ==========================================================================
-       11. REFERENCE TABLE TAB
+       10. REFERENCE TABLE TAB
        ========================================================================== */
     .table-controls {
       display: flex;
@@ -962,7 +966,7 @@
     }
 
     /* ==========================================================================
-       12. FIXED BOTTOM NAVIGATION BAR (3 TABS + SMOOTH INDICATOR)
+       11. FIXED BOTTOM NAVIGATION BAR WITH SMOOTH ACTIVE INDICATOR
        ========================================================================== */
     .bottom-nav {
       position: fixed;
@@ -984,18 +988,18 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      direction: ltr;
     }
     .nav-indicator {
       position: absolute;
       top: 0;
-      inset-inline-start: 0;
-      width: 33.3333%;
-      height: 3px;
+      left: 0;
+      width: 33.333333%;
+      height: 2.5px;
       background: var(--accent-cyan);
       border-radius: 0 0 4px 4px;
       will-change: transform;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .nav-indicator.dragging {
       transition: none !important;
@@ -1012,8 +1016,7 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      position: relative;
-      transition: color 0.18s ease;
+      transition: color 0.15s ease;
     }
     .nav-btn.active {
       color: var(--accent-cyan);
@@ -1084,555 +1087,582 @@
     </div>
   </header>
 
-  <!-- Main Workspace (Horizontal Smooth Swipe Pager) -->
-  <main class="main-container">
-    <div id="tabs-viewport" class="tabs-viewport">
-      <div id="tabs-track" class="tabs-track">
+  <!-- Smooth Horizontal Swipe Pager -->
+  <main class="pager-viewport" id="pager-viewport">
+    <div class="pager-track" id="pager-track">
 
-        <!-- ==================================================================
-             SLIDE 0: CALCULATOR (Type K, Type S, Pt100)
-             ================================================================== -->
-        <div class="tab-slide" data-tab-slide="calc">
-          <section id="view-calc" class="stack">
+      <!-- ====================================================================
+           SLIDE 0: CALCULATOR (Type K, Type S, Pt100)
+           ==================================================================== -->
+      <div class="tab-slide" data-slide-idx="0">
+        <section id="view-calc" class="stack">
 
-            <!-- 3-Column Compact Sensor Selector -->
-            <div class="sensor-grid" role="tablist" aria-label="Sensor Type">
-              <button type="button" data-sensor="K" class="sensor-btn active-K">
-                <span class="sensor-btn-name ltr-clean">Type K</span>
-                <span class="sensor-btn-alloy ltr-clean">NiCr / NiAl</span>
-              </button>
-              <button type="button" data-sensor="S" class="sensor-btn">
-                <span class="sensor-btn-name ltr-clean">Type S</span>
-                <span class="sensor-btn-alloy ltr-clean">Pt-10%Rh / Pt</span>
-              </button>
-              <button type="button" data-sensor="PT100" class="sensor-btn">
-                <span class="sensor-btn-name ltr-clean">Pt100</span>
-                <span class="sensor-btn-alloy ltr-clean">Pure Platinum</span>
+          <div class="sensor-grid" role="tablist" aria-label="Sensor Type">
+            <button type="button" data-sensor="K" class="sensor-btn active-K">
+              <span class="sensor-btn-name ltr-clean">Type K</span>
+              <span class="sensor-btn-alloy ltr-clean">NiCr / NiAl</span>
+            </button>
+            <button type="button" data-sensor="S" class="sensor-btn">
+              <span class="sensor-btn-name ltr-clean">Type S</span>
+              <span class="sensor-btn-alloy ltr-clean">Pt-10%Rh / Pt</span>
+            </button>
+            <button type="button" data-sensor="PT100" class="sensor-btn">
+              <span class="sensor-btn-name ltr-clean">Pt100</span>
+              <span class="sensor-btn-alloy ltr-clean">Pure Platinum</span>
+            </button>
+          </div>
+          <div id="calc-sensor-detail" class="sensor-detail-bar">Type K • (+) Nickel-Chromium (NiCr) / (-) Nickel-Aluminum (NiAl) • -200 to 1372°C • NIST ITS-90</div>
+
+          <div class="readout-card">
+            <div class="readout-top">
+              <span id="result-subtitle" class="readout-subtitle">Compensated Temp (with CJC)</span>
+              <button type="button" id="btn-copy-result" class="copy-mini-btn">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-btn-text">Copy</span>
               </button>
             </div>
-            <div id="calc-sensor-detail" class="sensor-detail-bar">Type K • (+) Nickel-Chromium (NiCr) / (-) Nickel-Aluminum (NiAl) • -200 to 1372°C • NIST ITS-90</div>
+            <div class="readout-main-row">
+              <div id="primary-result" class="primary-value num-ltr">---</div>
+              <div id="secondary-result" class="secondary-value num-ltr">---</div>
+            </div>
+            <div id="readout-metrics" class="readout-metrics"></div>
+          </div>
 
-            <!-- Live Readout Card (Above Input for Mobile Keyboard Visibility) -->
-            <div class="readout-card">
-              <div class="readout-top">
-                <span id="result-subtitle" class="readout-subtitle">Compensated Temp (with CJC)</span>
-                <button type="button" id="btn-copy-result" class="copy-mini-btn">
-                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span id="copy-btn-text">Copy</span>
-                </button>
-              </div>
-
-              <div class="readout-main-row">
-                <div id="primary-result" class="primary-value num-ltr">---</div>
-                <div id="secondary-result" class="secondary-value num-ltr">---</div>
-              </div>
-
-              <div id="readout-metrics" class="readout-metrics"></div>
+          <div class="card">
+            <div class="segmented">
+              <button type="button" id="mode-meas-to-temp" class="seg-btn active">mV → Temp</button>
+              <button type="button" id="mode-temp-to-meas" class="seg-btn">Temp → mV</button>
             </div>
 
-            <!-- Mode Switcher & Primary Numeric Input -->
-            <div class="card">
-              <div class="segmented">
-                <button type="button" id="mode-meas-to-temp" class="seg-btn active">mV → Temp</button>
-                <button type="button" id="mode-temp-to-meas" class="seg-btn">Temp → mV</button>
-              </div>
+            <div class="input-meta-row">
+              <label for="main-input" id="main-input-label" class="input-label">Measured Sensor Voltage (mV)</label>
+              <span id="range-badge" class="range-hint num-ltr">-5.89..54.89 mV</span>
+            </div>
 
-              <div class="input-meta-row">
-                <label for="main-input" id="main-input-label" class="input-label">Measured Sensor Voltage (mV)</label>
-                <span id="range-badge" class="range-hint num-ltr">-5.89..54.89 mV</span>
-              </div>
-
-              <div class="input-row">
-                <button type="button" id="btn-sign-toggle" class="sign-btn num-ltr" aria-label="Toggle Plus Minus Sign">±</button>
-                <div class="input-wrap">
-                  <input type="number" inputmode="decimal" step="any" id="main-input" value="10.000" class="main-input num-ltr">
-                  <div class="input-suffix">
-                    <span id="main-input-unit" class="unit-tag num-ltr">mV</span>
-                    <button type="button" id="btn-clear-input" class="clear-btn" aria-label="Clear Input">✕</button>
-                  </div>
+            <div class="input-row">
+              <button type="button" id="btn-sign-toggle" class="sign-btn num-ltr" aria-label="Toggle Plus Minus Sign">±</button>
+              <div class="input-wrap">
+                <input type="number" inputmode="decimal" step="any" id="main-input" value="10.000" class="main-input num-ltr">
+                <div class="input-suffix">
+                  <span id="main-input-unit" class="unit-tag num-ltr">mV</span>
+                  <button type="button" id="btn-clear-input" class="clear-btn" aria-label="Clear Input">✕</button>
                 </div>
               </div>
+            </div>
 
-              <div class="nudge-grid">
-                <button type="button" data-delta="-1" class="nudge-btn calc-nudge num-ltr">-1</button>
-                <button type="button" data-delta="-0.1" class="nudge-btn calc-nudge num-ltr">-0.1</button>
-                <button type="button" data-delta="0.1" class="nudge-btn calc-nudge num-ltr">+0.1</button>
-                <button type="button" data-delta="1" class="nudge-btn calc-nudge num-ltr">+1</button>
+            <div class="nudge-grid">
+              <button type="button" data-delta="-1" class="nudge-btn num-ltr">-1</button>
+              <button type="button" data-delta="-0.1" class="nudge-btn num-ltr">-0.1</button>
+              <button type="button" data-delta="0.1" class="nudge-btn num-ltr">+0.1</button>
+              <button type="button" data-delta="1" class="nudge-btn num-ltr">+1</button>
+            </div>
+
+            <div id="validation-alert" class="alert-box hidden" role="alert">
+              <span>⚠</span>
+              <span id="validation-msg"></span>
+            </div>
+          </div>
+
+          <!-- Cold Junction Compensation (CJC) Panel -->
+          <div id="cjc-panel" class="card">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="dot amber"></span>
+                <span id="cjc-panel-title" class="panel-title">Cold Junction (CJC)</span>
+                <span id="cjc-live-mv" class="pill-badge num-ltr">+0.798 mV</span>
               </div>
+              <div class="mini-switch">
+                <button type="button" id="cjc-mode-on" class="mini-switch-btn active">CJC Active</button>
+                <button type="button" id="cjc-mode-off" class="mini-switch-btn">0°C Ref</button>
+              </div>
+            </div>
+            <div id="cjc-controls-body">
+              <div class="amb-row">
+                <button type="button" id="amb-minus" class="step-sq-btn num-ltr">-1°</button>
+                <input type="number" inputmode="decimal" step="0.1" id="ambient-input" value="20.0" class="amb-input num-ltr" aria-label="Ambient Temperature">
+                <button type="button" id="amb-plus" class="step-sq-btn num-ltr">+1°</button>
+                <div class="mini-switch">
+                  <button type="button" id="amb-unit-c" class="mini-switch-btn active num-ltr">°C</button>
+                  <button type="button" id="amb-unit-f" class="mini-switch-btn num-ltr">°F</button>
+                </div>
+              </div>
+              <div id="amb-presets-row" class="preset-grid"></div>
+            </div>
+          </div>
 
-              <div id="validation-alert" class="alert-box hidden" role="alert">
-                <span>⚠</span>
-                <span id="validation-msg"></span>
+          <!-- RTD Wiring Configuration Panel (Default: 3-Wire) -->
+          <div id="rtd-panel" class="card hidden">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="dot emerald"></span>
+                <span id="rtd-panel-title" class="panel-title">Wiring Configuration</span>
+              </div>
+              <span id="rtd-live-offset-pill" class="pill-badge emerald num-ltr">+0.00 Ω</span>
+            </div>
+
+            <div class="wiring-segmented" role="tablist" aria-label="Pt100 Wiring Mode">
+              <button type="button" data-wiring="2W" class="wiring-btn">2-Wire</button>
+              <button type="button" data-wiring="3W" class="wiring-btn active">3-Wire</button>
+              <button type="button" data-wiring="4W" class="wiring-btn">4-Wire</button>
+            </div>
+
+            <div id="rtd-2w-body" class="hidden">
+              <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
+                <span id="rtd-2w-label" class="input-label" style="font-size:11.5px;">Total Loop Lead Resistance (R_lead)</span>
+                <span class="range-hint num-ltr">Ω</span>
+              </div>
+              <div class="amb-row">
+                <button type="button" id="wire-minus" class="step-sq-btn num-ltr">-0.1</button>
+                <input type="number" inputmode="decimal" step="0.01" min="0" id="wire-res-input" value="0.00" class="amb-input num-ltr">
+                <button type="button" id="wire-plus" class="step-sq-btn num-ltr">+0.1</button>
+              </div>
+              <div class="preset-grid">
+                <button type="button" data-wire="0" class="preset-btn wire-pill num-ltr emerald-active">0Ω</button>
+                <button type="button" data-wire="0.2" class="preset-btn wire-pill num-ltr">0.2Ω</button>
+                <button type="button" data-wire="0.5" class="preset-btn wire-pill num-ltr">0.5Ω</button>
+                <button type="button" data-wire="1" class="preset-btn wire-pill num-ltr">1.0Ω</button>
+                <button type="button" data-wire="2" class="preset-btn wire-pill num-ltr">2.0Ω</button>
               </div>
             </div>
 
-            <!-- Cold Junction Compensation (CJC) Panel -->
-            <div id="cjc-panel" class="card">
+            <div id="rtd-3w-body">
+              <div class="wiring-status-box" style="margin-bottom:8px;">
+                <span>✓</span>
+                <span id="rtd-3w-status">Balanced 3-Wire: Equal lead resistance auto-cancelled</span>
+              </div>
+              <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
+                <span id="rtd-3w-label" class="input-label" style="font-size:11.5px;">Optional Lead Mismatch (ΔR)</span>
+                <span class="range-hint num-ltr">Ω</span>
+              </div>
+              <div class="amb-row">
+                <button type="button" id="mismatch-minus" class="step-sq-btn num-ltr">-0.1</button>
+                <input type="number" inputmode="decimal" step="0.01" id="mismatch-input" value="0.00" class="amb-input num-ltr">
+                <button type="button" id="mismatch-plus" class="step-sq-btn num-ltr">+0.1</button>
+              </div>
+            </div>
+
+            <div id="rtd-4w-body" class="hidden">
+              <div class="wiring-status-box">
+                <span>✓</span>
+                <span id="rtd-4w-status">4-Wire Kelvin: Zero lead resistance error (0.00 Ω)</span>
+              </div>
+            </div>
+          </div>
+
+          <details class="breakdown-card">
+            <summary>
+              <span id="details-summary-title">Calculation &amp; Standard Breakdown</span>
+              <span class="num-ltr" style="color:var(--accent-cyan);">▼</span>
+            </summary>
+            <div id="breakdown-container" class="breakdown-list"></div>
+          </details>
+
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           SLIDE 1: REFERENCE TABLE
+           ==================================================================== -->
+      <div class="tab-slide" data-slide-idx="1">
+        <section id="view-table" class="stack">
+
+          <div class="sensor-grid" role="tablist" aria-label="Reference Table Sensor Type">
+            <button type="button" data-sensor="K" class="sensor-btn active-K">
+              <span class="sensor-btn-name ltr-clean">Type K</span>
+              <span class="sensor-btn-alloy ltr-clean">NiCr / NiAl</span>
+            </button>
+            <button type="button" data-sensor="S" class="sensor-btn">
+              <span class="sensor-btn-name ltr-clean">Type S</span>
+              <span class="sensor-btn-alloy ltr-clean">Pt-10%Rh / Pt</span>
+            </button>
+            <button type="button" data-sensor="PT100" class="sensor-btn">
+              <span class="sensor-btn-name ltr-clean">Pt100</span>
+              <span class="sensor-btn-alloy ltr-clean">Pure Platinum</span>
+            </button>
+          </div>
+          <div id="tbl-sensor-detail" class="sensor-detail-bar">Type K • (+) Nickel-Chromium (NiCr) / (-) Nickel-Aluminum (NiAl) • -200 to 1372°C • NIST ITS-90</div>
+
+          <div class="card">
+            <div id="tbl-cjc-tc-box">
               <div class="panel-head">
                 <div class="panel-title-wrap">
                   <span class="dot amber"></span>
-                  <span id="cjc-panel-title" class="panel-title">Cold Junction (CJC)</span>
-                  <span id="cjc-live-mv" class="pill-badge num-ltr">+0.798 mV</span>
+                  <span id="tbl-cjc-title" class="panel-title">Cold Junction (CJC)</span>
                 </div>
                 <div class="mini-switch">
-                  <button type="button" id="cjc-mode-on" class="mini-switch-btn active">CJC Active</button>
-                  <button type="button" id="cjc-mode-off" class="mini-switch-btn">0°C Ref</button>
+                  <button type="button" id="tbl-ref-0c" class="mini-switch-btn active num-ltr">0°C Ref</button>
+                  <button type="button" id="tbl-ref-amb" class="mini-switch-btn num-ltr">CJC (T_amb)</button>
                 </div>
               </div>
-
-              <div id="cjc-controls-body">
-                <div class="amb-row">
-                  <button type="button" id="amb-minus" class="step-sq-btn num-ltr">-1°</button>
-                  <input type="number" inputmode="decimal" step="0.1" id="ambient-input" value="20.0" class="amb-input num-ltr" aria-label="Ambient Temperature">
-                  <button type="button" id="amb-plus" class="step-sq-btn num-ltr">+1°</button>
-                  <div class="mini-switch">
-                    <button type="button" id="amb-unit-c" class="mini-switch-btn active num-ltr">°C</button>
-                    <button type="button" id="amb-unit-f" class="mini-switch-btn num-ltr">°F</button>
-                  </div>
-                </div>
-                <div id="amb-presets-row" class="preset-grid"></div>
+              <div class="amb-row">
+                <button type="button" id="tbl-amb-minus" class="step-sq-btn num-ltr">-1°</button>
+                <input type="number" inputmode="decimal" step="0.1" id="tbl-ambient-input" value="20.0" class="amb-input num-ltr" style="max-width:96px;">
+                <button type="button" id="tbl-amb-plus" class="step-sq-btn num-ltr">+1°</button>
+                <div id="tbl-cjc-offset-pill" class="pill-badge num-ltr" style="flex:1; text-align:center; height:40px; display:flex; align-items:center; justify-content:center;">Ref: 0.000 mV (0°C)</div>
               </div>
+              <div id="tbl-amb-presets-row" class="preset-grid"></div>
             </div>
 
-            <!-- RTD Wiring Configuration Panel (Pt100: 2-Wire / 3-Wire / 4-Wire) -->
-            <div id="rtd-panel" class="card hidden">
-              <div class="panel-head">
+            <div id="tbl-cjc-rtd-box" class="hidden">
+              <div class="panel-head" style="margin-bottom:8px;">
                 <div class="panel-title-wrap">
                   <span class="dot emerald"></span>
-                  <span id="rtd-panel-title" class="panel-title">Wiring Configuration</span>
+                  <span id="tbl-rtd-title" class="panel-title">Pt100 Wiring</span>
                 </div>
-                <span id="rtd-live-offset-pill" class="pill-badge emerald num-ltr">+0.00 Ω</span>
+                <div class="mini-switch">
+                  <button type="button" id="tbl-rtd-std" class="mini-switch-btn num-ltr active">0 Ω Lead</button>
+                  <button type="button" id="tbl-rtd-off" class="mini-switch-btn num-ltr">With Offset</button>
+                </div>
               </div>
-
-              <div class="wiring-segmented" role="tablist" aria-label="Pt100 Wiring Mode">
+              <div class="wiring-segmented" style="margin-bottom:8px;">
                 <button type="button" data-wiring="2W" class="wiring-btn">2-Wire</button>
                 <button type="button" data-wiring="3W" class="wiring-btn active">3-Wire</button>
                 <button type="button" data-wiring="4W" class="wiring-btn">4-Wire</button>
               </div>
+              <div id="tbl-rtd-lead-pill" class="pill-badge emerald num-ltr" style="width:100%; text-align:center; height:36px; display:flex; align-items:center; justify-content:center;">3-Wire • Standard Element (0.00 Ω)</div>
 
-              <!-- 2-Wire Controls -->
-              <div id="rtd-2w-body" class="hidden">
+              <div id="tbl-rtd-offset-editor" class="hidden" style="margin-top:8px;">
                 <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
-                  <span id="rtd-2w-label" class="input-label" style="font-size:11.5px;">Total Loop Lead Resistance (R_lead)</span>
+                  <span id="tbl-rtd-offset-label" class="input-label" style="font-size:11.5px;">3-Wire Offset (Ω)</span>
                   <span class="range-hint num-ltr">Ω</span>
                 </div>
                 <div class="amb-row">
-                  <button type="button" id="wire-minus" class="step-sq-btn num-ltr">-0.1</button>
-                  <input type="number" inputmode="decimal" step="0.01" min="0" id="wire-res-input" value="0.00" class="amb-input num-ltr" aria-label="Lead Resistance in Ohms">
-                  <button type="button" id="wire-plus" class="step-sq-btn num-ltr">+0.1</button>
+                  <button type="button" id="tbl-wire-minus" class="step-sq-btn num-ltr">-0.1</button>
+                  <input type="number" inputmode="decimal" step="0.01" id="tbl-wire-res-input" value="0.00" class="amb-input num-ltr">
+                  <button type="button" id="tbl-wire-plus" class="step-sq-btn num-ltr">+0.1</button>
                 </div>
                 <div class="preset-grid">
-                  <button type="button" data-wire="0" class="preset-btn wire-pill num-ltr emerald-active">0Ω</button>
-                  <button type="button" data-wire="0.2" class="preset-btn wire-pill num-ltr">0.2Ω</button>
-                  <button type="button" data-wire="0.5" class="preset-btn wire-pill num-ltr">0.5Ω</button>
-                  <button type="button" data-wire="1" class="preset-btn wire-pill num-ltr">1.0Ω</button>
-                  <button type="button" data-wire="2" class="preset-btn wire-pill num-ltr">2.0Ω</button>
-                </div>
-              </div>
-
-              <!-- 3-Wire Controls -->
-              <div id="rtd-3w-body">
-                <div class="wiring-status-box" style="margin-bottom:8px;">
-                  <span>✓</span>
-                  <span id="rtd-3w-status">Balanced 3-Wire: Equal lead resistance auto-cancelled</span>
-                </div>
-                <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
-                  <span id="rtd-3w-label" class="input-label" style="font-size:11.5px;">Optional Lead Mismatch (ΔR)</span>
-                  <span class="range-hint num-ltr">Ω</span>
-                </div>
-                <div class="amb-row">
-                  <button type="button" id="mismatch-minus" class="step-sq-btn num-ltr">-0.1</button>
-                  <input type="number" inputmode="decimal" step="0.01" id="mismatch-input" value="0.00" class="amb-input num-ltr" aria-label="3-Wire Lead Mismatch in Ohms">
-                  <button type="button" id="mismatch-plus" class="step-sq-btn num-ltr">+0.1</button>
-                </div>
-              </div>
-
-              <!-- 4-Wire Controls -->
-              <div id="rtd-4w-body" class="hidden">
-                <div class="wiring-status-box">
-                  <span>✓</span>
-                  <span id="rtd-4w-status">4-Wire Kelvin: Zero lead resistance error (0.00 Ω)</span>
+                  <button type="button" data-tbl-wire="0" class="preset-btn tbl-wire-pill num-ltr emerald-active">0Ω</button>
+                  <button type="button" data-tbl-wire="0.2" class="preset-btn tbl-wire-pill num-ltr">0.2Ω</button>
+                  <button type="button" data-tbl-wire="0.5" class="preset-btn tbl-wire-pill num-ltr">0.5Ω</button>
+                  <button type="button" data-tbl-wire="1" class="preset-btn tbl-wire-pill num-ltr">1.0Ω</button>
+                  <button type="button" data-tbl-wire="2" class="preset-btn tbl-wire-pill num-ltr">2.0Ω</button>
                 </div>
               </div>
             </div>
+          </div>
 
-            <!-- Collapsible Formula Breakdown -->
-            <details class="breakdown-card">
-              <summary>
-                <span id="details-summary-title">Calculation &amp; Standard Breakdown</span>
-                <span class="num-ltr" style="color:var(--accent-cyan);">▼</span>
-              </summary>
-              <div id="breakdown-container" class="breakdown-list"></div>
-            </details>
-
-          </section>
-        </div>
-
-        <!-- ==================================================================
-             SLIDE 1: REFERENCE TABLE
-             ================================================================== -->
-        <div class="tab-slide" data-tab-slide="table">
-          <section id="view-table" class="stack">
-
-            <!-- Synchronized 3-Column Sensor Selector -->
-            <div class="sensor-grid" role="tablist" aria-label="Reference Table Sensor Type">
-              <button type="button" data-sensor="K" class="sensor-btn active-K">
-                <span class="sensor-btn-name ltr-clean">Type K</span>
-                <span class="sensor-btn-alloy ltr-clean">NiCr / NiAl</span>
-              </button>
-              <button type="button" data-sensor="S" class="sensor-btn">
-                <span class="sensor-btn-name ltr-clean">Type S</span>
-                <span class="sensor-btn-alloy ltr-clean">Pt-10%Rh / Pt</span>
-              </button>
-              <button type="button" data-sensor="PT100" class="sensor-btn">
-                <span class="sensor-btn-name ltr-clean">Pt100</span>
-                <span class="sensor-btn-alloy ltr-clean">Pure Platinum</span>
-              </button>
-            </div>
-            <div id="tbl-sensor-detail" class="sensor-detail-bar">Type K • (+) Nickel-Chromium (NiCr) / (-) Nickel-Aluminum (NiAl) • -200 to 1372°C • NIST ITS-90</div>
-
-            <!-- Always-Visible Cold Junction (CJC) / RTD Wiring Panel -->
-            <div class="card">
-              <!-- Thermocouple CJC Controls -->
-              <div id="tbl-cjc-tc-box">
-                <div class="panel-head">
-                  <div class="panel-title-wrap">
-                    <span class="dot amber"></span>
-                    <span id="tbl-cjc-title" class="panel-title">Cold Junction (CJC)</span>
-                  </div>
-                  <div class="mini-switch">
-                    <button type="button" id="tbl-ref-0c" class="mini-switch-btn active num-ltr">0°C Ref</button>
-                    <button type="button" id="tbl-ref-amb" class="mini-switch-btn num-ltr">CJC (T_amb)</button>
-                  </div>
-                </div>
-
-                <div class="amb-row">
-                  <button type="button" id="tbl-amb-minus" class="step-sq-btn num-ltr">-1°</button>
-                  <input type="number" inputmode="decimal" step="0.1" id="tbl-ambient-input" value="20.0" class="amb-input num-ltr" style="max-width:96px;" aria-label="Table Ambient Temperature">
-                  <button type="button" id="tbl-amb-plus" class="step-sq-btn num-ltr">+1°</button>
-                  <div id="tbl-cjc-offset-pill" class="pill-badge num-ltr" style="flex:1; text-align:center; height:40px; display:flex; align-items:center; justify-content:center;">Ref: 0.000 mV (0°C)</div>
-                </div>
-                <div id="tbl-amb-presets-row" class="preset-grid"></div>
+          <div class="card">
+            <div class="table-controls">
+              <div class="step-bar">
+                <button type="button" data-step="1" class="step-chip num-ltr">1°</button>
+                <button type="button" data-step="5" class="step-chip num-ltr">5°</button>
+                <button type="button" data-step="10" class="step-chip active num-ltr">10°</button>
+                <button type="button" data-step="25" class="step-chip num-ltr">25°</button>
+                <button type="button" data-step="50" class="step-chip num-ltr">50°</button>
               </div>
-
-              <!-- RTD Wiring Controls in Reference Table -->
-              <div id="tbl-cjc-rtd-box" class="hidden">
-                <div class="panel-head" style="margin-bottom:8px;">
-                  <div class="panel-title-wrap">
-                    <span class="dot emerald"></span>
-                    <span id="tbl-rtd-title" class="panel-title">Pt100 Wiring</span>
-                  </div>
-                  <div class="mini-switch">
-                    <button type="button" id="tbl-rtd-std" class="mini-switch-btn num-ltr active">0 Ω Lead</button>
-                    <button type="button" id="tbl-rtd-off" class="mini-switch-btn num-ltr">With Offset</button>
-                  </div>
-                </div>
-                <div class="wiring-segmented" style="margin-bottom:8px;">
-                  <button type="button" data-wiring="2W" class="wiring-btn">2-Wire</button>
-                  <button type="button" data-wiring="3W" class="wiring-btn active">3-Wire</button>
-                  <button type="button" data-wiring="4W" class="wiring-btn">4-Wire</button>
-                </div>
-                <div id="tbl-rtd-lead-pill" class="pill-badge emerald num-ltr" style="width:100%; text-align:center; height:36px; display:flex; align-items:center; justify-content:center;">3-Wire • Standard Element (0.00 Ω)</div>
-
-                <!-- Offset Editor inside Reference Table when "With Offset" is active -->
-                <div id="tbl-rtd-offset-editor" class="hidden" style="margin-top:8px;">
-                  <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
-                    <span id="tbl-rtd-offset-label" class="input-label" style="font-size:11.5px;">Lead Offset (R_offset)</span>
-                    <span class="range-hint num-ltr">Ω</span>
-                  </div>
-                  <div class="amb-row">
-                    <button type="button" id="tbl-wire-minus" class="step-sq-btn num-ltr">-0.1</button>
-                    <input type="number" inputmode="decimal" step="0.01" id="tbl-wire-res-input" value="0.00" class="amb-input num-ltr" aria-label="Table RTD Offset in Ohms">
-                    <button type="button" id="tbl-wire-plus" class="step-sq-btn num-ltr">+0.1</button>
-                  </div>
-                  <div class="preset-grid">
-                    <button type="button" data-tbl-wire="0" class="preset-btn tbl-wire-pill num-ltr emerald-active">0Ω</button>
-                    <button type="button" data-tbl-wire="0.2" class="preset-btn tbl-wire-pill num-ltr">0.2Ω</button>
-                    <button type="button" data-tbl-wire="0.5" class="preset-btn tbl-wire-pill num-ltr">0.5Ω</button>
-                    <button type="button" data-tbl-wire="1" class="preset-btn tbl-wire-pill num-ltr">1.0Ω</button>
-                    <button type="button" data-tbl-wire="2" class="preset-btn tbl-wire-pill num-ltr">2.0Ω</button>
-                  </div>
-                </div>
+              <div class="search-wrap">
+                <input type="text" inputmode="decimal" id="table-search" placeholder="Search Temp or mV / Ω..." class="search-input">
+                <button type="button" id="btn-clear-search" class="search-clear hidden" aria-label="Clear Search">✕</button>
               </div>
             </div>
+          </div>
 
-            <!-- Step Selector & Quick Search -->
-            <div class="card">
-              <div class="table-controls">
-                <div class="step-bar">
-                  <button type="button" data-step="1" class="step-chip num-ltr">1°</button>
-                  <button type="button" data-step="5" class="step-chip num-ltr">5°</button>
-                  <button type="button" data-step="10" class="step-chip active num-ltr">10°</button>
-                  <button type="button" data-step="25" class="step-chip num-ltr">25°</button>
-                  <button type="button" data-step="50" class="step-chip num-ltr">50°</button>
-                </div>
-
-                <div class="search-wrap">
-                  <input type="text" inputmode="decimal" id="table-search" placeholder="Search Temp or mV / Ω..." class="search-input">
-                  <button type="button" id="btn-clear-search" class="search-clear hidden" aria-label="Clear Search">✕</button>
-                </div>
-              </div>
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th>°C</th>
+                    <th>°F</th>
+                    <th id="th-tbl-sig">mV (vs 0°C)</th>
+                    <th id="th-tbl-act" class="center">Load</th>
+                  </tr>
+                </thead>
+                <tbody id="reference-tbody"></tbody>
+              </table>
             </div>
-
-            <!-- Lookup Table -->
-            <div class="table-card">
-              <div class="table-scroll">
-                <table class="ref-table">
-                  <thead>
-                    <tr>
-                      <th>°C</th>
-                      <th>°F</th>
-                      <th id="th-tbl-sig">mV (vs 0°C)</th>
-                      <th id="th-tbl-act" class="center">Load</th>
-                    </tr>
-                  </thead>
-                  <tbody id="reference-tbody"></tbody>
-                </table>
-              </div>
-              <div class="table-footer">
-                <span id="tbl-row-count">0 rows</span>
-                <span id="tbl-tap-hint">Tap any row to load into Calculator</span>
-              </div>
+            <div class="table-footer">
+              <span id="tbl-row-count">0 rows</span>
+              <span id="tbl-tap-hint">Tap any row to load into Calculator</span>
             </div>
+          </div>
 
-          </section>
-        </div>
-
-        <!-- ==================================================================
-             SLIDE 2: ALL OTHER TEMPERATURE SENSORS (J, T, E, N, R, B & RTDs)
-             ================================================================== -->
-        <div class="tab-slide" data-tab-slide="more">
-          <section id="view-more" class="stack">
-
-            <!-- Thermocouples Selector (6 Types) -->
-            <div class="card" style="padding:10px;">
-              <div class="group-label">
-                <span class="dot amber"></span>
-                <span id="more-group-tc-lbl">Thermocouples (NIST ITS-90)</span>
-              </div>
-              <div class="more-sensor-grid-6" role="tablist" aria-label="Other Thermocouple Types">
-                <button type="button" data-more-sensor="J" class="sensor-btn more-sensor-btn active-tc">
-                  <span class="sensor-btn-name ltr-clean">Type J</span>
-                  <span class="sensor-btn-alloy ltr-clean">Fe / CuNi</span>
-                </button>
-                <button type="button" data-more-sensor="T" class="sensor-btn more-sensor-btn">
-                  <span class="sensor-btn-name ltr-clean">Type T</span>
-                  <span class="sensor-btn-alloy ltr-clean">Cu / CuNi</span>
-                </button>
-                <button type="button" data-more-sensor="E" class="sensor-btn more-sensor-btn">
-                  <span class="sensor-btn-name ltr-clean">Type E</span>
-                  <span class="sensor-btn-alloy ltr-clean">NiCr / CuNi</span>
-                </button>
-                <button type="button" data-more-sensor="N" class="sensor-btn more-sensor-btn">
-                  <span class="sensor-btn-name ltr-clean">Type N</span>
-                  <span class="sensor-btn-alloy ltr-clean">Nicrosil/Nisil</span>
-                </button>
-                <button type="button" data-more-sensor="R" class="sensor-btn more-sensor-btn">
-                  <span class="sensor-btn-name ltr-clean">Type R</span>
-                  <span class="sensor-btn-alloy ltr-clean">Pt-13%Rh/Pt</span>
-                </button>
-                <button type="button" data-more-sensor="B" class="sensor-btn more-sensor-btn">
-                  <span class="sensor-btn-name ltr-clean">Type B</span>
-                  <span class="sensor-btn-alloy ltr-clean">Pt-30Rh/6Rh</span>
-                </button>
-              </div>
-
-              <!-- RTDs Selector (4 Types) -->
-              <div class="group-label" style="margin-top:10px;">
-                <span class="dot blue"></span>
-                <span id="more-group-rtd-lbl">RTDs (Platinum / Nickel / Copper)</span>
-              </div>
-              <div class="more-sensor-grid-4" role="tablist" aria-label="Other RTD Types">
-                <button type="button" data-more-sensor="PT1000" class="sensor-btn more-sensor-btn">
-                  <span class="sensor-btn-name ltr-clean">Pt1000</span>
-                  <span class="sensor-btn-alloy ltr-clean">1000Ω Pt</span>
-                </button>
-                <button type="button" data-more-sensor="PT500" class="sensor-btn more-sensor-btn">
-                  <span class="sensor-btn-name ltr-clean">Pt500</span>
-                  <span class="sensor-btn-alloy ltr-clean">500Ω Pt</span>
-                </button>
-                <button type="button" data-more-sensor="NI100" class="sensor-btn more-sensor-btn">
-                  <span class="sensor-btn-name ltr-clean">Ni100</span>
-                  <span class="sensor-btn-alloy ltr-clean">100Ω Nickel</span>
-                </button>
-                <button type="button" data-more-sensor="CU50" class="sensor-btn more-sensor-btn">
-                  <span class="sensor-btn-name ltr-clean">Cu50</span>
-                  <span class="sensor-btn-alloy ltr-clean">50Ω Copper</span>
-                </button>
-              </div>
-            </div>
-
-            <div id="more-sensor-detail" class="sensor-detail-bar">Type J • (+) Iron (Fe) / (-) Constantan (CuNi) • -210 to 1200°C • NIST ITS-90</div>
-
-            <!-- Live Readout Card -->
-            <div class="readout-card">
-              <div class="readout-top">
-                <span id="more-result-subtitle" class="readout-subtitle">Compensated Temp (with CJC)</span>
-                <button type="button" id="btn-more-copy" class="copy-mini-btn">
-                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span id="more-copy-btn-text">Copy</span>
-                </button>
-              </div>
-
-              <div class="readout-main-row">
-                <div id="more-primary-result" class="primary-value num-ltr">---</div>
-                <div id="more-secondary-result" class="secondary-value num-ltr">---</div>
-              </div>
-
-              <div id="more-readout-metrics" class="readout-metrics"></div>
-            </div>
-
-            <!-- Mode Switcher & Primary Input -->
-            <div class="card">
-              <div class="segmented">
-                <button type="button" id="more-mode-meas-to-temp" class="seg-btn active">mV → Temp</button>
-                <button type="button" id="more-mode-temp-to-meas" class="seg-btn">Temp → mV</button>
-              </div>
-
-              <div class="input-meta-row">
-                <label for="more-main-input" id="more-main-input-label" class="input-label">Measured Sensor Voltage (mV)</label>
-                <span id="more-range-badge" class="range-hint num-ltr">-8.10..69.55 mV</span>
-              </div>
-
-              <div class="input-row">
-                <button type="button" id="btn-more-sign" class="sign-btn num-ltr" aria-label="Toggle Plus Minus Sign">±</button>
-                <div class="input-wrap">
-                  <input type="number" inputmode="decimal" step="any" id="more-main-input" value="10.000" class="main-input num-ltr">
-                  <div class="input-suffix">
-                    <span id="more-main-input-unit" class="unit-tag num-ltr">mV</span>
-                    <button type="button" id="btn-more-clear" class="clear-btn" aria-label="Clear Input">✕</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="nudge-grid">
-                <button type="button" data-more-delta="-1" class="nudge-btn more-nudge num-ltr">-1</button>
-                <button type="button" data-more-delta="-0.1" class="nudge-btn more-nudge num-ltr">-0.1</button>
-                <button type="button" data-more-delta="0.1" class="nudge-btn more-nudge num-ltr">+0.1</button>
-                <button type="button" data-more-delta="1" class="nudge-btn more-nudge num-ltr">+1</button>
-              </div>
-
-              <div id="more-validation-alert" class="alert-box hidden" role="alert">
-                <span>⚠</span>
-                <span id="more-validation-msg"></span>
-              </div>
-            </div>
-
-            <!-- Cold Junction Compensation (CJC) Panel -->
-            <div id="more-cjc-panel" class="card">
-              <div class="panel-head">
-                <div class="panel-title-wrap">
-                  <span class="dot amber"></span>
-                  <span id="more-cjc-title" class="panel-title">Cold Junction (CJC)</span>
-                  <span id="more-cjc-live-mv" class="pill-badge num-ltr">+1.019 mV</span>
-                </div>
-                <div class="mini-switch">
-                  <button type="button" id="more-cjc-on" class="mini-switch-btn active">CJC Active</button>
-                  <button type="button" id="more-cjc-off" class="mini-switch-btn">0°C Ref</button>
-                </div>
-              </div>
-
-              <div id="more-cjc-body">
-                <div class="amb-row">
-                  <button type="button" id="more-amb-minus" class="step-sq-btn num-ltr">-1°</button>
-                  <input type="number" inputmode="decimal" step="0.1" id="more-ambient-input" value="20.0" class="amb-input num-ltr" aria-label="Ambient Temperature">
-                  <button type="button" id="more-amb-plus" class="step-sq-btn num-ltr">+1°</button>
-                  <div class="mini-switch">
-                    <button type="button" id="more-amb-unit-c" class="mini-switch-btn active num-ltr">°C</button>
-                    <button type="button" id="more-amb-unit-f" class="mini-switch-btn num-ltr">°F</button>
-                  </div>
-                </div>
-                <div id="more-amb-presets-row" class="preset-grid"></div>
-              </div>
-            </div>
-
-            <!-- RTD Wiring Configuration Panel for All Sensors Tab -->
-            <div id="more-rtd-panel" class="card hidden">
-              <div class="panel-head">
-                <div class="panel-title-wrap">
-                  <span class="dot emerald"></span>
-                  <span id="more-rtd-title" class="panel-title">Wiring Configuration</span>
-                </div>
-                <span id="more-rtd-offset-pill" class="pill-badge emerald num-ltr">+0.00 Ω</span>
-              </div>
-
-              <div class="wiring-segmented" role="tablist" aria-label="RTD Wiring Mode">
-                <button type="button" data-more-wiring="2W" class="wiring-btn more-wiring-btn">2-Wire</button>
-                <button type="button" data-more-wiring="3W" class="wiring-btn more-wiring-btn active">3-Wire</button>
-                <button type="button" data-more-wiring="4W" class="wiring-btn more-wiring-btn">4-Wire</button>
-              </div>
-
-              <div id="more-rtd-2w-body" class="hidden">
-                <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
-                  <span id="more-rtd-2w-label" class="input-label" style="font-size:11.5px;">Total Loop Lead Resistance (R_lead)</span>
-                  <span class="range-hint num-ltr">Ω</span>
-                </div>
-                <div class="amb-row">
-                  <button type="button" id="more-wire-minus" class="step-sq-btn num-ltr">-0.1</button>
-                  <input type="number" inputmode="decimal" step="0.01" min="0" id="more-wire-res-input" value="0.00" class="amb-input num-ltr" aria-label="Lead Resistance in Ohms">
-                  <button type="button" id="more-wire-plus" class="step-sq-btn num-ltr">+0.1</button>
-                </div>
-                <div class="preset-grid">
-                  <button type="button" data-more-wire="0" class="preset-btn more-wire-pill num-ltr emerald-active">0Ω</button>
-                  <button type="button" data-more-wire="0.2" class="preset-btn more-wire-pill num-ltr">0.2Ω</button>
-                  <button type="button" data-more-wire="0.5" class="preset-btn more-wire-pill num-ltr">0.5Ω</button>
-                  <button type="button" data-more-wire="1" class="preset-btn more-wire-pill num-ltr">1.0Ω</button>
-                  <button type="button" data-more-wire="2" class="preset-btn more-wire-pill num-ltr">2.0Ω</button>
-                </div>
-              </div>
-
-              <div id="more-rtd-3w-body">
-                <div class="wiring-status-box" style="margin-bottom:8px;">
-                  <span>✓</span>
-                  <span id="more-rtd-3w-status">Balanced 3-Wire: Equal lead resistance auto-cancelled</span>
-                </div>
-                <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
-                  <span id="more-rtd-3w-label" class="input-label" style="font-size:11.5px;">Optional Lead Mismatch (ΔR)</span>
-                  <span class="range-hint num-ltr">Ω</span>
-                </div>
-                <div class="amb-row">
-                  <button type="button" id="more-mismatch-minus" class="step-sq-btn num-ltr">-0.1</button>
-                  <input type="number" inputmode="decimal" step="0.01" id="more-mismatch-input" value="0.00" class="amb-input num-ltr" aria-label="3-Wire Lead Mismatch in Ohms">
-                  <button type="button" id="more-mismatch-plus" class="step-sq-btn num-ltr">+0.1</button>
-                </div>
-              </div>
-
-              <div id="more-rtd-4w-body" class="hidden">
-                <div class="wiring-status-box">
-                  <span>✓</span>
-                  <span id="more-rtd-4w-status">4-Wire Kelvin: Zero lead resistance error (0.00 Ω)</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Collapsible Formula Breakdown -->
-            <details class="breakdown-card">
-              <summary>
-                <span id="more-details-summary">Calculation &amp; Standard Breakdown</span>
-                <span class="num-ltr" style="color:var(--accent-cyan);">▼</span>
-              </summary>
-              <div id="more-breakdown-container" class="breakdown-list"></div>
-            </details>
-
-          </section>
-        </div>
-
+        </section>
       </div>
+
+      <!-- ====================================================================
+           SLIDE 2: ALL OTHER TEMPERATURE SENSORS (12 TCs + 12 RTDs)
+           ==================================================================== -->
+      <div class="tab-slide" data-slide-idx="2">
+        <section id="view-more" class="stack">
+
+          <div class="card" style="padding:10px;">
+            <div class="group-label">
+              <span class="dot amber"></span>
+              <span id="more-group-tc-lbl">Thermocouples (12 Types — ITS-90 / DIN / ASTM)</span>
+            </div>
+            <div class="more-sensor-grid" role="tablist" aria-label="Other Thermocouple Types">
+              <button type="button" data-more-sensor="J" class="sensor-btn more-sensor-btn active-tc">
+                <span class="sensor-btn-name ltr-clean">Type J</span>
+                <span class="sensor-btn-alloy ltr-clean">Fe / CuNi</span>
+              </button>
+              <button type="button" data-more-sensor="T" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type T</span>
+                <span class="sensor-btn-alloy ltr-clean">Cu / CuNi</span>
+              </button>
+              <button type="button" data-more-sensor="E" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type E</span>
+                <span class="sensor-btn-alloy ltr-clean">NiCr / CuNi</span>
+              </button>
+              <button type="button" data-more-sensor="N" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type N</span>
+                <span class="sensor-btn-alloy ltr-clean">Nicrosil/Nisil</span>
+              </button>
+              <button type="button" data-more-sensor="R" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type R</span>
+                <span class="sensor-btn-alloy ltr-clean">Pt-13%Rh/Pt</span>
+              </button>
+              <button type="button" data-more-sensor="B" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type B</span>
+                <span class="sensor-btn-alloy ltr-clean">Pt-30Rh/6Rh</span>
+              </button>
+              <button type="button" data-more-sensor="L" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type L</span>
+                <span class="sensor-btn-alloy ltr-clean">DIN Fe/CuNi</span>
+              </button>
+              <button type="button" data-more-sensor="U" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type U</span>
+                <span class="sensor-btn-alloy ltr-clean">DIN Cu/CuNi</span>
+              </button>
+              <button type="button" data-more-sensor="C" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type C</span>
+                <span class="sensor-btn-alloy ltr-clean">W5Re/W26Re</span>
+              </button>
+              <button type="button" data-more-sensor="D" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type D</span>
+                <span class="sensor-btn-alloy ltr-clean">W3Re/W25Re</span>
+              </button>
+              <button type="button" data-more-sensor="G" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type G</span>
+                <span class="sensor-btn-alloy ltr-clean">W / W26Re</span>
+              </button>
+              <button type="button" data-more-sensor="A" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Type A</span>
+                <span class="sensor-btn-alloy ltr-clean">W5Re/W20Re</span>
+              </button>
+            </div>
+
+            <div class="group-label" style="margin-top:10px;">
+              <span class="dot blue"></span>
+              <span id="more-group-rtd-lbl">RTDs (12 Types — Pt / Ni / Cu)</span>
+            </div>
+            <div class="more-sensor-grid" role="tablist" aria-label="Other RTD Types">
+              <button type="button" data-more-sensor="PT1000" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Pt1000</span>
+                <span class="sensor-btn-alloy ltr-clean">1000Ω 385</span>
+              </button>
+              <button type="button" data-more-sensor="PT500" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Pt500</span>
+                <span class="sensor-btn-alloy ltr-clean">500Ω 385</span>
+              </button>
+              <button type="button" data-more-sensor="PT200" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Pt200</span>
+                <span class="sensor-btn-alloy ltr-clean">200Ω 385</span>
+              </button>
+              <button type="button" data-more-sensor="PT50" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Pt50</span>
+                <span class="sensor-btn-alloy ltr-clean">50Ω 385</span>
+              </button>
+              <button type="button" data-more-sensor="PT100_JIS" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Pt100 JIS</span>
+                <span class="sensor-btn-alloy ltr-clean">α=0.003916</span>
+              </button>
+              <button type="button" data-more-sensor="PT100_US" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Pt100 US</span>
+                <span class="sensor-btn-alloy ltr-clean">α=0.003926</span>
+              </button>
+              <button type="button" data-more-sensor="NI100" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Ni100</span>
+                <span class="sensor-btn-alloy ltr-clean">DIN α=617</span>
+              </button>
+              <button type="button" data-more-sensor="NI1000" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Ni1000</span>
+                <span class="sensor-btn-alloy ltr-clean">DIN α=617</span>
+              </button>
+              <button type="button" data-more-sensor="NI120" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Ni120</span>
+                <span class="sensor-btn-alloy ltr-clean">US α=672</span>
+              </button>
+              <button type="button" data-more-sensor="CU10" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Cu10</span>
+                <span class="sensor-btn-alloy ltr-clean">α=0.00427</span>
+              </button>
+              <button type="button" data-more-sensor="CU50" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Cu50</span>
+                <span class="sensor-btn-alloy ltr-clean">GOST α=428</span>
+              </button>
+              <button type="button" data-more-sensor="CU100" class="sensor-btn more-sensor-btn">
+                <span class="sensor-btn-name ltr-clean">Cu100</span>
+                <span class="sensor-btn-alloy ltr-clean">GOST α=428</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="more-sensor-detail" class="sensor-detail-bar">Type J • (+) Iron (Fe) / (-) Constantan (CuNi) • -210 to 1200°C • NIST ITS-90</div>
+
+          <div class="readout-card">
+            <div class="readout-top">
+              <span id="more-result-subtitle" class="readout-subtitle">Compensated Temp (with CJC)</span>
+              <button type="button" id="more-btn-copy" class="copy-mini-btn">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="more-copy-btn-text">Copy</span>
+              </button>
+            </div>
+            <div class="readout-main-row">
+              <div id="more-primary-result" class="primary-value num-ltr">---</div>
+              <div id="more-secondary-result" class="secondary-value num-ltr">---</div>
+            </div>
+            <div id="more-readout-metrics" class="readout-metrics"></div>
+          </div>
+
+          <div class="card">
+            <div class="segmented">
+              <button type="button" id="more-mode-meas-to-temp" class="seg-btn active">mV → Temp</button>
+              <button type="button" id="more-mode-temp-to-meas" class="seg-btn">Temp → mV</button>
+            </div>
+
+            <div class="input-meta-row">
+              <label for="more-main-input" id="more-input-label" class="input-label">Measured Sensor Voltage (mV)</label>
+              <span id="more-range-badge" class="range-hint num-ltr">-8.10..69.55 mV</span>
+            </div>
+
+            <div class="input-row">
+              <button type="button" id="more-sign-toggle" class="sign-btn num-ltr" aria-label="Toggle Sign">±</button>
+              <div class="input-wrap">
+                <input type="number" inputmode="decimal" step="any" id="more-main-input" value="10.000" class="main-input num-ltr">
+                <div class="input-suffix">
+                  <span id="more-input-unit" class="unit-tag num-ltr">mV</span>
+                  <button type="button" id="more-clear-input" class="clear-btn" aria-label="Clear Input">✕</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="nudge-grid">
+              <button type="button" data-more-delta="-1" class="nudge-btn more-nudge-btn num-ltr">-1</button>
+              <button type="button" data-more-delta="-0.1" class="nudge-btn more-nudge-btn num-ltr">-0.1</button>
+              <button type="button" data-more-delta="0.1" class="nudge-btn more-nudge-btn num-ltr">+0.1</button>
+              <button type="button" data-more-delta="1" class="nudge-btn more-nudge-btn num-ltr">+1</button>
+            </div>
+
+            <div id="more-validation-alert" class="alert-box hidden" role="alert">
+              <span>⚠</span>
+              <span id="more-validation-msg"></span>
+            </div>
+          </div>
+
+          <!-- CJC Panel for All Sensors Tab -->
+          <div id="more-cjc-panel" class="card">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="dot amber"></span>
+                <span id="more-cjc-title" class="panel-title">Cold Junction (CJC)</span>
+                <span id="more-cjc-live-mv" class="pill-badge num-ltr">+1.019 mV</span>
+              </div>
+              <div class="mini-switch">
+                <button type="button" id="more-cjc-on" class="mini-switch-btn active">CJC Active</button>
+                <button type="button" id="more-cjc-off" class="mini-switch-btn">0°C Ref</button>
+              </div>
+            </div>
+            <div id="more-cjc-body">
+              <div class="amb-row">
+                <button type="button" id="more-amb-minus" class="step-sq-btn num-ltr">-1°</button>
+                <input type="number" inputmode="decimal" step="0.1" id="more-ambient-input" value="20.0" class="amb-input num-ltr" aria-label="Ambient Temperature">
+                <button type="button" id="more-amb-plus" class="step-sq-btn num-ltr">+1°</button>
+                <div class="mini-switch">
+                  <button type="button" id="more-amb-unit-c" class="mini-switch-btn active num-ltr">°C</button>
+                  <button type="button" id="more-amb-unit-f" class="mini-switch-btn num-ltr">°F</button>
+                </div>
+              </div>
+              <div id="more-amb-presets-row" class="preset-grid"></div>
+            </div>
+          </div>
+
+          <!-- RTD Wiring Panel for All Sensors Tab (Default: 3-Wire) -->
+          <div id="more-rtd-panel" class="card hidden">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="dot emerald"></span>
+                <span id="more-rtd-title" class="panel-title">Wiring Configuration</span>
+              </div>
+              <span id="more-rtd-offset-pill" class="pill-badge emerald num-ltr">+0.00 Ω</span>
+            </div>
+
+            <div class="wiring-segmented" role="tablist" aria-label="More RTD Wiring Mode">
+              <button type="button" data-more-wiring="2W" class="wiring-btn more-wiring-btn">2-Wire</button>
+              <button type="button" data-more-wiring="3W" class="wiring-btn more-wiring-btn active">3-Wire</button>
+              <button type="button" data-more-wiring="4W" class="wiring-btn more-wiring-btn">4-Wire</button>
+            </div>
+
+            <div id="more-rtd-2w-body" class="hidden">
+              <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
+                <span id="more-rtd-2w-label" class="input-label" style="font-size:11.5px;">Total Loop Lead Resistance (R_lead)</span>
+                <span class="range-hint num-ltr">Ω</span>
+              </div>
+              <div class="amb-row">
+                <button type="button" id="more-wire-minus" class="step-sq-btn num-ltr">-0.1</button>
+                <input type="number" inputmode="decimal" step="0.01" min="0" id="more-wire-input" value="0.00" class="amb-input num-ltr">
+                <button type="button" id="more-wire-plus" class="step-sq-btn num-ltr">+0.1</button>
+              </div>
+              <div class="preset-grid">
+                <button type="button" data-more-wire="0" class="preset-btn more-wire-pill num-ltr emerald-active">0Ω</button>
+                <button type="button" data-more-wire="0.2" class="preset-btn more-wire-pill num-ltr">0.2Ω</button>
+                <button type="button" data-more-wire="0.5" class="preset-btn more-wire-pill num-ltr">0.5Ω</button>
+                <button type="button" data-more-wire="1" class="preset-btn more-wire-pill num-ltr">1.0Ω</button>
+                <button type="button" data-more-wire="2" class="preset-btn more-wire-pill num-ltr">2.0Ω</button>
+              </div>
+            </div>
+
+            <div id="more-rtd-3w-body">
+              <div class="wiring-status-box" style="margin-bottom:8px;">
+                <span>✓</span>
+                <span id="more-rtd-3w-status">Balanced 3-Wire: Equal lead resistance auto-cancelled</span>
+              </div>
+              <div class="input-meta-row" style="margin-top:0; margin-bottom:6px;">
+                <span id="more-rtd-3w-label" class="input-label" style="font-size:11.5px;">Optional Lead Mismatch (ΔR)</span>
+                <span class="range-hint num-ltr">Ω</span>
+              </div>
+              <div class="amb-row">
+                <button type="button" id="more-mismatch-minus" class="step-sq-btn num-ltr">-0.1</button>
+                <input type="number" inputmode="decimal" step="0.01" id="more-mismatch-input" value="0.00" class="amb-input num-ltr">
+                <button type="button" id="more-mismatch-plus" class="step-sq-btn num-ltr">+0.1</button>
+              </div>
+            </div>
+
+            <div id="more-rtd-4w-body" class="hidden">
+              <div class="wiring-status-box">
+                <span>✓</span>
+                <span id="more-rtd-4w-status">4-Wire Kelvin: Zero lead resistance error (0.00 Ω)</span>
+              </div>
+            </div>
+          </div>
+
+          <details class="breakdown-card">
+            <summary>
+              <span id="more-details-summary">Calculation &amp; Standard Breakdown</span>
+              <span class="num-ltr" style="color:var(--accent-cyan);">▼</span>
+            </summary>
+            <div id="more-breakdown-container" class="breakdown-list"></div>
+          </details>
+
+        </section>
+      </div>
+
     </div>
   </main>
 
-  <!-- Fixed Bottom Navigation Bar (3 Tabs: Calculator, Ref Table, All Sensors) -->
+  <!-- Fixed Bottom Navigation Bar (3 Tabs) -->
   <nav class="bottom-nav" aria-label="Main Navigation">
     <div class="bottom-nav-inner">
-      <div id="nav-indicator" class="nav-indicator" aria-hidden="true"></div>
+      <div id="nav-indicator" class="nav-indicator"></div>
 
-      <button type="button" data-tab="calc" class="nav-btn active">
+      <button type="button" data-tab-idx="0" class="nav-btn active">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
           <rect x="4" y="2" width="16" height="20" rx="2"></rect>
           <line x1="8" y1="6" x2="16" y2="6"></line>
@@ -1647,16 +1677,19 @@
         <span id="nav-label-calc">Calculator</span>
       </button>
 
-      <button type="button" data-tab="table" class="nav-btn">
+      <button type="button" data-tab-idx="1" class="nav-btn">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
         </svg>
         <span id="nav-label-table">Ref Table</span>
       </button>
 
-      <button type="button" data-tab="more" class="nav-btn">
+      <button type="button" data-tab-idx="2" class="nav-btn">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
         </svg>
         <span id="nav-label-more">All Sensors</span>
       </button>
@@ -1666,51 +1699,97 @@
   <script>
     /**
      * ============================================================================
-     * 1. EXACT NIST ITS-90, IEC 60751, DIN 43760 & GOST PHYSICS ENGINE
+     * 1. EXACT NIST ITS-90, DIN 43710, ASTM E988 & IEC 60751 PHYSICS ENGINE
      * ============================================================================
      */
     function evalPoly(coeffs, x) {
       let sum = 0;
-      for (let i = coeffs.length - 1; i >= 0; i--) {
-        sum = sum * x + coeffs[i];
-      }
+      for (let i = coeffs.length - 1; i >= 0; i--) sum = sum * x + coeffs[i];
       return sum;
     }
 
     function evalPolyDeriv(coeffs, x) {
       let sum = 0;
-      for (let i = coeffs.length - 1; i >= 1; i--) {
-        sum = sum * x + i * coeffs[i];
-      }
+      for (let i = coeffs.length - 1; i >= 1; i--) sum = sum * x + i * coeffs[i];
       return sum;
     }
 
-    // Generic high-precision monotonic inverse solver (Bisection + Newton-Raphson)
-    function solveMonotonicInverse(fwdFn, derivFn, target, loInit, hiInit) {
-      let lo = loInit;
-      let hi = hiInit;
+    function solveMonotonicInverse(fwdFn, derivFn, target, tMin, tMax) {
+      let lo = tMin, hi = tMax;
       for (let i = 0; i < 42; i++) {
         const mid = 0.5 * (lo + hi);
         if (fwdFn(mid) < target) lo = mid;
         else hi = mid;
       }
       let T = 0.5 * (lo + hi);
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 5; i++) {
         const f = fwdFn(T) - target;
         const df = derivFn(T);
         if (Math.abs(df) > 1e-12) {
           const next = T - f / df;
-          if (next >= loInit && next <= hiInit) T = next;
+          if (next >= tMin && next <= tMax) T = next;
         }
       }
       return T;
     }
 
+    // Monotone Cubic Hermite Spline for tabulated standards (DIN 43710, IEC 60584-1)
+    function createTableTC(points) {
+      const n = points.length;
+      const xs = points.map(p => p[0]);
+      const ys = points.map(p => p[1]);
+      const d = new Array(n - 1);
+      for (let i = 0; i < n - 1; i++) d[i] = (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]);
+      const m = new Array(n);
+      m[0] = d[0];
+      m[n - 1] = d[n - 2];
+      for (let i = 1; i < n - 1; i++) {
+        if (d[i - 1] * d[i] <= 0) m[i] = 0;
+        else {
+          const w1 = 2 * (xs[i + 1] - xs[i]) + (xs[i] - xs[i - 1]);
+          const w2 = (xs[i + 1] - xs[i]) + 2 * (xs[i] - xs[i - 1]);
+          m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+        }
+      }
+      const findSeg = (T) => {
+        let lo = 0, hi = n - 2;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (T < xs[mid]) hi = mid - 1;
+          else if (T > xs[mid + 1]) lo = mid + 1;
+          else return mid;
+        }
+        return T <= xs[0] ? 0 : n - 2;
+      };
+      const fwd = (T) => {
+        const i = findSeg(T);
+        const h = xs[i + 1] - xs[i];
+        const s = (T - xs[i]) / h;
+        const s2 = s * s, s3 = s2 * s;
+        return (2 * s3 - 3 * s2 + 1) * ys[i] + (s3 - 2 * s2 + s) * h * m[i] +
+               (-2 * s3 + 3 * s2) * ys[i + 1] + (s3 - s2) * h * m[i + 1];
+      };
+      const deriv = (T) => {
+        const i = findSeg(T);
+        const h = xs[i + 1] - xs[i];
+        const s = (T - xs[i]) / h;
+        const s2 = s * s;
+        return ((6 * s2 - 6 * s) * ys[i] + (3 * s2 - 4 * s + 1) * h * m[i] +
+                (-6 * s2 + 6 * s) * ys[i + 1] + (3 * s2 - 2 * s) * h * m[i + 1]) / h;
+      };
+      return {
+        tMin: xs[0], tMax: xs[n - 1], eMin: ys[0], eMax: ys[n - 1],
+        tempToMv: fwd,
+        derivMvPerC: deriv,
+        mvToTemp(E) { return solveMonotonicInverse(fwd, deriv, E, xs[0], xs[n - 1]); }
+      };
+    }
+
     // Thermocouple Type K (NIST ITS-90: -200°C to 1372°C)
     const TYPE_K = {
       tMin: -200, tMax: 1372, eMin: -5.891, eMax: 54.886,
-      fwdNeg: [0, 3.9450128025e-2, 2.3622373598e-5, -3.2858906784e-7, -4.9904828777e-9, -6.7509059173e-11, -5.7410327428e-13, -3.1088872894e-15, -1.0451609365e-17, -1.9889266878e-20, -1.6322697486e-23],
-      fwdPos: [-1.7600413686e-2, 3.8921204975e-2, 1.8558770032e-5, -9.9457592874e-8, 3.1840945719e-10, -5.6072844889e-13, 5.6075059059e-16, -3.2020720003e-19, 9.7151147152e-23, -1.2104721275e-26],
+      fwdNeg: [0.0, 0.394501280250e-1, 0.236223735980e-4, -0.328589067840e-6, -0.499048287770e-8, -0.675090591730e-10, -0.574103274280e-12, -0.310888728940e-14, -0.104516093650e-16, -0.198892668780e-19, -0.163226974860e-22],
+      fwdPos: [-0.176004136860e-1, 0.389212049750e-1, 0.185587700320e-4, -0.994575928740e-7, 0.318409457190e-9, -0.560728448890e-12, 0.560750590590e-15, -0.320207200030e-18, 0.971511471520e-22, -0.121047212750e-25],
       expA0: 0.1185976, expA1: -0.1183432e-3, expA2: 126.9686,
       tempToMv(T) {
         if (T < 0) return evalPoly(this.fwdNeg, T);
@@ -1723,17 +1802,15 @@
         const expTerm = this.expA0 * Math.exp(this.expA1 * diff * diff);
         return evalPolyDeriv(this.fwdPos, T) + expTerm * (2 * this.expA1 * diff);
       },
-      mvToTemp(E) {
-        return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, this.tMin, this.tMax);
-      }
+      mvToTemp(E) { return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, this.tMin, this.tMax); }
     };
 
     // Thermocouple Type S (NIST ITS-90: -50°C to 1768°C)
     const TYPE_S = {
       tMin: -50, tMax: 1768, eMin: -0.236, eMax: 18.693,
-      fwdLow: [0, 5.40313308631e-3, 1.25934289740e-5, -2.32477968689e-8, 3.22028823036e-11, -3.31465196389e-14, 2.55744251786e-17, -1.25068871393e-20, 2.71443176145e-24],
-      fwdMid: [1.32900444085, 3.34509311344e-3, 6.54805192818e-6, -1.64856259209e-9, 1.29989605174e-14],
-      fwdHigh: [146.628232636, -0.258430516752, 1.63693574641e-4, -3.30439046987e-8, -9.43223690612e-15],
+      fwdLow: [0.0, 0.540313308631e-2, 0.125934289740e-4, -0.232477968689e-7, 0.322028823036e-10, -0.331465196389e-13, 0.255744251786e-16, -0.125068871393e-19, 0.271443176145e-23],
+      fwdMid: [0.132900444085e1, 0.334509311344e-2, 0.654805192818e-5, -0.164856259209e-8, 0.129989605174e-13],
+      fwdHigh: [0.146628232636e3, -0.258430516752, 0.163693574641e-3, -0.330439046987e-7, -0.943223690612e-14],
       tempToMv(T) {
         if (T < 1064.18) return evalPoly(this.fwdLow, T);
         if (T < 1664.5) return evalPoly(this.fwdMid, T);
@@ -1744,46 +1821,44 @@
         if (T < 1664.5) return evalPolyDeriv(this.fwdMid, T);
         return evalPolyDeriv(this.fwdHigh, T);
       },
-      mvToTemp(E) {
-        return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, this.tMin, this.tMax);
-      }
+      mvToTemp(E) { return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, this.tMin, this.tMax); }
     };
 
     // Thermocouple Type J (NIST ITS-90: -210°C to 1200°C)
     const TYPE_J = {
       tMin: -210, tMax: 1200, eMin: -8.095, eMax: 69.553,
-      fwdLow: [0, 5.0381187815e-2, 3.0475836930e-5, -8.5681065720e-8, 1.3228195295e-10, -1.7052958337e-13, 2.0948090697e-16, -1.2538395336e-19, 1.5631725697e-23],
-      fwdHigh: [296.45625681, -1.4976127786, 3.1787103924e-3, -3.1847686701e-6, 1.5720819004e-9, -3.0691369056e-13],
-      tempToMv(T) { return T <= 760 ? evalPoly(this.fwdLow, T) : evalPoly(this.fwdHigh, T); },
-      derivMvPerC(T) { return T <= 760 ? evalPolyDeriv(this.fwdLow, T) : evalPolyDeriv(this.fwdHigh, T); },
+      fwdLow: [0.0, 0.503811878150e-1, 0.304758369300e-4, -0.856810657200e-7, 0.132281952950e-9, -0.170529583370e-12, 0.209480906970e-15, -0.125383953360e-18, 0.156317256970e-22],
+      fwdHigh: [0.296456256810e3, -0.149761277860e1, 0.317871039240e-2, -0.318476867010e-5, 0.157208190040e-8, -0.306913690560e-12],
+      tempToMv(T) { return T < 760 ? evalPoly(this.fwdLow, T) : evalPoly(this.fwdHigh, T); },
+      derivMvPerC(T) { return T < 760 ? evalPolyDeriv(this.fwdLow, T) : evalPolyDeriv(this.fwdHigh, T); },
       mvToTemp(E) { return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, this.tMin, this.tMax); }
     };
 
-    // Thermocouple Type T (NIST ITS-90: -270°C to 400°C)
+    // Thermocouple Type T (NIST ITS-90: -200°C to 400°C)
     const TYPE_T = {
-      tMin: -270, tMax: 400, eMin: -6.258, eMax: 20.872,
-      fwdNeg: [0, 3.8748106364e-2, 4.4194434347e-5, 1.1844323105e-7, 2.0032973554e-8, 9.0138019559e-10, 2.2651156593e-11, 3.6071154205e-13, 3.8493939883e-15, 2.8213521925e-17, 1.4251594779e-19, 4.8768662286e-22, 1.0795539270e-24, 1.3945027062e-27, 7.9795153927e-31],
-      fwdPos: [0, 3.8748106364e-2, 3.3292227880e-5, 2.0618243404e-7, -2.1882256846e-9, 1.0996880928e-11, -3.0815758772e-14, 4.5479135290e-17, -2.7512901673e-20],
+      tMin: -200, tMax: 400, eMin: -5.603, eMax: 20.872,
+      fwdNeg: [0.0, 0.387481063640e-1, 0.441944343470e-4, 0.118443231050e-6, 0.200329735540e-7, 0.901380195590e-9, 0.226511565930e-10, 0.360711542050e-12, 0.384939398830e-14, 0.282135219250e-16, 0.142515947790e-18, 0.487686622860e-21, 0.107955392700e-23, 0.139450270620e-26, 0.797951539270e-30],
+      fwdPos: [0.0, 0.387481063640e-1, 0.332922278800e-4, 0.206182434040e-6, -0.218822568460e-8, 0.109968809280e-10, -0.308157587720e-13, 0.454791352900e-16, -0.275129016730e-19],
       tempToMv(T) { return T < 0 ? evalPoly(this.fwdNeg, T) : evalPoly(this.fwdPos, T); },
       derivMvPerC(T) { return T < 0 ? evalPolyDeriv(this.fwdNeg, T) : evalPolyDeriv(this.fwdPos, T); },
       mvToTemp(E) { return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, this.tMin, this.tMax); }
     };
 
-    // Thermocouple Type E (NIST ITS-90: -270°C to 1000°C)
+    // Thermocouple Type E (NIST ITS-90: -200°C to 1000°C)
     const TYPE_E = {
-      tMin: -270, tMax: 1000, eMin: -9.835, eMax: 76.373,
-      fwdNeg: [0, 5.8665508708e-2, 4.5410977124e-5, -7.7998048686e-7, -2.5800160843e-8, -5.9452583057e-10, -9.3214058667e-12, -1.0287605534e-13, -8.0370123621e-16, -4.3979497391e-18, -1.6414776355e-20, -3.9673619516e-23, -5.5827328721e-26, -3.4657842013e-29],
-      fwdPos: [0, 5.8665508710e-2, 4.5032275582e-5, 2.8908407212e-8, -3.3056896652e-10, 6.5024403270e-13, -1.9197495504e-16, -1.2536600497e-18, 2.1489217569e-21, -1.4388041782e-24, 3.5960899481e-28],
+      tMin: -200, tMax: 1000, eMin: -8.825, eMax: 76.373,
+      fwdNeg: [0.0, 0.586655087080e-1, 0.454109771240e-4, -0.779980486860e-6, -0.258001608430e-7, -0.594525830570e-9, -0.932140586670e-11, -0.102876055340e-12, -0.803701236210e-15, -0.439794973910e-17, -0.164147763550e-19, -0.396736195160e-22, -0.558273287210e-25, -0.346578420130e-28],
+      fwdPos: [0.0, 0.586655087100e-1, 0.450322755820e-4, 0.289084072120e-7, -0.330568966520e-9, 0.650244032700e-12, -0.191974955040e-15, -0.125366004970e-17, 0.214892175690e-20, -0.143880417820e-23, 0.359608994810e-27],
       tempToMv(T) { return T < 0 ? evalPoly(this.fwdNeg, T) : evalPoly(this.fwdPos, T); },
       derivMvPerC(T) { return T < 0 ? evalPolyDeriv(this.fwdNeg, T) : evalPolyDeriv(this.fwdPos, T); },
       mvToTemp(E) { return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, this.tMin, this.tMax); }
     };
 
-    // Thermocouple Type N (NIST ITS-90: -270°C to 1300°C)
+    // Thermocouple Type N (NIST ITS-90: -200°C to 1300°C)
     const TYPE_N = {
-      tMin: -270, tMax: 1300, eMin: -4.345, eMax: 47.513,
-      fwdNeg: [0, 2.6159105962e-2, 1.0957484228e-5, -9.3841111554e-8, -4.6412039759e-11, -2.6303357716e-12, -2.2653438003e-14, -7.6089300791e-17, -9.3419667835e-20],
-      fwdPos: [0, 2.5929394601e-2, 1.5710141880e-5, 4.3825627237e-8, -2.5261169794e-10, 6.4311819339e-13, -1.0063471519e-15, 9.9745338992e-19, -6.0863245607e-22, 2.0849229339e-25, -3.0682196151e-29],
+      tMin: -200, tMax: 1300, eMin: -3.990, eMax: 47.513,
+      fwdNeg: [0.0, 0.261591059620e-1, 0.109574842280e-4, -0.938411115540e-7, -0.464120397590e-10, -0.263033577160e-11, -0.226534380030e-13, -0.760893007910e-16, -0.934196678350e-19],
+      fwdPos: [0.0, 0.259293946010e-1, 0.157101418800e-4, 0.438256272370e-7, -0.252611697940e-9, 0.643118193390e-12, -0.100634715190e-14, 0.997453389920e-18, -0.608632456070e-21, 0.208492293390e-24, -0.306821961510e-28],
       tempToMv(T) { return T < 0 ? evalPoly(this.fwdNeg, T) : evalPoly(this.fwdPos, T); },
       derivMvPerC(T) { return T < 0 ? evalPolyDeriv(this.fwdNeg, T) : evalPolyDeriv(this.fwdPos, T); },
       mvToTemp(E) { return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, this.tMin, this.tMax); }
@@ -1792,9 +1867,9 @@
     // Thermocouple Type R (NIST ITS-90: -50°C to 1768°C)
     const TYPE_R = {
       tMin: -50, tMax: 1768, eMin: -0.226, eMax: 21.103,
-      fwdLow: [0, 5.28961729765e-3, 1.39166589782e-5, -2.38855693017e-8, 3.56916001063e-11, -4.62347666298e-14, 5.00777441034e-17, -3.73105886191e-20, 1.57716482367e-23, -2.81038625251e-27],
-      fwdMid: [2.95157925316, -2.52061251332e-3, 1.59564501865e-5, -7.64085947576e-9, 2.05305291024e-12, -2.93359668173e-16],
-      fwdHigh: [152.232118209, -0.268819888545, 1.71280280471e-4, -3.45895706453e-8, -9.34633971046e-15],
+      fwdLow: [0.0, 0.528961729765e-2, 0.139166589782e-4, -0.238855693017e-7, 0.356916001063e-10, -0.462347666298e-13, 0.500777441034e-16, -0.373105886191e-19, 0.157716482367e-22, -0.281038625251e-26],
+      fwdMid: [0.295157925316e1, -0.252061251332e-2, 0.159564501865e-4, -0.764085947576e-8, 0.205305291024e-11, -0.293359668173e-15],
+      fwdHigh: [0.152232118209e3, -0.268819888545, 0.171280280471e-3, -0.345895706453e-7, -0.934633971046e-14],
       tempToMv(T) {
         if (T < 1064.18) return evalPoly(this.fwdLow, T);
         if (T < 1664.5) return evalPoly(this.fwdMid, T);
@@ -1808,19 +1883,83 @@
       mvToTemp(E) { return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, this.tMin, this.tMax); }
     };
 
-    // Thermocouple Type B (NIST ITS-90: 0°C to 1820°C; inverse strictly monotonic above 50°C)
+    // Thermocouple Type B (NIST ITS-90: 0°C to 1820°C; inverse monotonic from 50°C)
     const TYPE_B = {
       tMin: 0, tMax: 1820, eMin: 0.002, eMax: 13.820,
-      fwdLow: [0, -2.4650818346e-4, 5.9040421171e-6, -1.3257931636e-9, 1.5668291901e-12, -1.6944529240e-15, 6.2990347094e-19],
-      fwdHigh: [-3.8938168621, 2.8571747470e-2, -8.4885104785e-5, 1.5785280164e-7, -1.6835344864e-10, 1.1109794013e-13, -4.4515431033e-17, 9.8975640821e-21, -9.3791330289e-25],
+      fwdLow: [0.0, -0.246508183460e-3, 0.590404211710e-5, -0.132579316360e-8, 0.156682919010e-11, -0.169445292400e-14, 0.629903470940e-18],
+      fwdHigh: [-0.389381686210e1, 0.285717474700e-1, -0.848851047850e-4, 0.157852801640e-6, -0.168353448640e-9, 0.111097940130e-12, -0.445154310330e-16, 0.989756408210e-20, -0.937913302890e-24],
       tempToMv(T) { return T < 630.615 ? evalPoly(this.fwdLow, T) : evalPoly(this.fwdHigh, T); },
       derivMvPerC(T) { return T < 630.615 ? evalPolyDeriv(this.fwdLow, T) : evalPolyDeriv(this.fwdHigh, T); },
       mvToTemp(E) { return solveMonotonicInverse((t) => this.tempToMv(t), (t) => this.derivMvPerC(t), E, 50, this.tMax); }
     };
 
-    // Platinum RTD Factory (IEC 60751, alpha = 0.00385)
-    function createPtRTD(R0) {
-      const A = 3.9083e-3, B = -5.775e-7, C = -4.183e-12;
+    // Thermocouple Type L (DIN 43710 Fe / CuNi: -200°C to 900°C)
+    const TYPE_L = createTableTC([
+      [-200, -8.15], [-150, -6.60], [-100, -4.75], [-50, -2.51], [0, 0.00],
+      [50, 2.65], [100, 5.37], [150, 8.12], [200, 10.95], [250, 13.75],
+      [300, 16.56], [350, 19.36], [400, 22.16], [450, 24.97], [500, 27.85],
+      [550, 30.80], [600, 33.67], [650, 36.69], [700, 39.72], [750, 42.92],
+      [800, 46.23], [850, 49.55], [900, 53.14]
+    ]);
+
+    // Thermocouple Type U (DIN 43710 Cu / CuNi: -200°C to 600°C)
+    const TYPE_U = createTableTC([
+      [-200, -5.70], [-150, -4.64], [-100, -3.40], [-50, -1.85], [0, 0.00],
+      [50, 2.05], [100, 4.25], [150, 6.62], [200, 9.20], [250, 11.92],
+      [300, 14.88], [350, 18.01], [400, 21.37], [450, 24.91], [500, 28.60],
+      [550, 32.43], [600, 36.38]
+    ]);
+
+    // Thermocouple Type C (W-5%Re / W-26%Re, ASTM E988: 0°C to 2315°C)
+    const TYPE_C = (() => {
+      const c = [-0.234471, 7.190027e-3, 3.956443e-6, -1.842722e-9, 3.471851e-13, -2.616792e-17];
+      const fwd = (T) => T === 0 ? 0 : (evalPoly(c, T * 1.8 + 32) - evalPoly(c, 32));
+      const deriv = (T) => evalPolyDeriv(c, T * 1.8 + 32) * 1.8;
+      return {
+        tMin: 0, tMax: 2315, eMin: 0, eMax: fwd(2315),
+        tempToMv: fwd,
+        derivMvPerC: deriv,
+        mvToTemp(E) { return solveMonotonicInverse(fwd, deriv, E, 0, 2315); }
+      };
+    })();
+
+    // Thermocouple Type D (W-3%Re / W-25%Re, ASTM E988: 0°C to 2315°C)
+    const TYPE_D = (() => {
+      const low = [0, 9.5685256e-3, 2.0592621e-5, -1.8464573e-8, 7.9498033e-12, -1.4240735e-15];
+      const high = [0, 9.9109462e-3, 1.8666488e-5, -1.4935266e-8, 5.3743821e-12, -7.9026726e-16];
+      const fwd = (T) => T < 783 ? evalPoly(low, T) : evalPoly(high, T);
+      const deriv = (T) => T < 783 ? evalPolyDeriv(low, T) : evalPolyDeriv(high, T);
+      return {
+        tMin: 0, tMax: 2315, eMin: 0, eMax: fwd(2315),
+        tempToMv: fwd,
+        derivMvPerC: deriv,
+        mvToTemp(E) { return solveMonotonicInverse(fwd, deriv, E, 0, 2315); }
+      };
+    })();
+
+    // Thermocouple Type G (W / W-26%Re, ASTM E1751: 0°C to 2315°C)
+    const TYPE_G = (() => {
+      const c = [-1.580014e-2, 2.883146e-4, 6.783829e-6, -1.795965e-9, 2.125270e-13, -1.176051e-17];
+      const fwd = (T) => T === 0 ? 0 : (evalPoly(c, T * 1.8 + 32) - evalPoly(c, 32));
+      const deriv = (T) => evalPolyDeriv(c, T * 1.8 + 32) * 1.8;
+      return {
+        tMin: 0, tMax: 2315, eMin: 0, eMax: fwd(2315),
+        tempToMv: fwd,
+        derivMvPerC: deriv,
+        mvToTemp(E) { return solveMonotonicInverse(fwd, deriv, E, 0, 2315); }
+      };
+    })();
+
+    // Thermocouple Type A (W-5%Re / W-20%Re, IEC 60584-1: 0°C to 2500°C)
+    const TYPE_A = createTableTC([
+      [0, 0.000], [100, 1.387], [200, 2.944], [300, 4.633], [400, 6.418],
+      [500, 8.268], [600, 10.157], [700, 12.063], [800, 13.970], [900, 15.864],
+      [1000, 17.734], [1200, 21.375], [1400, 24.850], [1600, 28.133],
+      [1800, 31.198], [2000, 34.020], [2200, 36.578], [2400, 38.855], [2500, 39.895]
+    ]);
+
+    // Platinum RTD Factory (Callendar-Van Dusen — IEC 385, JIS 3916, US 3926)
+    function createPtRTD(R0, A = 3.9083e-3, B = -5.775e-7, C = -4.183e-12, tMin = -200, tMax = 850) {
       const fwd = (T) => T >= 0
         ? R0 * (1 + A * T + B * T * T)
         : R0 * (1 + A * T + B * T * T + C * (T - 100) * Math.pow(T, 3));
@@ -1828,16 +1967,16 @@
         ? R0 * (A + 2 * B * T)
         : R0 * (A + 2 * B * T + C * (4 * Math.pow(T, 3) - 300 * T * T));
       return {
-        R0, tMin: -200, tMax: 850, rMin: fwd(-200), rMax: fwd(850),
+        R0, tMin, tMax, rMin: fwd(tMin), rMax: fwd(tMax),
         tempToOhm: fwd,
         derivOhmPerC: deriv,
-        ohmToTemp(R) { return solveMonotonicInverse(fwd, deriv, R, -200, 850); }
+        ohmToTemp(R) { return solveMonotonicInverse(fwd, deriv, R, tMin, tMax); }
       };
     }
 
-    // Nickel RTD Ni100 (DIN 43760: -60°C to 250°C)
-    const RTD_NI100 = (() => {
-      const R0 = 100, A = 5.485e-3, B = 6.65e-6, C = 2.805e-11, D = -2e-17;
+    // Nickel RTD Factory (DIN 43760: α = 0.00617, -60°C to 250°C)
+    function createNiDinRTD(R0) {
+      const A = 5.485e-3, B = 6.65e-6, C = 2.805e-11, D = -2e-17;
       const fwd = (T) => R0 * (1 + A * T + B * T * T + C * Math.pow(T, 4) + D * Math.pow(T, 6));
       const deriv = (T) => R0 * (A + 2 * B * T + 4 * C * Math.pow(T, 3) + 6 * D * Math.pow(T, 5));
       return {
@@ -1846,11 +1985,37 @@
         derivOhmPerC: deriv,
         ohmToTemp(R) { return solveMonotonicInverse(fwd, deriv, R, -60, 250); }
       };
+    }
+
+    // Nickel Ni120 RTD (US / Minco α = 0.00672: -80°C to 260°C)
+    const RTD_NI120 = (() => {
+      const R0 = 120, A = 5.80195e-3, B = 7.99492e-6, C = 1.07855e-8;
+      const fwd = (T) => R0 * (1 + A * T + B * T * T + C * Math.pow(T, 3));
+      const deriv = (T) => R0 * (A + 2 * B * T + 3 * C * T * T);
+      return {
+        R0, tMin: -80, tMax: 260, rMin: fwd(-80), rMax: fwd(260),
+        tempToOhm: fwd,
+        derivOhmPerC: deriv,
+        ohmToTemp(R) { return solveMonotonicInverse(fwd, deriv, R, -80, 260); }
+      };
     })();
 
-    // Copper RTD Cu50 (GOST 6651 / α = 0.00428: -50°C to 180°C)
-    const RTD_CU50 = (() => {
-      const R0 = 50, A = 4.28e-3, B = -6.2032e-7, C = 8.5154e-10;
+    // Copper Cu10 RTD (SAMA α = 0.00427, 10Ω @ 25°C -> R0 = 9.035Ω @ 0°C)
+    const RTD_CU10 = (() => {
+      const R0 = 9.035, A = 4.274e-3, B = -1.65e-7;
+      const fwd = (T) => R0 * (1 + A * T + B * T * T);
+      const deriv = (T) => R0 * (A + 2 * B * T);
+      return {
+        R0, tMin: -200, tMax: 260, rMin: fwd(-200), rMax: fwd(260),
+        tempToOhm: fwd,
+        derivOhmPerC: deriv,
+        ohmToTemp(R) { return solveMonotonicInverse(fwd, deriv, R, -200, 260); }
+      };
+    })();
+
+    // Copper RTD Factory (GOST 6651 / α = 0.00428: -50°C to 180°C)
+    function createCuGostRTD(R0) {
+      const A = 4.28e-3, B = -6.2032e-7, C = 8.5154e-10;
       const fwd = (T) => T >= 0 ? R0 * (1 + A * T) : R0 * (1 + A * T + B * T * (T + 6.7) + C * Math.pow(T, 3));
       const deriv = (T) => T >= 0 ? R0 * A : R0 * (A + B * (2 * T + 6.7) + 3 * C * T * T);
       return {
@@ -1859,15 +2024,23 @@
         derivOhmPerC: deriv,
         ohmToTemp(R) { return solveMonotonicInverse(fwd, deriv, R, -50, 180); }
       };
-    })();
+    }
 
     const RTD_PT100 = createPtRTD(100);
+    const RTD_PT50 = createPtRTD(50);
+    const RTD_PT200 = createPtRTD(200);
     const RTD_PT500 = createPtRTD(500);
     const RTD_PT1000 = createPtRTD(1000);
+    const RTD_PT100_JIS = createPtRTD(100, 3.9739e-3, -5.870e-7, -4.4e-12, -200, 650);
+    const RTD_PT100_US = createPtRTD(100, 3.9848e-3, -5.870e-7, -4.0e-12, -200, 650);
+    const RTD_NI100 = createNiDinRTD(100);
+    const RTD_NI1000 = createNiDinRTD(1000);
+    const RTD_CU50 = createCuGostRTD(50);
+    const RTD_CU100 = createCuGostRTD(100);
 
     /**
      * ============================================================================
-     * 2. SENSOR METADATA & BILINGUAL DICTIONARY (DEFAULT: ENGLISH LTR)
+     * 2. SENSOR METADATA & BILINGUAL DICTIONARY
      * ============================================================================
      */
     const SENSOR_META = {
@@ -1885,32 +2058,29 @@
         name: 'Pt100', isTC: false, unit: 'Ω', model: RTD_PT100, defaultMeas: '138.51', defaultTemp: '100.0',
         detailEn: 'Pt100 RTD • Pure Platinum Element (R₀ = 100Ω, α = 0.00385) • -200 to 850°C • IEC 60751',
         detailAr: 'حساس Pt100 • عنصر بلاتين نقي (R₀ = 100Ω, α = 0.00385) • المدى -200 إلى 850°C • IEC 60751'
-      }
-    };
-
-    const MORE_SENSOR_META = {
+      },
       J: {
         name: 'Type J', isTC: true, unit: 'mV', model: TYPE_J, defaultMeas: '10.000', defaultTemp: '200.0',
         detailEn: 'Type J • (+) Iron (Fe) / (-) Constantan (CuNi) • -210 to 1200°C • NIST ITS-90',
         detailAr: 'تايب J • سبيكة (+) حديد (Fe) / (-) كونستانتان (CuNi) • المدى -210 إلى 1200°C • NIST ITS-90'
       },
       T: {
-        name: 'Type T', isTC: true, unit: 'mV', model: TYPE_T, defaultMeas: '4.279', defaultTemp: '100.0',
-        detailEn: 'Type T • (+) Copper (Cu) / (-) Constantan (CuNi) • -270 to 400°C • NIST ITS-90',
-        detailAr: 'تايب T • سبيكة (+) نحاس (Cu) / (-) كونستانتان (CuNi) • المدى -270 إلى 400°C • NIST ITS-90'
+        name: 'Type T', isTC: true, unit: 'mV', model: TYPE_T, defaultMeas: '5.000', defaultTemp: '120.0',
+        detailEn: 'Type T • (+) Copper (Cu) / (-) Constantan (CuNi) • -200 to 400°C • NIST ITS-90',
+        detailAr: 'تايب T • سبيكة (+) نحاس (Cu) / (-) كونستانتان (CuNi) • المدى -200 إلى 400°C • NIST ITS-90'
       },
       E: {
-        name: 'Type E', isTC: true, unit: 'mV', model: TYPE_E, defaultMeas: '13.421', defaultTemp: '200.0',
-        detailEn: 'Type E • (+) Chromel (NiCr) / (-) Constantan (CuNi) • -270 to 1000°C • NIST ITS-90',
-        detailAr: 'تايب E • سبيكة (+) كروميل (NiCr) / (-) كونستانتان (CuNi) • المدى -270 إلى 1000°C • NIST ITS-90'
+        name: 'Type E', isTC: true, unit: 'mV', model: TYPE_E, defaultMeas: '10.000', defaultTemp: '150.0',
+        detailEn: 'Type E • (+) Chromel (NiCr) / (-) Constantan (CuNi) • -200 to 1000°C • NIST ITS-90',
+        detailAr: 'تايب E • سبيكة (+) كروميل (NiCr) / (-) كونستانتان (CuNi) • المدى -200 إلى 1000°C • NIST ITS-90'
       },
       N: {
         name: 'Type N', isTC: true, unit: 'mV', model: TYPE_N, defaultMeas: '10.000', defaultTemp: '300.0',
-        detailEn: 'Type N • (+) Nicrosil (NiCrSi) / (-) Nisil (NiSi) • -270 to 1300°C • NIST ITS-90',
-        detailAr: 'تايب N • سبيكة (+) نيكروسيل / (-) نيسيل • المدى -270 إلى 1300°C • NIST ITS-90'
+        detailEn: 'Type N • (+) Nicrosil / (-) Nisil • -200 to 1300°C • NIST ITS-90',
+        detailAr: 'تايب N • سبيكة (+) نيكروسيل / (-) نيسيل • المدى -200 إلى 1300°C • NIST ITS-90'
       },
       R: {
-        name: 'Type R', isTC: true, unit: 'mV', model: TYPE_R, defaultMeas: '5.583', defaultTemp: '600.0',
+        name: 'Type R', isTC: true, unit: 'mV', model: TYPE_R, defaultMeas: '5.000', defaultTemp: '550.0',
         detailEn: 'Type R • (+) Platinum-13% Rhodium / (-) Pure Platinum • -50 to 1768°C • NIST ITS-90',
         detailAr: 'تايب R • سبيكة (+) بلاتين-13% ريديوم / (-) بلاتين نقي • المدى -50 إلى 1768°C • NIST ITS-90'
       },
@@ -1918,6 +2088,36 @@
         name: 'Type B', isTC: true, unit: 'mV', model: TYPE_B, defaultMeas: '4.834', defaultTemp: '1000.0',
         detailEn: 'Type B • (+) Pt-30% Rhodium / (-) Pt-6% Rhodium • 50 to 1820°C • NIST ITS-90',
         detailAr: 'تايب B • سبيكة (+) بلاتين-30% ريديوم / (-) بلاتين-6% ريديوم • المدى 50 إلى 1820°C • NIST ITS-90'
+      },
+      L: {
+        name: 'Type L', isTC: true, unit: 'mV', model: TYPE_L, defaultMeas: '10.950', defaultTemp: '200.0',
+        detailEn: 'Type L • (+) Iron (Fe) / (-) Constantan (CuNi) • -200 to 900°C • DIN 43710',
+        detailAr: 'تايب L • سبيكة (+) حديد (Fe) / (-) كونستانتان (CuNi) • المدى -200 إلى 900°C • DIN 43710'
+      },
+      U: {
+        name: 'Type U', isTC: true, unit: 'mV', model: TYPE_U, defaultMeas: '9.200', defaultTemp: '200.0',
+        detailEn: 'Type U • (+) Copper (Cu) / (-) Constantan (CuNi) • -200 to 600°C • DIN 43710',
+        detailAr: 'تايب U • سبيكة (+) نحاس (Cu) / (-) كونستانتان (CuNi) • المدى -200 إلى 600°C • DIN 43710'
+      },
+      C: {
+        name: 'Type C', isTC: true, unit: 'mV', model: TYPE_C, defaultMeas: '18.226', defaultTemp: '1000.0',
+        detailEn: 'Type C • (+) W-5%Re / (-) W-26%Re • 0 to 2315°C • ASTM E988 / IEC 60584-1',
+        detailAr: 'تايب C • سبيكة (+) تنجستن-5% رينيوم / (-) تنجستن-26% رينيوم • 0 إلى 2315°C • ASTM E988'
+      },
+      D: {
+        name: 'Type D', isTC: true, unit: 'mV', model: TYPE_D, defaultMeas: '17.900', defaultTemp: '1000.0',
+        detailEn: 'Type D • (+) W-3%Re / (-) W-25%Re • 0 to 2315°C • ASTM E988',
+        detailAr: 'تايب D • سبيكة (+) تنجستن-3% رينيوم / (-) تنجستن-25% رينيوم • 0 إلى 2315°C • ASTM E988'
+      },
+      G: {
+        name: 'Type G', isTC: true, unit: 'mV', model: TYPE_G, defaultMeas: '12.389', defaultTemp: '1000.0',
+        detailEn: 'Type G • (+) Pure Tungsten (W) / (-) W-26%Re • 0 to 2315°C • ASTM E1751',
+        detailAr: 'تايب G • سبيكة (+) تنجستن نقي / (-) تنجستن-26% رينيوم • 0 إلى 2315°C • ASTM E1751'
+      },
+      A: {
+        name: 'Type A', isTC: true, unit: 'mV', model: TYPE_A, defaultMeas: '17.734', defaultTemp: '1000.0',
+        detailEn: 'Type A • (+) W-5%Re / (-) W-20%Re • 0 to 2500°C • IEC 60584-1',
+        detailAr: 'تايب A • سبيكة (+) تنجستن-5% رينيوم / (-) تنجستن-20% رينيوم • 0 إلى 2500°C • IEC 60584-1'
       },
       PT1000: {
         name: 'Pt1000', isTC: false, unit: 'Ω', model: RTD_PT1000, defaultMeas: '1385.06', defaultTemp: '100.0',
@@ -1929,15 +2129,55 @@
         detailEn: 'Pt500 RTD • Pure Platinum Element (R₀ = 500Ω, α = 0.00385) • -200 to 850°C • IEC 60751',
         detailAr: 'حساس Pt500 • عنصر بلاتين نقي (R₀ = 500Ω, α = 0.00385) • المدى -200 إلى 850°C • IEC 60751'
       },
+      PT200: {
+        name: 'Pt200', isTC: false, unit: 'Ω', model: RTD_PT200, defaultMeas: '277.01', defaultTemp: '100.0',
+        detailEn: 'Pt200 RTD • Pure Platinum Element (R₀ = 200Ω, α = 0.00385) • -200 to 850°C • IEC 60751',
+        detailAr: 'حساس Pt200 • عنصر بلاتين نقي (R₀ = 200Ω, α = 0.00385) • المدى -200 إلى 850°C • IEC 60751'
+      },
+      PT50: {
+        name: 'Pt50', isTC: false, unit: 'Ω', model: RTD_PT50, defaultMeas: '69.25', defaultTemp: '100.0',
+        detailEn: 'Pt50 RTD • Pure Platinum Element (R₀ = 50Ω, α = 0.00385) • -200 to 850°C • IEC 60751',
+        detailAr: 'حساس Pt50 • عنصر بلاتين نقي (R₀ = 50Ω, α = 0.00385) • المدى -200 إلى 850°C • IEC 60751'
+      },
+      PT100_JIS: {
+        name: 'Pt100 (JIS)', isTC: false, unit: 'Ω', model: RTD_PT100_JIS, defaultMeas: '139.16', defaultTemp: '100.0',
+        detailEn: 'Pt100 JIS • Platinum Element (R₀ = 100Ω, α = 0.003916) • -200 to 650°C • JIS C1604',
+        detailAr: 'حساس Pt100 ياباني (JIS) • بلاتين (R₀ = 100Ω, α = 0.003916) • المدى -200 إلى 650°C • JIS C1604'
+      },
+      PT100_US: {
+        name: 'Pt100 (US)', isTC: false, unit: 'Ω', model: RTD_PT100_US, defaultMeas: '139.26', defaultTemp: '100.0',
+        detailEn: 'Pt100 US • Reference Platinum (R₀ = 100Ω, α = 0.003926) • -200 to 650°C • US / ASTM',
+        detailAr: 'حساس Pt100 أمريكي (US) • بلاتين (R₀ = 100Ω, α = 0.003926) • المدى -200 إلى 650°C • ASTM'
+      },
       NI100: {
         name: 'Ni100', isTC: false, unit: 'Ω', model: RTD_NI100, defaultMeas: '161.78', defaultTemp: '100.0',
         detailEn: 'Ni100 RTD • Pure Nickel Element (R₀ = 100Ω, α = 0.00617) • -60 to 250°C • DIN 43760',
         detailAr: 'حساس Ni100 • عنصر نيكل نقي (R₀ = 100Ω, α = 0.00617) • المدى -60 إلى 250°C • DIN 43760'
       },
+      NI1000: {
+        name: 'Ni1000', isTC: false, unit: 'Ω', model: RTD_NI1000, defaultMeas: '1617.80', defaultTemp: '100.0',
+        detailEn: 'Ni1000 RTD • Pure Nickel Element (R₀ = 1000Ω, α = 0.00617) • -60 to 250°C • DIN 43760',
+        detailAr: 'حساس Ni1000 • عنصر نيكل نقي (R₀ = 1000Ω, α = 0.00617) • المدى -60 إلى 250°C • DIN 43760'
+      },
+      NI120: {
+        name: 'Ni120', isTC: false, unit: 'Ω', model: RTD_NI120, defaultMeas: '200.64', defaultTemp: '100.0',
+        detailEn: 'Ni120 RTD • Nickel Element (R₀ = 120Ω, α = 0.00672) • -80 to 260°C • Minco / US',
+        detailAr: 'حساس Ni120 • عنصر نيكل (R₀ = 120Ω, α = 0.00672) • المدى -80 إلى 260°C • Minco / US'
+      },
+      CU10: {
+        name: 'Cu10', isTC: false, unit: 'Ω', model: RTD_CU10, defaultMeas: '12.88', defaultTemp: '100.0',
+        detailEn: 'Cu10 RTD • Copper Element (10Ω @ 25°C, R₀ = 9.035Ω, α = 0.00427) • -200 to 260°C • SAMA',
+        detailAr: 'حساس Cu10 • عنصر نحاس (10Ω عند 25°C، R₀ = 9.035Ω، α = 0.00427) • المدى -200 إلى 260°C'
+      },
       CU50: {
         name: 'Cu50', isTC: false, unit: 'Ω', model: RTD_CU50, defaultMeas: '71.40', defaultTemp: '100.0',
         detailEn: 'Cu50 RTD • Pure Copper Element (R₀ = 50Ω, α = 0.00428) • -50 to 180°C • GOST 6651',
         detailAr: 'حساس Cu50 • عنصر نحاس نقي (R₀ = 50Ω, α = 0.00428) • المدى -50 إلى 180°C • GOST 6651'
+      },
+      CU100: {
+        name: 'Cu100', isTC: false, unit: 'Ω', model: RTD_CU100, defaultMeas: '142.80', defaultTemp: '100.0',
+        detailEn: 'Cu100 RTD • Pure Copper Element (R₀ = 100Ω, α = 0.00428) • -50 to 180°C • GOST 6651',
+        detailAr: 'حساس Cu100 • عنصر نحاس نقي (R₀ = 100Ω, α = 0.00428) • المدى -50 إلى 180°C • GOST 6651'
       }
     };
 
@@ -1947,8 +2187,8 @@
         navCalc: 'Calculator',
         navTable: 'Ref Table',
         navMore: 'All Sensors',
-        moreGroupTc: 'Thermocouples (NIST ITS-90)',
-        moreGroupRtd: 'RTDs (Platinum / Nickel / Copper)',
+        moreGroupTc: 'Thermocouples (12 Types — ITS-90 / DIN / ASTM)',
+        moreGroupRtd: 'RTDs (12 Types — Pt / Ni / Cu)',
         modeMvToTemp: 'mV → Temp',
         modeTempToMv: 'Temp → mV',
         modeOhmToTemp: 'Ω → Temp',
@@ -1976,7 +2216,7 @@
         resTcUncomp: 'Uncompensated Temp (0°C Ref)',
         resTcSimComp: 'Net mV to Inject at Ambient',
         resTcSimUncomp: 'Standard EMF at 0°C (mV)',
-        resRtdMeas: 'Measured RTD Temp',
+        resRtdMeas: 'Measured Temp (RTD)',
         resRtdSim: 'Target Resistance Output (Ω)',
         outOfRange: 'Out of Range',
         enterValidNum: 'Enter a valid number',
@@ -2012,8 +2252,8 @@
         navCalc: 'الحاسبة',
         navTable: 'الجدول',
         navMore: 'باقي الحساسات',
-        moreGroupTc: 'الثرموكابل (NIST ITS-90)',
-        moreGroupRtd: 'حساسات المقاومة (RTD)',
+        moreGroupTc: 'الثرموكابل (12 نوع — ITS-90 / DIN / ASTM)',
+        moreGroupRtd: 'حساسات المقاومة RTD (12 نوع — Pt / Ni / Cu)',
         modeMvToTemp: 'mV → حرارة',
         modeTempToMv: 'حرارة → mV',
         modeOhmToTemp: 'Ω → حرارة',
@@ -2076,16 +2316,20 @@
 
     /**
      * ============================================================================
-     * 3. APPLICATION STATE & PERSISTENCE
+     * 3. APPLICATION STATE & PERSISTENCE (Default RTD Wiring = 3-Wire)
      * ============================================================================
      */
-    const STORAGE_KEY = 'temp_converter_v11';
-    const TAB_ORDER = ['calc', 'table', 'more'];
+    const STORAGE_KEY = 'temp_converter_v12';
+    const MORE_SENSORS = [
+      'J', 'T', 'E', 'N', 'R', 'B', 'L', 'U', 'C', 'D', 'G', 'A',
+      'PT1000', 'PT500', 'PT200', 'PT50', 'PT100_JIS', 'PT100_US',
+      'NI100', 'NI1000', 'NI120', 'CU10', 'CU50', 'CU100'
+    ];
 
     const state = {
       lang: 'en',
       theme: 'dark',
-      activeTab: 'calc',
+      activeTabIdx: 0,
       sensor: 'K',
       mode: 'MEAS_TO_TEMP',
       cjcEnabled: true,
@@ -2099,6 +2343,7 @@
       tableRtdOffsetMode: 'STD',
       tableSearch: '',
       lastValidResult: null,
+      // All Sensors Tab State
       moreSensor: 'J',
       moreMode: 'MEAS_TO_TEMP',
       moreCjcEnabled: true,
@@ -2116,17 +2361,18 @@
         if (saved.lang === 'en' || saved.lang === 'ar') state.lang = saved.lang;
         if (saved.theme === 'dark' || saved.theme === 'light') state.theme = saved.theme;
         if (['K', 'S', 'PT100'].includes(saved.sensor)) state.sensor = saved.sensor;
+        if (MORE_SENSORS.includes(saved.moreSensor)) state.moreSensor = saved.moreSensor;
         if (typeof saved.cjcEnabled === 'boolean') state.cjcEnabled = saved.cjcEnabled;
+        if (typeof saved.moreCjcEnabled === 'boolean') state.moreCjcEnabled = saved.moreCjcEnabled;
         if (saved.ambientUnit === 'C' || saved.ambientUnit === 'F') state.ambientUnit = saved.ambientUnit;
         if (typeof saved.ambientValue === 'number' && Number.isFinite(saved.ambientValue)) state.ambientValue = saved.ambientValue;
         if (['2W', '3W', '4W'].includes(saved.rtdWiring)) state.rtdWiring = saved.rtdWiring;
+        if (['2W', '3W', '4W'].includes(saved.moreRtdWiring)) state.moreRtdWiring = saved.moreRtdWiring;
         if (typeof saved.wireResistance === 'number' && Number.isFinite(saved.wireResistance)) state.wireResistance = saved.wireResistance;
         if (typeof saved.rtdMismatch === 'number' && Number.isFinite(saved.rtdMismatch)) state.rtdMismatch = saved.rtdMismatch;
-        if (MORE_SENSOR_META[saved.moreSensor]) state.moreSensor = saved.moreSensor;
-        if (['2W', '3W', '4W'].includes(saved.moreRtdWiring)) state.moreRtdWiring = saved.moreRtdWiring;
-      } catch (err) {
-        // Ignore storage restrictions
-      }
+        if (typeof saved.moreWireResistance === 'number' && Number.isFinite(saved.moreWireResistance)) state.moreWireResistance = saved.moreWireResistance;
+        if (typeof saved.moreRtdMismatch === 'number' && Number.isFinite(saved.moreRtdMismatch)) state.moreRtdMismatch = saved.moreRtdMismatch;
+      } catch (err) {}
     }
 
     function savePersistedState() {
@@ -2135,23 +2381,24 @@
           lang: state.lang,
           theme: state.theme,
           sensor: state.sensor,
+          moreSensor: state.moreSensor,
           cjcEnabled: state.cjcEnabled,
+          moreCjcEnabled: state.moreCjcEnabled,
           ambientUnit: state.ambientUnit,
           ambientValue: parseFloat(elAmbientInput.value) || 20.0,
           rtdWiring: state.rtdWiring,
+          moreRtdWiring: state.moreRtdWiring,
           wireResistance: parseFloat(elWireResInput.value) || 0,
           rtdMismatch: parseFloat(elMismatchInput.value) || 0,
-          moreSensor: state.moreSensor,
-          moreRtdWiring: state.moreRtdWiring
+          moreWireResistance: parseFloat(elMoreWireInput.value) || 0,
+          moreRtdMismatch: parseFloat(elMoreMismatchInput.value) || 0
         }));
-      } catch (err) {
-        // Ignore storage restrictions
-      }
+      } catch (err) {}
     }
 
-    // Core DOM References
-    const elTabsViewport = document.getElementById('tabs-viewport');
-    const elTabsTrack = document.getElementById('tabs-track');
+    // DOM References
+    const elPagerViewport = document.getElementById('pager-viewport');
+    const elPagerTrack = document.getElementById('pager-track');
     const elNavIndicator = document.getElementById('nav-indicator');
 
     const elMainInput = document.getElementById('main-input');
@@ -2161,29 +2408,11 @@
     const elWireResInput = document.getElementById('wire-res-input');
     const elMismatchInput = document.getElementById('mismatch-input');
     const elTblWireResInput = document.getElementById('tbl-wire-res-input');
-    const elValidationAlert = document.getElementById('validation-alert');
-    const elValidationMsg = document.getElementById('validation-msg');
-    const elPrimaryResult = document.getElementById('primary-result');
-    const elSecondaryResult = document.getElementById('secondary-result');
-    const elReadoutMetrics = document.getElementById('readout-metrics');
-    const elResultSubtitle = document.getElementById('result-subtitle');
-    const elBreakdownContainer = document.getElementById('breakdown-container');
 
     const elMoreMainInput = document.getElementById('more-main-input');
-    const elMoreWireResInput = document.getElementById('more-wire-res-input');
+    const elMoreWireInput = document.getElementById('more-wire-input');
     const elMoreMismatchInput = document.getElementById('more-mismatch-input');
-    const elMoreValidationAlert = document.getElementById('more-validation-alert');
-    const elMoreValidationMsg = document.getElementById('more-validation-msg');
-    const elMorePrimaryResult = document.getElementById('more-primary-result');
-    const elMoreSecondaryResult = document.getElementById('more-secondary-result');
-    const elMoreReadoutMetrics = document.getElementById('more-readout-metrics');
-    const elMoreResultSubtitle = document.getElementById('more-result-subtitle');
-    const elMoreBreakdownContainer = document.getElementById('more-breakdown-container');
 
-    const setText = (id, text) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = text;
-    };
     const cToF = (c) => (c * 9 / 5) + 32;
     const fToC = (f) => (f - 32) * 5 / 9;
     const cToK = (c) => c + 273.15;
@@ -2208,9 +2437,9 @@
       return Number.isNaN(k) ? 0 : k;
     }
 
-    function getEffectiveMoreRtdOffset() {
+    function getMoreEffectiveRtdOffset() {
       if (state.moreRtdWiring === '2W') {
-        const w = parseFloat(elMoreWireResInput.value);
+        const w = parseFloat(elMoreWireInput.value);
         return (Number.isNaN(w) || w < 0) ? 0 : w;
       }
       if (state.moreRtdWiring === '3W') {
@@ -2223,10 +2452,10 @@
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
-      setText('toast-msg', msg);
+      document.getElementById('toast-msg').textContent = msg;
       toast.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
     }
 
     function copyTextToClipboard(text) {
@@ -2249,117 +2478,92 @@
 
     /**
      * ============================================================================
-     * 4. SMOOTH HORIZONTAL SWIPE PAGER (RTL & LTR AWARE, GPU-ACCELERATED)
+     * 4. SMOOTH SWIPE PAGER (REVEALS BOTH OUTGOING & INCOMING TABS DURING DRAG)
      * ============================================================================
      */
-    function updatePagerPosition(animate = true) {
-      const idx = Math.max(0, TAB_ORDER.indexOf(state.activeTab));
-      const sign = state.lang === 'ar' ? 1 : -1;
-      elTabsTrack.classList.toggle('dragging', !animate);
+    function goToTab(idx, animate = true) {
+      const clamped = Math.max(0, Math.min(2, idx));
+      state.activeTabIdx = clamped;
+      elPagerTrack.classList.toggle('dragging', !animate);
       elNavIndicator.classList.toggle('dragging', !animate);
-      elTabsTrack.style.transform = `translate3d(${sign * idx * 100}%, 0, 0)`;
-      elNavIndicator.style.transform = `translate3d(${-sign * idx * 100}%, 0, 0)`;
-    }
+      elPagerTrack.style.transform = `translate3d(-${clamped * (100 / 3)}%, 0, 0)`;
+      elNavIndicator.style.transform = `translate3d(${clamped * 100}%, 0, 0)`;
 
-    function switchTab(tabName, animate = true) {
-      if (!TAB_ORDER.includes(tabName)) tabName = 'calc';
-      state.activeTab = tabName;
-      updatePagerPosition(animate);
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
+        btn.classList.toggle('active', parseInt(btn.dataset.tabIdx, 10) === clamped);
       });
     }
 
-    function initSmoothSwipePager() {
-      let startX = 0;
-      let startY = 0;
-      let startTime = 0;
-      let currentDx = 0;
-      let lock = null;
-      let active = false;
+    (function setupSwipePager() {
+      let startX = 0, startY = 0, startTime = 0;
+      let isTracking = false, isHorizontal = false, lastDx = 0;
 
-      elTabsViewport.addEventListener('touchstart', (e) => {
+      elPagerViewport.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
-        const touch = e.touches[0];
-        startX = touch.clientX;
-        startY = touch.clientY;
+        const tag = e.target.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
         startTime = performance.now();
-        currentDx = 0;
-        lock = null;
-        active = true;
+        isTracking = true;
+        isHorizontal = false;
+        lastDx = 0;
       }, { passive: true });
 
-      elTabsViewport.addEventListener('touchmove', (e) => {
-        if (!active || e.touches.length !== 1) return;
-        const touch = e.touches[0];
-        const dx = touch.clientX - startX;
-        const dy = touch.clientY - startY;
+      elPagerViewport.addEventListener('touchmove', (e) => {
+        if (!isTracking || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
 
-        if (!lock) {
-          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-          if (Math.abs(dx) > Math.abs(dy) * 1.15) {
-            lock = 'x';
-            elTabsTrack.classList.add('dragging');
+        if (!isHorizontal) {
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+            isHorizontal = true;
+            elPagerTrack.classList.add('dragging');
             elNavIndicator.classList.add('dragging');
+          } else if (Math.abs(dy) > 10) {
+            isTracking = false;
+            return;
           } else {
-            lock = 'y';
-            active = false;
             return;
           }
         }
 
-        if (lock === 'x') {
-          e.preventDefault();
-          const width = elTabsViewport.clientWidth || window.innerWidth || 1;
-          const idx = TAB_ORDER.indexOf(state.activeTab);
-          const isRtl = state.lang === 'ar';
-          const sign = isRtl ? 1 : -1;
-
-          const pullingPastStart = idx === 0 && (isRtl ? dx < 0 : dx > 0);
-          const pullingPastEnd = idx === TAB_ORDER.length - 1 && (isRtl ? dx > 0 : dx < 0);
-          const dampedDx = (pullingPastStart || pullingPastEnd) ? dx * 0.28 : dx;
-          currentDx = dx;
-
-          const nextPx = (sign * idx * width) + dampedDx;
-          elTabsTrack.style.transform = `translate3d(${nextPx}px, 0, 0)`;
-
-          const navProgress = Math.max(0, Math.min(TAB_ORDER.length - 1, idx + (isRtl ? dampedDx / width : -dampedDx / width)));
-          elNavIndicator.style.transform = `translate3d(${-sign * navProgress * 100}%, 0, 0)`;
+        lastDx = dx;
+        const vw = elPagerViewport.clientWidth || window.innerWidth;
+        let effectiveDx = dx;
+        if ((state.activeTabIdx === 0 && dx > 0) || (state.activeTabIdx === 2 && dx < 0)) {
+          effectiveDx = dx * 0.25;
         }
-      }, { passive: false });
+        const basePx = -state.activeTabIdx * vw;
+        elPagerTrack.style.transform = `translate3d(${basePx + effectiveDx}px, 0, 0)`;
 
-      const finishSwipe = () => {
-        if (!active) return;
-        active = false;
-        if (lock !== 'x') return;
+        const progress = Math.max(0, Math.min(2, state.activeTabIdx - effectiveDx / vw));
+        elNavIndicator.style.transform = `translate3d(${progress * 100}%, 0, 0)`;
+      }, { passive: true });
 
-        const width = elTabsViewport.clientWidth || window.innerWidth || 1;
-        const elapsed = Math.max(1, performance.now() - startTime);
-        const velocity = currentDx / elapsed;
-        const idx = TAB_ORDER.indexOf(state.activeTab);
-        const isRtl = state.lang === 'ar';
+      function endSwipe() {
+        if (!isTracking) return;
+        isTracking = false;
+        if (!isHorizontal) return;
 
-        let targetIdx = idx;
-        const movedEnough = Math.abs(currentDx) > width * 0.22;
-        const fastFlick = Math.abs(velocity) > 0.35 && Math.abs(currentDx) > 24;
+        const vw = elPagerViewport.clientWidth || window.innerWidth;
+        const dt = Math.max(1, performance.now() - startTime);
+        const velocity = lastDx / dt;
+        let nextIdx = state.activeTabIdx;
 
-        if (movedEnough || fastFlick) {
-          targetIdx = isRtl
-            ? (currentDx > 0 ? idx + 1 : idx - 1)
-            : (currentDx < 0 ? idx + 1 : idx - 1);
-          targetIdx = Math.max(0, Math.min(TAB_ORDER.length - 1, targetIdx));
-        }
+        if (lastDx < -vw * 0.22 || velocity < -0.35) nextIdx = Math.min(2, state.activeTabIdx + 1);
+        else if (lastDx > vw * 0.22 || velocity > 0.35) nextIdx = Math.max(0, state.activeTabIdx - 1);
 
-        switchTab(TAB_ORDER[targetIdx], true);
-      };
+        goToTab(nextIdx, true);
+      }
 
-      elTabsViewport.addEventListener('touchend', finishSwipe, { passive: true });
-      elTabsViewport.addEventListener('touchcancel', finishSwipe, { passive: true });
-    }
+      elPagerViewport.addEventListener('touchend', endSwipe, { passive: true });
+      elPagerViewport.addEventListener('touchcancel', endSwipe, { passive: true });
+    })();
 
     /**
      * ============================================================================
-     * 5. UI RENDERING & CALCULATIONS (TAB 1, TAB 2, TAB 3)
+     * 5. SHARED CALCULATION & RENDERING ENGINE
      * ============================================================================
      */
     function renderAmbientPresets() {
@@ -2383,75 +2587,238 @@
       document.querySelectorAll('.tbl-wire-pill').forEach(btn => {
         btn.classList.toggle('emerald-active', Math.abs(tblCurr - parseFloat(btn.dataset.tblWire)) < 0.005);
       });
-    }
-
-    function updateMoreWirePresetHighlight() {
-      const curr = parseFloat(elMoreWireResInput.value) || 0;
+      const moreCurr = parseFloat(elMoreWireInput.value) || 0;
       document.querySelectorAll('.more-wire-pill').forEach(btn => {
-        btn.classList.toggle('emerald-active', Math.abs(curr - parseFloat(btn.dataset.moreWire)) < 0.005);
+        btn.classList.toggle('emerald-active', Math.abs(moreCurr - parseFloat(btn.dataset.moreWire)) < 0.005);
       });
     }
 
-    function applyLanguageAndTheme() {
+    function runSensorCalculation(cfg) {
       const t = I18N[state.lang];
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-      document.documentElement.setAttribute('data-theme', state.theme);
+      const meta = SENSOR_META[cfg.sensorKey];
+      const model = meta.model;
+      const rawVal = parseFloat(cfg.inputEl.value);
 
-      document.getElementById('icon-sun').classList.toggle('hidden', state.theme !== 'dark');
-      document.getElementById('icon-moon').classList.toggle('hidden', state.theme === 'dark');
+      cfg.alertEl.classList.add('hidden');
+      cfg.setResult(null);
 
-      setText('btn-lang-toggle', t.langBtn);
-      setText('nav-label-calc', t.navCalc);
-      setText('nav-label-table', t.navTable);
-      setText('nav-label-more', t.navMore);
+      if (meta.isTC) {
+        const tAmbC = getAmbientCelsius();
+        const eCjcPreview = (cfg.cjcEnabled && tAmbC >= model.tMin && tAmbC <= model.tMax) ? model.tempToMv(tAmbC) : 0;
+        cfg.cjcLiveEl.textContent = cfg.cjcEnabled ? `${eCjcPreview >= 0 ? '+' : ''}${fmt(eCjcPreview, 3)} mV` : '0°C Ref';
+      }
 
-      setText('copy-btn-text', t.copyBtn);
-      setText('cjc-panel-title', t.cjcPanelTitle);
-      setText('cjc-mode-on', t.cjcOn);
-      setText('cjc-mode-off', t.cjcOff);
+      if (Number.isNaN(rawVal)) {
+        cfg.primaryEl.textContent = '---';
+        cfg.secondaryEl.textContent = t.enterValidNum;
+        cfg.metricsEl.innerHTML = '';
+        cfg.breakdownEl.innerHTML = '';
+        return;
+      }
 
-      setText('rtd-panel-title', t.rtdPanelTitle);
-      setText('rtd-2w-label', t.rtd2wLabel);
-      setText('rtd-3w-status', t.rtd3wStatus);
-      setText('rtd-3w-label', t.rtd3wLabel);
-      setText('rtd-4w-status', t.rtd4wStatus);
-      setText('details-summary-title', t.detailsSummary);
+      if (meta.isTC) {
+        const tAmbC = getAmbientCelsius();
+        const ambStr = `${fmt(parseFloat(elAmbientInput.value) || 0, 1)}°${state.ambientUnit}`;
 
-      setText('tbl-cjc-title', t.tblCjcTitle);
-      setText('tbl-rtd-title', t.tblRtdTitle);
-      setText('tbl-rtd-std', t.tblRtdStd);
-      setText('tbl-rtd-off', t.tblRtdOff);
-      document.getElementById('table-search').placeholder = t.tblSearchPlaceholder;
-      setText('th-tbl-act', t.thTblAct);
-      setText('tbl-tap-hint', t.tblTapHint);
+        if (cfg.cjcEnabled && (tAmbC < model.tMin || tAmbC > model.tMax)) {
+          cfg.alertEl.classList.remove('hidden');
+          cfg.alertMsgEl.textContent = `Ambient (${ambStr}) out of range (${model.tMin}..${model.tMax}°C)`;
+          cfg.primaryEl.textContent = t.outOfRange;
+          cfg.secondaryEl.textContent = '---';
+          cfg.metricsEl.innerHTML = '';
+          return;
+        }
 
-      setText('more-group-tc-lbl', t.moreGroupTc);
-      setText('more-group-rtd-lbl', t.moreGroupRtd);
-      setText('more-copy-btn-text', t.copyBtn);
-      setText('more-cjc-title', t.cjcPanelTitle);
-      setText('more-cjc-on', t.cjcOn);
-      setText('more-cjc-off', t.cjcOff);
-      setText('more-rtd-title', t.rtdPanelTitle);
-      setText('more-rtd-2w-label', t.rtd2wLabel);
-      setText('more-rtd-3w-status', t.rtd3wStatus);
-      setText('more-rtd-3w-label', t.rtd3wLabel);
-      setText('more-rtd-4w-status', t.rtd4wStatus);
-      setText('more-details-summary', t.detailsSummary);
+        const eCjc = cfg.cjcEnabled ? model.tempToMv(tAmbC) : 0;
 
-      document.querySelectorAll('.wiring-btn[data-wiring], .wiring-btn[data-more-wiring]').forEach(btn => {
-        const w = btn.dataset.wiring || btn.dataset.moreWiring;
-        if (w === '2W') btn.textContent = t.wiring2W;
-        if (w === '3W') btn.textContent = t.wiring3W;
-        if (w === '4W') btn.textContent = t.wiring4W;
-      });
+        if (cfg.mode === 'MEAS_TO_TEMP') {
+          const eTotal = rawVal + eCjc;
+          if (eTotal < model.eMin || eTotal > model.eMax) {
+            cfg.alertEl.classList.remove('hidden');
+            cfg.alertMsgEl.textContent = `Total EMF (${fmt(eTotal, 3)} mV) exceeds ${meta.name} range (${model.eMin.toFixed(2)}..${model.eMax.toFixed(2)} mV)`;
+            cfg.primaryEl.textContent = t.outOfRange;
+            cfg.secondaryEl.textContent = `${model.eMin.toFixed(2)}..${model.eMax.toFixed(2)} mV`;
+            cfg.metricsEl.innerHTML = '';
+            return;
+          }
+          const tempC = model.mvToTemp(eTotal);
+          const uncompC = (rawVal >= model.eMin && rawVal <= model.eMax) ? model.mvToTemp(rawVal) : NaN;
+          const sensUv = model.derivMvPerC(tempC) * 1000;
 
-      updateSensorUI();
-      calculateAndRender();
-      renderReferenceTable();
-      updateMoreUI();
-      calculateMoreAndRender();
-      updatePagerPosition(false);
+          cfg.subtitleEl.textContent = cfg.cjcEnabled ? t.resTcComp : t.resTcUncomp;
+          cfg.primaryEl.textContent = `${fmt(tempC, 2)} °C`;
+          cfg.secondaryEl.textContent = `${fmt(cToF(tempC), 1)} °F | ${fmt(cToK(tempC), 1)} K`;
+          cfg.metricsEl.innerHTML = `
+            <div class="metric-box"><span class="metric-label">${t.mUncomp}</span><span class="metric-val num-ltr">${Number.isFinite(uncompC) ? fmt(uncompC, 2) + '°C' : '---'}</span></div>
+            <div class="metric-box"><span class="metric-label">${t.mCjcOffset}</span><span class="metric-val amber num-ltr">${eCjc >= 0 ? '+' : ''}${fmt(eCjc, 3)} mV</span></div>
+            <div class="metric-box"><span class="metric-label">${t.mTotalEmf}</span><span class="metric-val cyan num-ltr">${fmt(eTotal, 3)} mV</span></div>
+          `;
+          cfg.breakdownEl.innerHTML = `
+            <div class="breakdown-row"><span>${t.rowMeasMv}</span><strong class="num-ltr">${fmt(rawVal, 4)} mV</strong></div>
+            <div class="breakdown-row"><span>${t.rowAmbCjc} (${cfg.cjcEnabled ? ambStr : 'OFF'})</span><strong class="num-ltr" style="color:var(--accent-amber);">${eCjc >= 0 ? '+' : ''}${fmt(eCjc, 4)} mV</strong></div>
+            <div class="breakdown-row"><span>${t.rowTotalMv}</span><strong class="num-ltr" style="color:var(--accent-cyan);">${fmt(eTotal, 4)} mV</strong></div>
+            <div class="breakdown-row"><span>${t.mSens}</span><strong class="num-ltr">${fmt(sensUv, 1)} µV/°C</strong></div>
+          `;
+          cfg.setResult({
+            sensor: meta.name,
+            signalStr: `${fmt(rawVal, 3)} mV`,
+            compStr: cfg.cjcEnabled ? `CJC ${ambStr}` : '0°C Ref',
+            tempStr: `${fmt(tempC, 2)} °C (${fmt(cToF(tempC), 1)} °F)`
+          });
+        } else {
+          if (rawVal < model.tMin || rawVal > model.tMax) {
+            cfg.alertEl.classList.remove('hidden');
+            cfg.alertMsgEl.textContent = `Temp (${rawVal}°C) outside ${meta.name} range (${model.tMin}..${model.tMax}°C)`;
+            cfg.primaryEl.textContent = t.outOfRange;
+            cfg.secondaryEl.textContent = '---';
+            cfg.metricsEl.innerHTML = '';
+            return;
+          }
+          const eIdeal0C = model.tempToMv(rawVal);
+          const eInject = eIdeal0C - eCjc;
+          const sensUv = model.derivMvPerC(rawVal) * 1000;
+
+          cfg.subtitleEl.textContent = cfg.cjcEnabled ? t.resTcSimComp : t.resTcSimUncomp;
+          cfg.primaryEl.textContent = `${fmt(eInject, 3)} mV`;
+          cfg.secondaryEl.textContent = `${fmt(rawVal, 1)} °C | ${fmt(cToF(rawVal), 1)} °F`;
+          cfg.metricsEl.innerHTML = `
+            <div class="metric-box"><span class="metric-label">${t.mIdeal0C}</span><span class="metric-val num-ltr">${fmt(eIdeal0C, 3)} mV</span></div>
+            <div class="metric-box"><span class="metric-label">${t.mCjcOffset}</span><span class="metric-val amber num-ltr">${eCjc >= 0 ? '-' : '+'}${fmt(Math.abs(eCjc), 3)} mV</span></div>
+            <div class="metric-box"><span class="metric-label">${t.mSens}</span><span class="metric-val cyan num-ltr">${fmt(sensUv, 1)} µV/°C</span></div>
+          `;
+          cfg.breakdownEl.innerHTML = `
+            <div class="breakdown-row"><span>${t.rowTargetTemp}</span><strong class="num-ltr">${fmt(rawVal, 2)} °C</strong></div>
+            <div class="breakdown-row"><span>${t.rowIdeal0CMv}</span><strong class="num-ltr">${fmt(eIdeal0C, 4)} mV</strong></div>
+            <div class="breakdown-row"><span>${t.rowSubAmbMv} (${cfg.cjcEnabled ? ambStr : 'OFF'})</span><strong class="num-ltr" style="color:var(--accent-amber);">-${fmt(eCjc, 4)} mV</strong></div>
+            <div class="breakdown-row"><span>${t.rowInjectMv}</span><strong class="num-ltr" style="color:var(--accent-cyan);">${fmt(eInject, 4)} mV</strong></div>
+          `;
+          cfg.setResult({
+            sensor: meta.name,
+            signalStr: `${fmt(eInject, 3)} mV`,
+            compStr: cfg.cjcEnabled ? `CJC ${ambStr}` : '0°C Ref',
+            tempStr: `${fmt(rawVal, 2)} °C (${fmt(cToF(rawVal), 1)} °F)`
+          });
+        }
+      } else {
+        const rOffset = cfg.getRtdOffset();
+        const wiringLabel = cfg.rtdWiring === '2W' ? '2-Wire' : (cfg.rtdWiring === '3W' ? '3-Wire' : '4-Wire');
+
+        if (cfg.mode === 'MEAS_TO_TEMP') {
+          const rNet = rawVal - rOffset;
+          if (rNet < model.rMin || rNet > model.rMax) {
+            cfg.alertEl.classList.remove('hidden');
+            cfg.alertMsgEl.textContent = `Net Resistance (${fmt(rNet, 2)} Ω) outside ${meta.name} range (${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω)`;
+            cfg.primaryEl.textContent = t.outOfRange;
+            cfg.secondaryEl.textContent = `${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω`;
+            cfg.metricsEl.innerHTML = '';
+            return;
+          }
+          const tempC = model.ohmToTemp(rNet);
+          const sensOhm = model.derivOhmPerC(tempC);
+
+          cfg.subtitleEl.textContent = `${t.resRtdMeas} • ${wiringLabel}`;
+          cfg.primaryEl.textContent = `${fmt(tempC, 2)} °C`;
+          cfg.secondaryEl.textContent = `${fmt(cToF(tempC), 1)} °F | ${fmt(cToK(tempC), 1)} K`;
+          cfg.metricsEl.innerHTML = `
+            <div class="metric-box"><span class="metric-label">${t.mNetElem}</span><span class="metric-val emerald num-ltr">${fmt(rNet, 2)} Ω</span></div>
+            <div class="metric-box"><span class="metric-label">${t.mLeadOff} (${wiringLabel})</span><span class="metric-val num-ltr">${rOffset >= 0 ? '-' : '+'}${fmt(Math.abs(rOffset), 2)} Ω</span></div>
+            <div class="metric-box"><span class="metric-label">${t.mSens}</span><span class="metric-val cyan num-ltr">${fmt(sensOhm, 3)} Ω/°C</span></div>
+          `;
+          cfg.breakdownEl.innerHTML = `
+            <div class="breakdown-row"><span>${t.mWiring}:</span><strong class="num-ltr">${wiringLabel}</strong></div>
+            <div class="breakdown-row"><span>${t.rowTotalR}</span><strong class="num-ltr">${fmt(rawVal, 3)} Ω</strong></div>
+            <div class="breakdown-row"><span>${t.rowWireR}</span><strong class="num-ltr" style="color:var(--accent-emerald);">${rOffset >= 0 ? '-' : '+'}${fmt(Math.abs(rOffset), 3)} Ω</strong></div>
+            <div class="breakdown-row"><span>${t.rowNetR}</span><strong class="num-ltr" style="color:var(--accent-cyan);">${fmt(rNet, 3)} Ω</strong></div>
+          `;
+          cfg.setResult({
+            sensor: meta.name,
+            signalStr: `${fmt(rawVal, 2)} Ω`,
+            compStr: `${wiringLabel}${rOffset !== 0 ? ` (${rOffset > 0 ? '-' : '+'}${fmt(Math.abs(rOffset), 2)} Ω)` : ''}`,
+            tempStr: `${fmt(tempC, 2)} °C (${fmt(cToF(tempC), 1)} °F)`
+          });
+        } else {
+          if (rawVal < model.tMin || rawVal > model.tMax) {
+            cfg.alertEl.classList.remove('hidden');
+            cfg.alertMsgEl.textContent = `Temp (${rawVal}°C) outside ${meta.name} range (${model.tMin}..${model.tMax}°C)`;
+            cfg.primaryEl.textContent = t.outOfRange;
+            cfg.secondaryEl.textContent = '---';
+            cfg.metricsEl.innerHTML = '';
+            return;
+          }
+          const rElement = model.tempToOhm(rawVal);
+          const rTotal = rElement + rOffset;
+          const sensOhm = model.derivOhmPerC(rawVal);
+
+          cfg.subtitleEl.textContent = `${t.resRtdSim} • ${wiringLabel}`;
+          cfg.primaryEl.textContent = `${fmt(rTotal, 3)} Ω`;
+          cfg.secondaryEl.textContent = `${fmt(rawVal, 1)} °C | ${fmt(cToF(rawVal), 1)} °F`;
+          cfg.metricsEl.innerHTML = `
+            <div class="metric-box"><span class="metric-label">${t.mNetElem}</span><span class="metric-val emerald num-ltr">${fmt(rElement, 2)} Ω</span></div>
+            <div class="metric-box"><span class="metric-label">${t.mLeadOff} (${wiringLabel})</span><span class="metric-val num-ltr">${rOffset >= 0 ? '+' : ''}${fmt(rOffset, 2)} Ω</span></div>
+            <div class="metric-box"><span class="metric-label">${t.mSens}</span><span class="metric-val cyan num-ltr">${fmt(sensOhm, 3)} Ω/°C</span></div>
+          `;
+          cfg.breakdownEl.innerHTML = `
+            <div class="breakdown-row"><span>${t.mWiring}:</span><strong class="num-ltr">${wiringLabel}</strong></div>
+            <div class="breakdown-row"><span>${t.rowTargetTemp}</span><strong class="num-ltr">${fmt(rawVal, 2)} °C</strong></div>
+            <div class="breakdown-row"><span>${t.rowNetR}</span><strong class="num-ltr">${fmt(rElement, 3)} Ω</strong></div>
+            <div class="breakdown-row"><span>${t.rowSetR}</span><strong class="num-ltr" style="color:var(--accent-cyan);">${fmt(rTotal, 3)} Ω</strong></div>
+          `;
+          cfg.setResult({
+            sensor: meta.name,
+            signalStr: `${fmt(rTotal, 2)} Ω`,
+            compStr: `${wiringLabel}${rOffset !== 0 ? ` (${rOffset > 0 ? '+' : ''}${fmt(rOffset, 2)} Ω)` : ''}`,
+            tempStr: `${fmt(rawVal, 2)} °C (${fmt(cToF(rawVal), 1)} °F)`
+          });
+        }
+      }
+    }
+
+    function calculateAndRender() {
+      try {
+        runSensorCalculation({
+          sensorKey: state.sensor,
+          mode: state.mode,
+          cjcEnabled: state.cjcEnabled,
+          rtdWiring: state.rtdWiring,
+          getRtdOffset: getEffectiveRtdOffset,
+          inputEl: elMainInput,
+          alertEl: document.getElementById('validation-alert'),
+          alertMsgEl: document.getElementById('validation-msg'),
+          cjcLiveEl: document.getElementById('cjc-live-mv'),
+          subtitleEl: document.getElementById('result-subtitle'),
+          primaryEl: document.getElementById('primary-result'),
+          secondaryEl: document.getElementById('secondary-result'),
+          metricsEl: document.getElementById('readout-metrics'),
+          breakdownEl: document.getElementById('breakdown-container'),
+          setResult: (r) => { state.lastValidResult = r; }
+        });
+      } catch (err) {
+        document.getElementById('primary-result').textContent = 'ERR';
+      }
+    }
+
+    function calculateAndRenderMore() {
+      try {
+        runSensorCalculation({
+          sensorKey: state.moreSensor,
+          mode: state.moreMode,
+          cjcEnabled: state.moreCjcEnabled,
+          rtdWiring: state.moreRtdWiring,
+          getRtdOffset: getMoreEffectiveRtdOffset,
+          inputEl: elMoreMainInput,
+          alertEl: document.getElementById('more-validation-alert'),
+          alertMsgEl: document.getElementById('more-validation-msg'),
+          cjcLiveEl: document.getElementById('more-cjc-live-mv'),
+          subtitleEl: document.getElementById('more-result-subtitle'),
+          primaryEl: document.getElementById('more-primary-result'),
+          secondaryEl: document.getElementById('more-secondary-result'),
+          metricsEl: document.getElementById('more-readout-metrics'),
+          breakdownEl: document.getElementById('more-breakdown-container'),
+          setResult: (r) => { state.moreLastValidResult = r; }
+        });
+      } catch (err) {
+        document.getElementById('more-primary-result').textContent = 'ERR';
+      }
     }
 
     function updateSensorUI() {
@@ -2465,8 +2832,8 @@
       });
 
       const detailText = state.lang === 'ar' ? meta.detailAr : meta.detailEn;
-      setText('calc-sensor-detail', detailText);
-      setText('tbl-sensor-detail', detailText);
+      document.getElementById('calc-sensor-detail').textContent = detailText;
+      document.getElementById('tbl-sensor-detail').textContent = detailText;
 
       const btnFwd = document.getElementById('mode-meas-to-temp');
       const btnRev = document.getElementById('mode-temp-to-meas');
@@ -2476,15 +2843,15 @@
       btnRev.classList.toggle('active', state.mode === 'TEMP_TO_MEAS');
 
       if (state.mode === 'MEAS_TO_TEMP') {
-        setText('main-input-label', meta.isTC ? t.labelMeasMv : t.labelMeasOhm);
-        setText('main-input-unit', meta.unit);
-        setText('range-badge', meta.isTC
+        document.getElementById('main-input-label').textContent = meta.isTC ? t.labelMeasMv : t.labelMeasOhm;
+        document.getElementById('main-input-unit').textContent = meta.unit;
+        document.getElementById('range-badge').textContent = meta.isTC
           ? `${model.eMin.toFixed(2)}..${model.eMax.toFixed(2)} mV`
-          : `${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω`);
+          : `${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω`;
       } else {
-        setText('main-input-label', t.labelTargetTemp);
-        setText('main-input-unit', '°C');
-        setText('range-badge', `${model.tMin}..${model.tMax} °C`);
+        document.getElementById('main-input-label').textContent = t.labelTargetTemp;
+        document.getElementById('main-input-unit').textContent = '°C';
+        document.getElementById('range-badge').textContent = `${model.tMin}..${model.tMax} °C`;
       }
 
       document.getElementById('cjc-panel').classList.toggle('hidden', !meta.isTC);
@@ -2509,7 +2876,7 @@
       document.getElementById('rtd-4w-body').classList.toggle('hidden', state.rtdWiring !== '4W');
 
       const rtdOffset = getEffectiveRtdOffset();
-      setText('rtd-live-offset-pill', `${rtdOffset >= 0 ? '+' : ''}${fmt(rtdOffset, 2)} Ω`);
+      document.getElementById('rtd-live-offset-pill').textContent = `${rtdOffset >= 0 ? '+' : ''}${fmt(rtdOffset, 2)} Ω`;
 
       const tAmbC = getAmbientCelsius();
       const ambVal = parseFloat(elAmbientInput.value) || 0;
@@ -2518,251 +2885,39 @@
       if (meta.isTC) {
         const cjcMv = (tAmbC >= model.tMin && tAmbC <= model.tMax) ? model.tempToMv(tAmbC) : 0;
         const offsetMv = state.tableRefMode === 'AMB' ? -cjcMv : 0;
-        setText('tbl-cjc-offset-pill', state.tableRefMode === 'AMB'
+        document.getElementById('tbl-cjc-offset-pill').textContent = state.tableRefMode === 'AMB'
           ? `CJC: ${offsetMv >= 0 ? '+' : ''}${fmt(offsetMv, 3)} mV @ ${ambStr}`
-          : `Ref: 0.000 mV (0°C)`);
-        setText('th-tbl-sig', state.tableRefMode === 'AMB' ? `mV (CJC @ ${ambStr})` : 'mV (vs 0°C)');
+          : `Ref: 0.000 mV (0°C)`;
+        document.getElementById('th-tbl-sig').textContent = state.tableRefMode === 'AMB'
+          ? `mV (CJC @ ${ambStr})`
+          : 'mV (vs 0°C)';
       } else {
         const wiringLabel = state.rtdWiring === '2W' ? t.wiring2W : (state.rtdWiring === '3W' ? t.wiring3W : t.wiring4W);
         const appliedOffset = state.tableRtdOffsetMode === 'OFFSET' ? rtdOffset : 0;
         document.getElementById('tbl-rtd-std').classList.toggle('active', state.tableRtdOffsetMode === 'STD');
         document.getElementById('tbl-rtd-off').classList.toggle('active', state.tableRtdOffsetMode === 'OFFSET');
-        setText('tbl-rtd-lead-pill', state.tableRtdOffsetMode === 'OFFSET'
+        document.getElementById('tbl-rtd-lead-pill').textContent = state.tableRtdOffsetMode === 'OFFSET'
           ? `${wiringLabel} • Offset: ${appliedOffset >= 0 ? '+' : ''}${fmt(appliedOffset, 2)} Ω`
-          : `${wiringLabel} • Standard Element (0.00 Ω)`);
+          : `${wiringLabel} • Standard Element (0.00 Ω)`;
         document.getElementById('tbl-rtd-offset-editor').classList.toggle('hidden', state.tableRtdOffsetMode !== 'OFFSET');
-        setText('tbl-rtd-offset-label', `${wiringLabel} Offset (Ω)`);
-        setText('th-tbl-sig', appliedOffset !== 0 ? 'R + Offset (Ω)' : 'R (Ω)');
+        document.getElementById('tbl-rtd-offset-label').textContent = `${wiringLabel} Offset (Ω)`;
+        document.getElementById('th-tbl-sig').textContent = appliedOffset !== 0 ? 'R + Offset (Ω)' : 'R (Ω)';
       }
     }
 
-    function runSensorCalculation(cfg) {
+    function updateMoreSensorUI() {
       const t = I18N[state.lang];
-      const {
-        meta, mode, cjcEnabled, rtdWiring, rtdOffset,
-        rawVal, elAlert, elAlertMsg, elPrimary, elSecondary,
-        elMetrics, elSubtitle, elBreakdown, elCjcLiveMv
-      } = cfg;
-      const model = meta.model;
-
-      elAlert.classList.add('hidden');
-      let validResult = null;
-
-      if (meta.isTC) {
-        const tAmbC = getAmbientCelsius();
-        const eCjcPreview = (cjcEnabled && tAmbC >= model.tMin && tAmbC <= model.tMax)
-          ? model.tempToMv(tAmbC)
-          : 0;
-        elCjcLiveMv.textContent = cjcEnabled
-          ? `${eCjcPreview >= 0 ? '+' : ''}${fmt(eCjcPreview, 3)} mV`
-          : '0°C Ref';
-      }
-
-      if (Number.isNaN(rawVal)) {
-        elPrimary.textContent = '---';
-        elSecondary.textContent = t.enterValidNum;
-        elMetrics.innerHTML = '';
-        elBreakdown.innerHTML = '';
-        return null;
-      }
-
-      if (meta.isTC) {
-        const tAmbC = getAmbientCelsius();
-        const ambStr = `${fmt(parseFloat(elAmbientInput.value) || 0, 1)}°${state.ambientUnit}`;
-
-        if (cjcEnabled && (tAmbC < model.tMin || tAmbC > model.tMax)) {
-          elAlert.classList.remove('hidden');
-          elAlertMsg.textContent = `Ambient (${ambStr}) out of range (${model.tMin}..${model.tMax}°C)`;
-          elPrimary.textContent = t.outOfRange;
-          elSecondary.textContent = '---';
-          elMetrics.innerHTML = '';
-          return null;
-        }
-
-        const eCjc = cjcEnabled ? model.tempToMv(tAmbC) : 0;
-
-        if (mode === 'MEAS_TO_TEMP') {
-          const eTotal = rawVal + eCjc;
-          if (eTotal < model.eMin || eTotal > model.eMax) {
-            elAlert.classList.remove('hidden');
-            elAlertMsg.textContent = `Total EMF (${fmt(eTotal, 3)} mV) exceeds ${meta.name} range (${model.eMin}..${model.eMax} mV)`;
-            elPrimary.textContent = t.outOfRange;
-            elSecondary.textContent = `${model.eMin}..${model.eMax} mV`;
-            elMetrics.innerHTML = '';
-            return null;
-          }
-
-          const tempC = model.mvToTemp(eTotal);
-          const uncompC = (rawVal >= model.eMin && rawVal <= model.eMax) ? model.mvToTemp(rawVal) : NaN;
-          const sensUv = model.derivMvPerC(tempC) * 1000;
-
-          elSubtitle.textContent = cjcEnabled ? t.resTcComp : t.resTcUncomp;
-          elPrimary.textContent = `${fmt(tempC, 2)} °C`;
-          elSecondary.textContent = `${fmt(cToF(tempC), 1)} °F | ${fmt(cToK(tempC), 1)} K`;
-          elMetrics.innerHTML = `
-            <div class="metric-box"><span class="metric-label">${t.mUncomp}</span><span class="metric-val num-ltr">${Number.isFinite(uncompC) ? fmt(uncompC, 2) + '°C' : '---'}</span></div>
-            <div class="metric-box"><span class="metric-label">${t.mCjcOffset}</span><span class="metric-val amber num-ltr">${eCjc >= 0 ? '+' : ''}${fmt(eCjc, 3)} mV</span></div>
-            <div class="metric-box"><span class="metric-label">${t.mTotalEmf}</span><span class="metric-val cyan num-ltr">${fmt(eTotal, 3)} mV</span></div>
-          `;
-          elBreakdown.innerHTML = `
-            <div class="breakdown-row"><span>${t.rowMeasMv}</span><strong class="num-ltr">${fmt(rawVal, 4)} mV</strong></div>
-            <div class="breakdown-row"><span>${t.rowAmbCjc} (${cjcEnabled ? ambStr : 'OFF'})</span><strong class="num-ltr" style="color:var(--accent-amber);">${eCjc >= 0 ? '+' : ''}${fmt(eCjc, 4)} mV</strong></div>
-            <div class="breakdown-row"><span>${t.rowTotalMv}</span><strong class="num-ltr" style="color:var(--accent-cyan);">${fmt(eTotal, 4)} mV</strong></div>
-            <div class="breakdown-row"><span>${t.mSens}</span><strong class="num-ltr">${fmt(sensUv, 1)} µV/°C</strong></div>
-          `;
-          validResult = {
-            sensor: meta.name,
-            signalStr: `${fmt(rawVal, 3)} mV`,
-            compStr: cjcEnabled ? `CJC ${ambStr}` : '0°C Ref',
-            tempStr: `${fmt(tempC, 2)} °C (${fmt(cToF(tempC), 1)} °F)`
-          };
-        } else {
-          if (rawVal < model.tMin || rawVal > model.tMax) {
-            elAlert.classList.remove('hidden');
-            elAlertMsg.textContent = `Temp (${rawVal}°C) outside ${meta.name} range (${model.tMin}..${model.tMax}°C)`;
-            elPrimary.textContent = t.outOfRange;
-            elSecondary.textContent = '---';
-            elMetrics.innerHTML = '';
-            return null;
-          }
-
-          const eIdeal0C = model.tempToMv(rawVal);
-          const eInject = eIdeal0C - eCjc;
-          const sensUv = model.derivMvPerC(rawVal) * 1000;
-
-          elSubtitle.textContent = cjcEnabled ? t.resTcSimComp : t.resTcSimUncomp;
-          elPrimary.textContent = `${fmt(eInject, 3)} mV`;
-          elSecondary.textContent = `${fmt(rawVal, 1)} °C | ${fmt(cToF(rawVal), 1)} °F`;
-          elMetrics.innerHTML = `
-            <div class="metric-box"><span class="metric-label">${t.mIdeal0C}</span><span class="metric-val num-ltr">${fmt(eIdeal0C, 3)} mV</span></div>
-            <div class="metric-box"><span class="metric-label">${t.mCjcOffset}</span><span class="metric-val amber num-ltr">${eCjc >= 0 ? '-' : '+'}${fmt(Math.abs(eCjc), 3)} mV</span></div>
-            <div class="metric-box"><span class="metric-label">${t.mSens}</span><span class="metric-val cyan num-ltr">${fmt(sensUv, 1)} µV/°C</span></div>
-          `;
-          elBreakdown.innerHTML = `
-            <div class="breakdown-row"><span>${t.rowTargetTemp}</span><strong class="num-ltr">${fmt(rawVal, 2)} °C</strong></div>
-            <div class="breakdown-row"><span>${t.rowIdeal0CMv}</span><strong class="num-ltr">${fmt(eIdeal0C, 4)} mV</strong></div>
-            <div class="breakdown-row"><span>${t.rowSubAmbMv} (${cjcEnabled ? ambStr : 'OFF'})</span><strong class="num-ltr" style="color:var(--accent-amber);">-${fmt(eCjc, 4)} mV</strong></div>
-            <div class="breakdown-row"><span>${t.rowInjectMv}</span><strong class="num-ltr" style="color:var(--accent-cyan);">${fmt(eInject, 4)} mV</strong></div>
-          `;
-          validResult = {
-            sensor: meta.name,
-            signalStr: `${fmt(eInject, 3)} mV`,
-            compStr: cjcEnabled ? `CJC ${ambStr}` : '0°C Ref',
-            tempStr: `${fmt(rawVal, 2)} °C (${fmt(cToF(rawVal), 1)} °F)`
-          };
-        }
-      } else {
-        const wiringLabel = rtdWiring === '2W' ? '2-Wire' : (rtdWiring === '3W' ? '3-Wire' : '4-Wire');
-
-        if (mode === 'MEAS_TO_TEMP') {
-          const rNet = rawVal - rtdOffset;
-          if (rNet < model.rMin || rNet > model.rMax) {
-            elAlert.classList.remove('hidden');
-            elAlertMsg.textContent = `Net Resistance (${fmt(rNet, 2)} Ω) outside ${meta.name} range (${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω)`;
-            elPrimary.textContent = t.outOfRange;
-            elSecondary.textContent = `${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω`;
-            elMetrics.innerHTML = '';
-            return null;
-          }
-
-          const tempC = model.ohmToTemp(rNet);
-          const sensOhm = model.derivOhmPerC(tempC);
-
-          elSubtitle.textContent = `${t.resRtdMeas} • ${wiringLabel}`;
-          elPrimary.textContent = `${fmt(tempC, 2)} °C`;
-          elSecondary.textContent = `${fmt(cToF(tempC), 1)} °F | ${fmt(cToK(tempC), 1)} K`;
-          elMetrics.innerHTML = `
-            <div class="metric-box"><span class="metric-label">${t.mNetElem}</span><span class="metric-val emerald num-ltr">${fmt(rNet, 2)} Ω</span></div>
-            <div class="metric-box"><span class="metric-label">${t.mLeadOff} (${wiringLabel})</span><span class="metric-val num-ltr">${rtdOffset >= 0 ? '-' : '+'}${fmt(Math.abs(rtdOffset), 2)} Ω</span></div>
-            <div class="metric-box"><span class="metric-label">${t.mSens}</span><span class="metric-val cyan num-ltr">${fmt(sensOhm, 3)} Ω/°C</span></div>
-          `;
-          elBreakdown.innerHTML = `
-            <div class="breakdown-row"><span>${t.mWiring}:</span><strong class="num-ltr">${wiringLabel}</strong></div>
-            <div class="breakdown-row"><span>${t.rowTotalR}</span><strong class="num-ltr">${fmt(rawVal, 3)} Ω</strong></div>
-            <div class="breakdown-row"><span>${t.rowWireR}</span><strong class="num-ltr" style="color:var(--accent-emerald);">${rtdOffset >= 0 ? '-' : '+'}${fmt(Math.abs(rtdOffset), 3)} Ω</strong></div>
-            <div class="breakdown-row"><span>${t.rowNetR}</span><strong class="num-ltr" style="color:var(--accent-cyan);">${fmt(rNet, 3)} Ω</strong></div>
-          `;
-          validResult = {
-            sensor: meta.name,
-            signalStr: `${fmt(rawVal, 2)} Ω`,
-            compStr: `${wiringLabel}${rtdOffset !== 0 ? ` (${rtdOffset > 0 ? '-' : '+'}${fmt(Math.abs(rtdOffset), 2)} Ω)` : ''}`,
-            tempStr: `${fmt(tempC, 2)} °C (${fmt(cToF(tempC), 1)} °F)`
-          };
-        } else {
-          if (rawVal < model.tMin || rawVal > model.tMax) {
-            elAlert.classList.remove('hidden');
-            elAlertMsg.textContent = `Temp (${rawVal}°C) outside ${meta.name} range (${model.tMin}..${model.tMax}°C)`;
-            elPrimary.textContent = t.outOfRange;
-            elSecondary.textContent = '---';
-            elMetrics.innerHTML = '';
-            return null;
-          }
-
-          const rElement = model.tempToOhm(rawVal);
-          const rTotal = rElement + rtdOffset;
-          const sensOhm = model.derivOhmPerC(rawVal);
-
-          elSubtitle.textContent = `${t.resRtdSim} • ${wiringLabel}`;
-          elPrimary.textContent = `${fmt(rTotal, 3)} Ω`;
-          elSecondary.textContent = `${fmt(rawVal, 1)} °C | ${fmt(cToF(rawVal), 1)} °F`;
-          elMetrics.innerHTML = `
-            <div class="metric-box"><span class="metric-label">${t.mNetElem}</span><span class="metric-val emerald num-ltr">${fmt(rElement, 2)} Ω</span></div>
-            <div class="metric-box"><span class="metric-label">${t.mLeadOff} (${wiringLabel})</span><span class="metric-val num-ltr">${rtdOffset >= 0 ? '+' : ''}${fmt(rtdOffset, 2)} Ω</span></div>
-            <div class="metric-box"><span class="metric-label">${t.mSens}</span><span class="metric-val cyan num-ltr">${fmt(sensOhm, 3)} Ω/°C</span></div>
-          `;
-          elBreakdown.innerHTML = `
-            <div class="breakdown-row"><span>${t.mWiring}:</span><strong class="num-ltr">${wiringLabel}</strong></div>
-            <div class="breakdown-row"><span>${t.rowTargetTemp}</span><strong class="num-ltr">${fmt(rawVal, 2)} °C</strong></div>
-            <div class="breakdown-row"><span>${t.rowNetR}</span><strong class="num-ltr">${fmt(rElement, 3)} Ω</strong></div>
-            <div class="breakdown-row"><span>${t.rowSetR}</span><strong class="num-ltr" style="color:var(--accent-cyan);">${fmt(rTotal, 3)} Ω</strong></div>
-          `;
-          validResult = {
-            sensor: meta.name,
-            signalStr: `${fmt(rTotal, 2)} Ω`,
-            compStr: `${wiringLabel}${rtdOffset !== 0 ? ` (${rtdOffset > 0 ? '+' : ''}${fmt(rtdOffset, 2)} Ω)` : ''}`,
-            tempStr: `${fmt(rawVal, 2)} °C (${fmt(cToF(rawVal), 1)} °F)`
-          };
-        }
-      }
-      return validResult;
-    }
-
-    function calculateAndRender() {
-      try {
-        state.lastValidResult = runSensorCalculation({
-          meta: SENSOR_META[state.sensor],
-          mode: state.mode,
-          cjcEnabled: state.cjcEnabled,
-          rtdWiring: state.rtdWiring,
-          rtdOffset: getEffectiveRtdOffset(),
-          rawVal: parseFloat(elMainInput.value),
-          elAlert: elValidationAlert,
-          elAlertMsg: elValidationMsg,
-          elPrimary: elPrimaryResult,
-          elSecondary: elSecondaryResult,
-          elMetrics: elReadoutMetrics,
-          elSubtitle: elResultSubtitle,
-          elBreakdown: elBreakdownContainer,
-          elCjcLiveMv: document.getElementById('cjc-live-mv')
-        });
-      } catch (err) {
-        elPrimaryResult.textContent = 'ERR';
-      }
-    }
-
-    function updateMoreUI() {
-      const t = I18N[state.lang];
-      const meta = MORE_SENSOR_META[state.moreSensor];
+      const meta = SENSOR_META[state.moreSensor];
       const model = meta.model;
 
       document.querySelectorAll('.more-sensor-btn').forEach(btn => {
-        btn.className = 'sensor-btn more-sensor-btn';
+        btn.classList.remove('active-tc', 'active-rtd');
         if (btn.dataset.moreSensor === state.moreSensor) {
           btn.classList.add(meta.isTC ? 'active-tc' : 'active-rtd');
         }
       });
 
-      setText('more-sensor-detail', state.lang === 'ar' ? meta.detailAr : meta.detailEn);
+      document.getElementById('more-sensor-detail').textContent = state.lang === 'ar' ? meta.detailAr : meta.detailEn;
 
       const btnFwd = document.getElementById('more-mode-meas-to-temp');
       const btnRev = document.getElementById('more-mode-temp-to-meas');
@@ -2772,15 +2927,15 @@
       btnRev.classList.toggle('active', state.moreMode === 'TEMP_TO_MEAS');
 
       if (state.moreMode === 'MEAS_TO_TEMP') {
-        setText('more-main-input-label', meta.isTC ? t.labelMeasMv : t.labelMeasOhm);
-        setText('more-main-input-unit', meta.unit);
-        setText('more-range-badge', meta.isTC
+        document.getElementById('more-input-label').textContent = meta.isTC ? t.labelMeasMv : t.labelMeasOhm;
+        document.getElementById('more-input-unit').textContent = meta.unit;
+        document.getElementById('more-range-badge').textContent = meta.isTC
           ? `${model.eMin.toFixed(2)}..${model.eMax.toFixed(2)} mV`
-          : `${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω`);
+          : `${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω`;
       } else {
-        setText('more-main-input-label', t.labelTargetTemp);
-        setText('more-main-input-unit', '°C');
-        setText('more-range-badge', `${model.tMin}..${model.tMax} °C`);
+        document.getElementById('more-input-label').textContent = t.labelTargetTemp;
+        document.getElementById('more-input-unit').textContent = '°C';
+        document.getElementById('more-range-badge').textContent = `${model.tMin}..${model.tMax} °C`;
       }
 
       document.getElementById('more-cjc-panel').classList.toggle('hidden', !meta.isTC);
@@ -2788,9 +2943,9 @@
 
       document.getElementById('more-cjc-on').classList.toggle('active', state.moreCjcEnabled);
       document.getElementById('more-cjc-off').classList.toggle('active', !state.moreCjcEnabled);
-      const body = document.getElementById('more-cjc-body');
-      body.style.opacity = state.moreCjcEnabled ? '1' : '0.45';
-      body.style.pointerEvents = state.moreCjcEnabled ? 'auto' : 'none';
+      const moreCjcBody = document.getElementById('more-cjc-body');
+      moreCjcBody.style.opacity = state.moreCjcEnabled ? '1' : '0.45';
+      moreCjcBody.style.pointerEvents = state.moreCjcEnabled ? 'auto' : 'none';
 
       document.getElementById('more-amb-unit-c').classList.toggle('active', state.ambientUnit === 'C');
       document.getElementById('more-amb-unit-f').classList.toggle('active', state.ambientUnit === 'F');
@@ -2802,31 +2957,8 @@
       document.getElementById('more-rtd-3w-body').classList.toggle('hidden', state.moreRtdWiring !== '3W');
       document.getElementById('more-rtd-4w-body').classList.toggle('hidden', state.moreRtdWiring !== '4W');
 
-      const rtdOff = getEffectiveMoreRtdOffset();
-      setText('more-rtd-offset-pill', `${rtdOff >= 0 ? '+' : ''}${fmt(rtdOff, 2)} Ω`);
-    }
-
-    function calculateMoreAndRender() {
-      try {
-        state.moreLastValidResult = runSensorCalculation({
-          meta: MORE_SENSOR_META[state.moreSensor],
-          mode: state.moreMode,
-          cjcEnabled: state.moreCjcEnabled,
-          rtdWiring: state.moreRtdWiring,
-          rtdOffset: getEffectiveMoreRtdOffset(),
-          rawVal: parseFloat(elMoreMainInput.value),
-          elAlert: elMoreValidationAlert,
-          elAlertMsg: elMoreValidationMsg,
-          elPrimary: elMorePrimaryResult,
-          elSecondary: elMoreSecondaryResult,
-          elMetrics: elMoreReadoutMetrics,
-          elSubtitle: elMoreResultSubtitle,
-          elBreakdown: elMoreBreakdownContainer,
-          elCjcLiveMv: document.getElementById('more-cjc-live-mv')
-        });
-      } catch (err) {
-        elMorePrimaryResult.textContent = 'ERR';
-      }
+      const rtdOffset = getMoreEffectiveRtdOffset();
+      document.getElementById('more-rtd-offset-pill').textContent = `${rtdOffset >= 0 ? '+' : ''}${fmt(rtdOffset, 2)} Ω`;
     }
 
     function renderReferenceTable() {
@@ -2861,9 +2993,8 @@
         if (query && !tStr.includes(query) && !sigStr.includes(query) && !fStr.includes(query)) continue;
 
         count++;
-        const isZero = temp === 0;
         rows.push(`
-          <tr data-t="${temp}" data-sig="${sigStr}" class="ref-row${isZero ? ' zero-row' : ''}">
+          <tr data-t="${temp}" data-sig="${sigStr}" class="ref-row${temp === 0 ? ' zero-row' : ''}">
             <td class="num-ltr" style="font-weight:800;">${temp}°C</td>
             <td class="num-ltr" style="color:var(--text-muted);">${fStr}°F</td>
             <td class="num-ltr" style="font-weight:800; color:var(--accent-cyan);">${sigStr} ${meta.unit}</td>
@@ -2876,12 +3007,74 @@
         ? rows.join('')
         : `<tr><td colspan="4" class="center" style="padding:24px; color:var(--text-muted);">${state.lang === 'ar' ? 'لا توجد نتائج مطابقة' : 'No matching rows'}</td></tr>`;
 
-      setText('tbl-row-count', state.lang === 'ar' ? `${count} صف` : `${count} rows`);
+      document.getElementById('tbl-row-count').textContent = state.lang === 'ar' ? `${count} صف` : `${count} rows`;
+    }
+
+    function applyLanguageAndTheme() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('data-theme', state.theme);
+
+      document.getElementById('icon-sun').classList.toggle('hidden', state.theme !== 'dark');
+      document.getElementById('icon-moon').classList.toggle('hidden', state.theme === 'dark');
+
+      document.getElementById('btn-lang-toggle').textContent = t.langBtn;
+      document.getElementById('nav-label-calc').textContent = t.navCalc;
+      document.getElementById('nav-label-table').textContent = t.navTable;
+      document.getElementById('nav-label-more').textContent = t.navMore;
+
+      document.getElementById('copy-btn-text').textContent = t.copyBtn;
+      document.getElementById('more-copy-btn-text').textContent = t.copyBtn;
+
+      document.getElementById('cjc-panel-title').textContent = t.cjcPanelTitle;
+      document.getElementById('cjc-mode-on').textContent = t.cjcOn;
+      document.getElementById('cjc-mode-off').textContent = t.cjcOff;
+
+      document.getElementById('rtd-panel-title').textContent = t.rtdPanelTitle;
+      document.getElementById('rtd-2w-label').textContent = t.rtd2wLabel;
+      document.getElementById('rtd-3w-status').textContent = t.rtd3wStatus;
+      document.getElementById('rtd-3w-label').textContent = t.rtd3wLabel;
+      document.getElementById('rtd-4w-status').textContent = t.rtd4wStatus;
+
+      document.getElementById('more-group-tc-lbl').textContent = t.moreGroupTc;
+      document.getElementById('more-group-rtd-lbl').textContent = t.moreGroupRtd;
+      document.getElementById('more-cjc-title').textContent = t.cjcPanelTitle;
+      document.getElementById('more-cjc-on').textContent = t.cjcOn;
+      document.getElementById('more-cjc-off').textContent = t.cjcOff;
+      document.getElementById('more-rtd-title').textContent = t.rtdPanelTitle;
+      document.getElementById('more-rtd-2w-label').textContent = t.rtd2wLabel;
+      document.getElementById('more-rtd-3w-status').textContent = t.rtd3wStatus;
+      document.getElementById('more-rtd-3w-label').textContent = t.rtd3wLabel;
+      document.getElementById('more-rtd-4w-status').textContent = t.rtd4wStatus;
+      document.getElementById('more-details-summary').textContent = t.detailsSummary;
+
+      document.querySelectorAll('.wiring-btn').forEach(btn => {
+        const w = btn.dataset.wiring || btn.dataset.moreWiring;
+        if (w === '2W') btn.textContent = t.wiring2W;
+        if (w === '3W') btn.textContent = t.wiring3W;
+        if (w === '4W') btn.textContent = t.wiring4W;
+      });
+
+      document.getElementById('details-summary-title').textContent = t.detailsSummary;
+      document.getElementById('tbl-cjc-title').textContent = t.tblCjcTitle;
+      document.getElementById('tbl-rtd-title').textContent = t.tblRtdTitle;
+      document.getElementById('tbl-rtd-std').textContent = t.tblRtdStd;
+      document.getElementById('tbl-rtd-off').textContent = t.tblRtdOff;
+      document.getElementById('table-search').placeholder = t.tblSearchPlaceholder;
+      document.getElementById('th-tbl-act').textContent = t.thTblAct;
+      document.getElementById('tbl-tap-hint').textContent = t.tblTapHint;
+
+      updateSensorUI();
+      calculateAndRender();
+      renderReferenceTable();
+      updateMoreSensorUI();
+      calculateAndRenderMore();
     }
 
     /**
      * ============================================================================
-     * 6. SYNCHRONIZATION & EVENT LISTENERS
+     * 6. SYNC HELPERS & EVENT LISTENERS
      * ============================================================================
      */
     function syncAmbientValue(newValStr, sourceEl) {
@@ -2893,8 +3086,8 @@
       updateSensorUI();
       calculateAndRender();
       renderReferenceTable();
-      updateMoreUI();
-      calculateMoreAndRender();
+      updateMoreSensorUI();
+      calculateAndRenderMore();
     }
 
     function syncWireValue(newValStr, sourceEl) {
@@ -2932,329 +3125,324 @@
       }
     }
 
-    function bindEvents() {
-      // Bottom Nav
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
-      });
+    function syncMoreWireValue(newValStr, sourceEl) {
+      if (sourceEl !== elMoreWireInput) elMoreWireInput.value = newValStr;
+      updateWirePresetHighlight();
+      savePersistedState();
+      updateMoreSensorUI();
+      calculateAndRenderMore();
+    }
 
-      // Header Language & Theme
-      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
-        state.lang = state.lang === 'en' ? 'ar' : 'en';
-        savePersistedState();
-        applyLanguageAndTheme();
-      });
+    function syncMoreMismatchValue(newValStr, sourceEl) {
+      if (sourceEl !== elMoreMismatchInput) elMoreMismatchInput.value = newValStr;
+      savePersistedState();
+      updateMoreSensorUI();
+      calculateAndRenderMore();
+    }
 
-      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
-        state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        savePersistedState();
-        applyLanguageAndTheme();
-      });
+    // Bottom Navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToTab(parseInt(btn.dataset.tabIdx, 10), true));
+    });
 
-      // Tab 1 & Tab 2 Sensor Selector
-      document.querySelectorAll('.sensor-btn[data-sensor]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const s = btn.dataset.sensor;
-          if (s === state.sensor) return;
-          state.sensor = s;
-          const meta = SENSOR_META[s];
-          if (!meta.isTC) {
-            state.rtdWiring = '3W';
-            elTblWireResInput.value = getEffectiveRtdOffset().toFixed(2);
-            updateWirePresetHighlight();
-          }
-          elMainInput.value = state.mode === 'MEAS_TO_TEMP' ? meta.defaultMeas : meta.defaultTemp;
-          savePersistedState();
-          updateSensorUI();
-          calculateAndRender();
-          renderReferenceTable();
-        });
-      });
+    // Header Actions
+    document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      savePersistedState();
+      applyLanguageAndTheme();
+    });
 
-      // Tab 1 Mode & Input
-      document.getElementById('mode-meas-to-temp').addEventListener('click', () => {
-        if (state.mode === 'MEAS_TO_TEMP') return;
-        state.mode = 'MEAS_TO_TEMP';
-        elMainInput.value = SENSOR_META[state.sensor].defaultMeas;
-        updateSensorUI();
-        calculateAndRender();
-      });
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      savePersistedState();
+      applyLanguageAndTheme();
+    });
 
-      document.getElementById('mode-temp-to-meas').addEventListener('click', () => {
-        if (state.mode === 'TEMP_TO_MEAS') return;
-        state.mode = 'TEMP_TO_MEAS';
-        elMainInput.value = SENSOR_META[state.sensor].defaultTemp;
-        updateSensorUI();
-        calculateAndRender();
-      });
-
-      document.getElementById('btn-sign-toggle').addEventListener('click', () => {
-        const raw = elMainInput.value.trim();
-        if (!raw || raw === '0') { elMainInput.value = '-'; elMainInput.focus(); return; }
-        const num = parseFloat(raw);
-        if (!Number.isNaN(num)) { elMainInput.value = (-num).toString(); calculateAndRender(); }
-      });
-
-      document.getElementById('btn-clear-input').addEventListener('click', () => {
-        elMainInput.value = '';
-        calculateAndRender();
-        elMainInput.focus();
-      });
-
-      document.querySelectorAll('.calc-nudge').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const curr = parseFloat(elMainInput.value) || 0;
-          elMainInput.value = (Math.round((curr + parseFloat(btn.dataset.delta)) * 10000) / 10000).toString();
-          calculateAndRender();
-        });
-      });
-
-      elMainInput.addEventListener('input', calculateAndRender);
-
-      document.getElementById('btn-copy-result').addEventListener('click', () => {
-        if (!state.lastValidResult) { showToast(I18N[state.lang].toastNoValid); return; }
-        const r = state.lastValidResult;
-        copyTextToClipboard(`[${r.sensor}] ${r.signalStr} (${r.compStr}) => ${r.tempStr}`);
-      });
-
-      // CJC & Ambient Sync across all 3 Tabs
-      document.getElementById('cjc-mode-on').addEventListener('click', () => {
-        state.cjcEnabled = true; savePersistedState(); updateSensorUI(); calculateAndRender();
-      });
-      document.getElementById('cjc-mode-off').addEventListener('click', () => {
-        state.cjcEnabled = false; savePersistedState(); updateSensorUI(); calculateAndRender();
-      });
-
-      elAmbientInput.addEventListener('input', () => syncAmbientValue(elAmbientInput.value, elAmbientInput));
-      elTblAmbientInput.addEventListener('input', () => syncAmbientValue(elTblAmbientInput.value, elTblAmbientInput));
-      elMoreAmbientInput.addEventListener('input', () => syncAmbientValue(elMoreAmbientInput.value, elMoreAmbientInput));
-
-      const stepAmb = (delta) => syncAmbientValue(((parseFloat(elAmbientInput.value) || 0) + delta).toFixed(1), null);
-      document.getElementById('amb-minus').addEventListener('click', () => stepAmb(-1));
-      document.getElementById('amb-plus').addEventListener('click', () => stepAmb(1));
-      document.getElementById('tbl-amb-minus').addEventListener('click', () => stepAmb(-1));
-      document.getElementById('tbl-amb-plus').addEventListener('click', () => stepAmb(1));
-      document.getElementById('more-amb-minus').addEventListener('click', () => stepAmb(-1));
-      document.getElementById('more-amb-plus').addEventListener('click', () => stepAmb(1));
-
-      const setAmbUnit = (unit) => {
-        if (state.ambientUnit === unit) return;
-        const curr = parseFloat(elAmbientInput.value);
-        state.ambientUnit = unit;
-        if (unit === 'C') syncAmbientValue(!Number.isNaN(curr) ? fToC(curr).toFixed(1) : '20.0', null);
-        else syncAmbientValue(!Number.isNaN(curr) ? cToF(curr).toFixed(1) : '68.0', null);
-      };
-      document.getElementById('amb-unit-c').addEventListener('click', () => setAmbUnit('C'));
-      document.getElementById('amb-unit-f').addEventListener('click', () => setAmbUnit('F'));
-      document.getElementById('more-amb-unit-c').addEventListener('click', () => setAmbUnit('C'));
-      document.getElementById('more-amb-unit-f').addEventListener('click', () => setAmbUnit('F'));
-
-      ['amb-presets-row', 'tbl-amb-presets-row', 'more-amb-presets-row'].forEach(id => {
-        document.getElementById(id).addEventListener('click', (e) => {
-          const pill = e.target.closest('.amb-pill');
-          if (pill) syncAmbientValue(parseFloat(pill.dataset.amb).toFixed(1), null);
-        });
-      });
-
-      // Tab 1 & Tab 2 RTD Wiring & Offset
-      elWireResInput.addEventListener('input', () => syncWireValue(elWireResInput.value, elWireResInput));
-      elMismatchInput.addEventListener('input', () => syncMismatchValue(elMismatchInput.value, elMismatchInput));
-      elTblWireResInput.addEventListener('input', () => syncActiveTblOffset(elTblWireResInput.value, elTblWireResInput));
-
-      document.getElementById('wire-minus').addEventListener('click', () => syncWireValue(Math.max(0, (parseFloat(elWireResInput.value) || 0) - 0.1).toFixed(2), null));
-      document.getElementById('wire-plus').addEventListener('click', () => syncWireValue(Math.max(0, (parseFloat(elWireResInput.value) || 0) + 0.1).toFixed(2), null));
-      document.getElementById('mismatch-minus').addEventListener('click', () => syncMismatchValue(((parseFloat(elMismatchInput.value) || 0) - 0.1).toFixed(2), null));
-      document.getElementById('mismatch-plus').addEventListener('click', () => syncMismatchValue(((parseFloat(elMismatchInput.value) || 0) + 0.1).toFixed(2), null));
-
-      document.getElementById('tbl-wire-minus').addEventListener('click', () => {
-        const curr = parseFloat(elTblWireResInput.value) || 0;
-        syncActiveTblOffset((state.rtdWiring === '2W' ? Math.max(0, curr - 0.1) : curr - 0.1).toFixed(2), null);
-      });
-      document.getElementById('tbl-wire-plus').addEventListener('click', () => {
-        const curr = parseFloat(elTblWireResInput.value) || 0;
-        syncActiveTblOffset((state.rtdWiring === '2W' ? Math.max(0, curr + 0.1) : curr + 0.1).toFixed(2), null);
-      });
-
-      document.querySelectorAll('.wire-pill').forEach(btn => {
-        btn.addEventListener('click', () => syncWireValue(parseFloat(btn.dataset.wire).toFixed(2), null));
-      });
-      document.querySelectorAll('.tbl-wire-pill').forEach(btn => {
-        btn.addEventListener('click', () => syncActiveTblOffset(parseFloat(btn.dataset.tblWire).toFixed(2), null));
-      });
-
-      document.querySelectorAll('.wiring-btn[data-wiring]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.rtdWiring = btn.dataset.wiring;
+    // Tab 1 & Tab 2 Sensor Selector (defaults Pt100 to 3-Wire)
+    document.querySelectorAll('.sensor-btn[data-sensor]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = btn.dataset.sensor;
+        if (s === state.sensor) return;
+        state.sensor = s;
+        const meta = SENSOR_META[s];
+        if (!meta.isTC) {
+          state.rtdWiring = '3W';
           elTblWireResInput.value = getEffectiveRtdOffset().toFixed(2);
-          updateWirePresetHighlight();
-          savePersistedState();
-          updateSensorUI();
-          calculateAndRender();
-          renderReferenceTable();
-        });
+        }
+        elMainInput.value = state.mode === 'MEAS_TO_TEMP' ? meta.defaultMeas : meta.defaultTemp;
+        savePersistedState();
+        updateSensorUI();
+        calculateAndRender();
+        renderReferenceTable();
       });
+    });
 
-      document.getElementById('tbl-rtd-std').addEventListener('click', () => {
-        state.tableRtdOffsetMode = 'STD'; updateSensorUI(); renderReferenceTable();
+    // Tab 1 Mode & Input Controls
+    document.getElementById('mode-meas-to-temp').addEventListener('click', () => {
+      if (state.mode === 'MEAS_TO_TEMP') return;
+      state.mode = 'MEAS_TO_TEMP';
+      elMainInput.value = SENSOR_META[state.sensor].defaultMeas;
+      updateSensorUI();
+      calculateAndRender();
+    });
+
+    document.getElementById('mode-temp-to-meas').addEventListener('click', () => {
+      if (state.mode === 'TEMP_TO_MEAS') return;
+      state.mode = 'TEMP_TO_MEAS';
+      elMainInput.value = SENSOR_META[state.sensor].defaultTemp;
+      updateSensorUI();
+      calculateAndRender();
+    });
+
+    document.getElementById('btn-sign-toggle').addEventListener('click', () => {
+      const raw = elMainInput.value.trim();
+      if (!raw || raw === '0') { elMainInput.value = '-'; elMainInput.focus(); return; }
+      const num = parseFloat(raw);
+      if (!Number.isNaN(num)) { elMainInput.value = (-num).toString(); calculateAndRender(); }
+    });
+
+    document.getElementById('btn-clear-input').addEventListener('click', () => {
+      elMainInput.value = '';
+      calculateAndRender();
+      elMainInput.focus();
+    });
+
+    document.querySelectorAll('.nudge-btn[data-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const delta = parseFloat(btn.dataset.delta);
+        const curr = parseFloat(elMainInput.value) || 0;
+        elMainInput.value = (Math.round((curr + delta) * 10000) / 10000).toString();
+        calculateAndRender();
       });
-      document.getElementById('tbl-rtd-off').addEventListener('click', () => {
-        state.tableRtdOffsetMode = 'OFFSET';
+    });
+
+    elMainInput.addEventListener('input', calculateAndRender);
+
+    // Tab 1 CJC Controls
+    document.getElementById('cjc-mode-on').addEventListener('click', () => { state.cjcEnabled = true; savePersistedState(); updateSensorUI(); calculateAndRender(); });
+    document.getElementById('cjc-mode-off').addEventListener('click', () => { state.cjcEnabled = false; savePersistedState(); updateSensorUI(); calculateAndRender(); });
+
+    elAmbientInput.addEventListener('input', () => syncAmbientValue(elAmbientInput.value, elAmbientInput));
+    elTblAmbientInput.addEventListener('input', () => syncAmbientValue(elTblAmbientInput.value, elTblAmbientInput));
+    elMoreAmbientInput.addEventListener('input', () => syncAmbientValue(elMoreAmbientInput.value, elMoreAmbientInput));
+
+    document.getElementById('amb-minus').addEventListener('click', () => syncAmbientValue(((parseFloat(elAmbientInput.value) || 0) - 1).toFixed(1), null));
+    document.getElementById('amb-plus').addEventListener('click', () => syncAmbientValue(((parseFloat(elAmbientInput.value) || 0) + 1).toFixed(1), null));
+    document.getElementById('tbl-amb-minus').addEventListener('click', () => syncAmbientValue(((parseFloat(elTblAmbientInput.value) || 0) - 1).toFixed(1), null));
+    document.getElementById('tbl-amb-plus').addEventListener('click', () => syncAmbientValue(((parseFloat(elTblAmbientInput.value) || 0) + 1).toFixed(1), null));
+    document.getElementById('more-amb-minus').addEventListener('click', () => syncAmbientValue(((parseFloat(elMoreAmbientInput.value) || 0) - 1).toFixed(1), null));
+    document.getElementById('more-amb-plus').addEventListener('click', () => syncAmbientValue(((parseFloat(elMoreAmbientInput.value) || 0) + 1).toFixed(1), null));
+
+    const switchAmbToC = () => {
+      if (state.ambientUnit === 'C') return;
+      const valF = parseFloat(elAmbientInput.value);
+      state.ambientUnit = 'C';
+      syncAmbientValue(!Number.isNaN(valF) ? fToC(valF).toFixed(1) : '20.0', null);
+    };
+    const switchAmbToF = () => {
+      if (state.ambientUnit === 'F') return;
+      const valC = parseFloat(elAmbientInput.value);
+      state.ambientUnit = 'F';
+      syncAmbientValue(!Number.isNaN(valC) ? cToF(valC).toFixed(1) : '68.0', null);
+    };
+    document.getElementById('amb-unit-c').addEventListener('click', switchAmbToC);
+    document.getElementById('amb-unit-f').addEventListener('click', switchAmbToF);
+    document.getElementById('more-amb-unit-c').addEventListener('click', switchAmbToC);
+    document.getElementById('more-amb-unit-f').addEventListener('click', switchAmbToF);
+
+    ['amb-presets-row', 'tbl-amb-presets-row', 'more-amb-presets-row'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        const pill = e.target.closest('.amb-pill');
+        if (pill) syncAmbientValue(parseFloat(pill.dataset.amb).toFixed(1), null);
+      });
+    });
+
+    // Tab 1 & Tab 2 RTD Controls
+    elWireResInput.addEventListener('input', () => syncWireValue(elWireResInput.value, elWireResInput));
+    elMismatchInput.addEventListener('input', () => syncMismatchValue(elMismatchInput.value, elMismatchInput));
+    elTblWireResInput.addEventListener('input', () => syncActiveTblOffset(elTblWireResInput.value, elTblWireResInput));
+
+    document.getElementById('wire-minus').addEventListener('click', () => syncWireValue(Math.max(0, (parseFloat(elWireResInput.value) || 0) - 0.1).toFixed(2), null));
+    document.getElementById('wire-plus').addEventListener('click', () => syncWireValue(Math.max(0, (parseFloat(elWireResInput.value) || 0) + 0.1).toFixed(2), null));
+    document.getElementById('mismatch-minus').addEventListener('click', () => syncMismatchValue(((parseFloat(elMismatchInput.value) || 0) - 0.1).toFixed(2), null));
+    document.getElementById('mismatch-plus').addEventListener('click', () => syncMismatchValue(((parseFloat(elMismatchInput.value) || 0) + 0.1).toFixed(2), null));
+
+    document.getElementById('tbl-wire-minus').addEventListener('click', () => {
+      const curr = parseFloat(elTblWireResInput.value) || 0;
+      const next = state.rtdWiring === '2W' ? Math.max(0, curr - 0.1) : (curr - 0.1);
+      syncActiveTblOffset(next.toFixed(2), null);
+    });
+    document.getElementById('tbl-wire-plus').addEventListener('click', () => {
+      const curr = parseFloat(elTblWireResInput.value) || 0;
+      const next = state.rtdWiring === '2W' ? Math.max(0, curr + 0.1) : (curr + 0.1);
+      syncActiveTblOffset(next.toFixed(2), null);
+    });
+
+    document.querySelectorAll('.wire-pill').forEach(btn => {
+      btn.addEventListener('click', () => syncWireValue(parseFloat(btn.dataset.wire).toFixed(2), null));
+    });
+    document.querySelectorAll('.tbl-wire-pill').forEach(btn => {
+      btn.addEventListener('click', () => syncActiveTblOffset(parseFloat(btn.dataset.tblWire).toFixed(2), null));
+    });
+
+    document.querySelectorAll('.wiring-btn[data-wiring]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.rtdWiring = btn.dataset.wiring;
         elTblWireResInput.value = getEffectiveRtdOffset().toFixed(2);
         updateWirePresetHighlight();
+        savePersistedState();
         updateSensorUI();
-        renderReferenceTable();
-      });
-
-      // Tab 2 Reference Table Controls
-      document.getElementById('tbl-ref-0c').addEventListener('click', () => {
-        state.tableRefMode = '0C';
-        document.getElementById('tbl-ref-0c').classList.add('active');
-        document.getElementById('tbl-ref-amb').classList.remove('active');
-        updateSensorUI(); renderReferenceTable();
-      });
-      document.getElementById('tbl-ref-amb').addEventListener('click', () => {
-        state.tableRefMode = 'AMB';
-        document.getElementById('tbl-ref-amb').classList.add('active');
-        document.getElementById('tbl-ref-0c').classList.remove('active');
-        updateSensorUI(); renderReferenceTable();
-      });
-
-      document.querySelectorAll('.step-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.tableStep = parseInt(btn.dataset.step, 10);
-          document.querySelectorAll('.step-chip').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderReferenceTable();
-        });
-      });
-
-      const elTableSearch = document.getElementById('table-search');
-      const elClearSearch = document.getElementById('btn-clear-search');
-      elTableSearch.addEventListener('input', (e) => {
-        state.tableSearch = e.target.value;
-        elClearSearch.classList.toggle('hidden', !state.tableSearch);
-        renderReferenceTable();
-      });
-      elClearSearch.addEventListener('click', () => {
-        elTableSearch.value = '';
-        state.tableSearch = '';
-        elClearSearch.classList.add('hidden');
-        renderReferenceTable();
-      });
-
-      document.getElementById('reference-tbody').addEventListener('click', (e) => {
-        const row = e.target.closest('.ref-row');
-        if (!row) return;
-        elMainInput.value = state.mode === 'MEAS_TO_TEMP' ? row.dataset.sig : row.dataset.t;
-        switchTab('calc', true);
         calculateAndRender();
-        showToast(state.lang === 'ar'
-          ? `تم نقل (${row.dataset.t}°C / ${row.dataset.sig}) للحاسبة`
-          : `Loaded (${row.dataset.t}°C / ${row.dataset.sig})`);
+        renderReferenceTable();
       });
+    });
 
-      // Tab 3 (All Sensors) Controls
-      document.querySelectorAll('.more-sensor-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const s = btn.dataset.moreSensor;
-          if (s === state.moreSensor) return;
-          state.moreSensor = s;
-          const meta = MORE_SENSOR_META[s];
-          if (!meta.isTC) {
-            state.moreRtdWiring = '3W';
-          }
-          elMoreMainInput.value = state.moreMode === 'MEAS_TO_TEMP' ? meta.defaultMeas : meta.defaultTemp;
-          savePersistedState();
-          updateMoreUI();
-          calculateMoreAndRender();
-        });
-      });
+    document.getElementById('tbl-rtd-std').addEventListener('click', () => {
+      state.tableRtdOffsetMode = 'STD';
+      updateSensorUI();
+      renderReferenceTable();
+    });
+    document.getElementById('tbl-rtd-off').addEventListener('click', () => {
+      state.tableRtdOffsetMode = 'OFFSET';
+      elTblWireResInput.value = getEffectiveRtdOffset().toFixed(2);
+      updateWirePresetHighlight();
+      updateSensorUI();
+      renderReferenceTable();
+    });
 
-      document.getElementById('more-mode-meas-to-temp').addEventListener('click', () => {
-        if (state.moreMode === 'MEAS_TO_TEMP') return;
-        state.moreMode = 'MEAS_TO_TEMP';
-        elMoreMainInput.value = MORE_SENSOR_META[state.moreSensor].defaultMeas;
-        updateMoreUI(); calculateMoreAndRender();
-      });
+    document.getElementById('btn-copy-result').addEventListener('click', () => {
+      if (!state.lastValidResult) { showToast(I18N[state.lang].toastNoValid); return; }
+      const r = state.lastValidResult;
+      copyTextToClipboard(`[${r.sensor}] ${r.signalStr} (${r.compStr}) => ${r.tempStr}`);
+    });
 
-      document.getElementById('more-mode-temp-to-meas').addEventListener('click', () => {
-        if (state.moreMode === 'TEMP_TO_MEAS') return;
-        state.moreMode = 'TEMP_TO_MEAS';
-        elMoreMainInput.value = MORE_SENSOR_META[state.moreSensor].defaultTemp;
-        updateMoreUI(); calculateMoreAndRender();
-      });
+    // Reference Table Controls
+    document.getElementById('tbl-ref-0c').addEventListener('click', () => {
+      state.tableRefMode = '0C';
+      document.getElementById('tbl-ref-0c').classList.add('active');
+      document.getElementById('tbl-ref-amb').classList.remove('active');
+      updateSensorUI();
+      renderReferenceTable();
+    });
+    document.getElementById('tbl-ref-amb').addEventListener('click', () => {
+      state.tableRefMode = 'AMB';
+      document.getElementById('tbl-ref-amb').classList.add('active');
+      document.getElementById('tbl-ref-0c').classList.remove('active');
+      updateSensorUI();
+      renderReferenceTable();
+    });
 
-      document.getElementById('btn-more-sign').addEventListener('click', () => {
-        const raw = elMoreMainInput.value.trim();
-        if (!raw || raw === '0') { elMoreMainInput.value = '-'; elMoreMainInput.focus(); return; }
-        const num = parseFloat(raw);
-        if (!Number.isNaN(num)) { elMoreMainInput.value = (-num).toString(); calculateMoreAndRender(); }
+    document.querySelectorAll('.step-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tableStep = parseInt(btn.dataset.step, 10);
+        document.querySelectorAll('.step-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderReferenceTable();
       });
+    });
 
-      document.getElementById('btn-more-clear').addEventListener('click', () => {
-        elMoreMainInput.value = '';
-        calculateMoreAndRender();
-        elMoreMainInput.focus();
-      });
+    const elTableSearch = document.getElementById('table-search');
+    const elClearSearch = document.getElementById('btn-clear-search');
+    elTableSearch.addEventListener('input', (e) => {
+      state.tableSearch = e.target.value;
+      elClearSearch.classList.toggle('hidden', !state.tableSearch);
+      renderReferenceTable();
+    });
+    elClearSearch.addEventListener('click', () => {
+      elTableSearch.value = '';
+      state.tableSearch = '';
+      elClearSearch.classList.add('hidden');
+      renderReferenceTable();
+    });
 
-      document.querySelectorAll('.more-nudge').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const curr = parseFloat(elMoreMainInput.value) || 0;
-          elMoreMainInput.value = (Math.round((curr + parseFloat(btn.dataset.moreDelta)) * 10000) / 10000).toString();
-          calculateMoreAndRender();
-        });
-      });
+    document.getElementById('reference-tbody').addEventListener('click', (e) => {
+      const row = e.target.closest('.ref-row');
+      if (!row) return;
+      elMainInput.value = state.mode === 'MEAS_TO_TEMP' ? row.dataset.sig : row.dataset.t;
+      goToTab(0, true);
+      calculateAndRender();
+      showToast(state.lang === 'ar'
+        ? `تم نقل (${row.dataset.t}°C / ${row.dataset.sig}) للحاسبة`
+        : `Loaded (${row.dataset.t}°C / ${row.dataset.sig})`);
+    });
 
-      elMoreMainInput.addEventListener('input', calculateMoreAndRender);
+    // Tab 3 (All Sensors) Event Listeners (defaults RTDs to 3-Wire)
+    document.querySelectorAll('.more-sensor-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = btn.dataset.moreSensor;
+        if (s === state.moreSensor) return;
+        state.moreSensor = s;
+        const meta = SENSOR_META[s];
+        if (!meta.isTC) state.moreRtdWiring = '3W';
+        elMoreMainInput.value = state.moreMode === 'MEAS_TO_TEMP' ? meta.defaultMeas : meta.defaultTemp;
+        savePersistedState();
+        updateMoreSensorUI();
+        calculateAndRenderMore();
+      });
+    });
 
-      document.getElementById('btn-more-copy').addEventListener('click', () => {
-        if (!state.moreLastValidResult) { showToast(I18N[state.lang].toastNoValid); return; }
-        const r = state.moreLastValidResult;
-        copyTextToClipboard(`[${r.sensor}] ${r.signalStr} (${r.compStr}) => ${r.tempStr}`);
-      });
+    document.getElementById('more-mode-meas-to-temp').addEventListener('click', () => {
+      if (state.moreMode === 'MEAS_TO_TEMP') return;
+      state.moreMode = 'MEAS_TO_TEMP';
+      elMoreMainInput.value = SENSOR_META[state.moreSensor].defaultMeas;
+      updateMoreSensorUI();
+      calculateAndRenderMore();
+    });
+    document.getElementById('more-mode-temp-to-meas').addEventListener('click', () => {
+      if (state.moreMode === 'TEMP_TO_MEAS') return;
+      state.moreMode = 'TEMP_TO_MEAS';
+      elMoreMainInput.value = SENSOR_META[state.moreSensor].defaultTemp;
+      updateMoreSensorUI();
+      calculateAndRenderMore();
+    });
 
-      document.getElementById('more-cjc-on').addEventListener('click', () => {
-        state.moreCjcEnabled = true; updateMoreUI(); calculateMoreAndRender();
+    document.getElementById('more-sign-toggle').addEventListener('click', () => {
+      const raw = elMoreMainInput.value.trim();
+      if (!raw || raw === '0') { elMoreMainInput.value = '-'; elMoreMainInput.focus(); return; }
+      const num = parseFloat(raw);
+      if (!Number.isNaN(num)) { elMoreMainInput.value = (-num).toString(); calculateAndRenderMore(); }
+    });
+    document.getElementById('more-clear-input').addEventListener('click', () => {
+      elMoreMainInput.value = '';
+      calculateAndRenderMore();
+      elMoreMainInput.focus();
+    });
+    document.querySelectorAll('.more-nudge-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const delta = parseFloat(btn.dataset.moreDelta);
+        const curr = parseFloat(elMoreMainInput.value) || 0;
+        elMoreMainInput.value = (Math.round((curr + delta) * 10000) / 10000).toString();
+        calculateAndRenderMore();
       });
-      document.getElementById('more-cjc-off').addEventListener('click', () => {
-        state.moreCjcEnabled = false; updateMoreUI(); calculateMoreAndRender();
-      });
+    });
+    elMoreMainInput.addEventListener('input', calculateAndRenderMore);
 
-      document.querySelectorAll('.more-wiring-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.moreRtdWiring = btn.dataset.moreWiring;
-          savePersistedState();
-          updateMoreUI();
-          calculateMoreAndRender();
-        });
-      });
+    document.getElementById('more-cjc-on').addEventListener('click', () => { state.moreCjcEnabled = true; savePersistedState(); updateMoreSensorUI(); calculateAndRenderMore(); });
+    document.getElementById('more-cjc-off').addEventListener('click', () => { state.moreCjcEnabled = false; savePersistedState(); updateMoreSensorUI(); calculateAndRenderMore(); });
 
-      elMoreWireResInput.addEventListener('input', () => { updateMoreWirePresetHighlight(); updateMoreUI(); calculateMoreAndRender(); });
-      elMoreMismatchInput.addEventListener('input', () => { updateMoreUI(); calculateMoreAndRender(); });
+    document.querySelectorAll('.more-wiring-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.moreRtdWiring = btn.dataset.moreWiring;
+        savePersistedState();
+        updateMoreSensorUI();
+        calculateAndRenderMore();
+      });
+    });
+    elMoreWireInput.addEventListener('input', () => syncMoreWireValue(elMoreWireInput.value, elMoreWireInput));
+    elMoreMismatchInput.addEventListener('input', () => syncMoreMismatchValue(elMoreMismatchInput.value, elMoreMismatchInput));
+    document.getElementById('more-wire-minus').addEventListener('click', () => syncMoreWireValue(Math.max(0, (parseFloat(elMoreWireInput.value) || 0) - 0.1).toFixed(2), null));
+    document.getElementById('more-wire-plus').addEventListener('click', () => syncMoreWireValue(Math.max(0, (parseFloat(elMoreWireInput.value) || 0) + 0.1).toFixed(2), null));
+    document.getElementById('more-mismatch-minus').addEventListener('click', () => syncMoreMismatchValue(((parseFloat(elMoreMismatchInput.value) || 0) - 0.1).toFixed(2), null));
+    document.getElementById('more-mismatch-plus').addEventListener('click', () => syncMoreMismatchValue(((parseFloat(elMoreMismatchInput.value) || 0) + 0.1).toFixed(2), null));
+    document.querySelectorAll('.more-wire-pill').forEach(btn => {
+      btn.addEventListener('click', () => syncMoreWireValue(parseFloat(btn.dataset.moreWire).toFixed(2), null));
+    });
 
-      document.getElementById('more-wire-minus').addEventListener('click', () => {
-        elMoreWireResInput.value = Math.max(0, (parseFloat(elMoreWireResInput.value) || 0) - 0.1).toFixed(2);
-        updateMoreWirePresetHighlight(); updateMoreUI(); calculateMoreAndRender();
-      });
-      document.getElementById('more-wire-plus').addEventListener('click', () => {
-        elMoreWireResInput.value = Math.max(0, (parseFloat(elMoreWireResInput.value) || 0) + 0.1).toFixed(2);
-        updateMoreWirePresetHighlight(); updateMoreUI(); calculateMoreAndRender();
-      });
-      document.getElementById('more-mismatch-minus').addEventListener('click', () => {
-        elMoreMismatchInput.value = ((parseFloat(elMoreMismatchInput.value) || 0) - 0.1).toFixed(2);
-        updateMoreUI(); calculateMoreAndRender();
-      });
-      document.getElementById('more-mismatch-plus').addEventListener('click', () => {
-        elMoreMismatchInput.value = ((parseFloat(elMoreMismatchInput.value) || 0) + 0.1).toFixed(2);
-        updateMoreUI(); calculateMoreAndRender();
-      });
-      document.querySelectorAll('.more-wire-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          elMoreWireResInput.value = parseFloat(btn.dataset.moreWire).toFixed(2);
-          updateMoreWirePresetHighlight(); updateMoreUI(); calculateMoreAndRender();
-        });
-      });
-    }
+    document.getElementById('more-btn-copy').addEventListener('click', () => {
+      if (!state.moreLastValidResult) { showToast(I18N[state.lang].toastNoValid); return; }
+      const r = state.moreLastValidResult;
+      copyTextToClipboard(`[${r.sensor}] ${r.signalStr} (${r.compStr}) => ${r.tempStr}`);
+    });
 
     // Boot Application
     function initApp() {
@@ -3265,19 +3453,22 @@
       elWireResInput.value = state.wireResistance.toFixed(2);
       elMismatchInput.value = state.rtdMismatch.toFixed(2);
       elTblWireResInput.value = (state.rtdWiring === '3W' ? state.rtdMismatch : state.wireResistance).toFixed(2);
+      elMoreWireInput.value = state.moreWireResistance.toFixed(2);
+      elMoreMismatchInput.value = state.moreRtdMismatch.toFixed(2);
       elMainInput.value = SENSOR_META[state.sensor].defaultMeas;
-      elMoreMainInput.value = MORE_SENSOR_META[state.moreSensor].defaultMeas;
+      elMoreMainInput.value = SENSOR_META[state.moreSensor].defaultMeas;
 
-      bindEvents();
-      initSmoothSwipePager();
       renderAmbientPresets();
       updateWirePresetHighlight();
-      updateMoreWirePresetHighlight();
       applyLanguageAndTheme();
-      switchTab('calc', false);
+      goToTab(0, false);
     }
 
-    window.onload = initApp;
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
