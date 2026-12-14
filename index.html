@@ -242,16 +242,21 @@
        5. SMOOTH HARDWARE-ACCELERATED SWIPE PAGER
        ========================================================================== */
     .pager-viewport {
+      position: relative;
       max-width: 760px;
       margin: 0 auto;
       overflow: hidden;
       width: 100%;
+      direction: ltr !important;
       touch-action: pan-y;
     }
     .pager-track {
       display: flex;
-      width: 300%;
-      direction: ltr;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      width: 100%;
+      direction: ltr !important;
       will-change: transform;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -259,8 +264,9 @@
       transition: none !important;
     }
     .tab-slide {
-      width: 33.333333%;
-      flex-shrink: 0;
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
       padding: 12px;
       min-width: 0;
     }
@@ -564,6 +570,7 @@
       display: flex;
       align-items: stretch;
       gap: 8px;
+      direction: ltr;
     }
     .sign-btn {
       width: 52px;
@@ -584,6 +591,7 @@
       flex: 1;
       display: flex;
       align-items: center;
+      direction: ltr;
     }
     .main-input {
       width: 100%;
@@ -597,9 +605,6 @@
       padding: 0 84px 0 14px;
       outline: none;
       user-select: text;
-    }
-    html[dir="rtl"] .main-input {
-      padding: 0 14px 0 84px;
     }
     .main-input:focus {
       border-color: var(--accent-cyan);
@@ -641,6 +646,7 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-top: 8px;
+      direction: ltr;
     }
     .nudge-btn {
       height: 36px;
@@ -740,6 +746,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      direction: ltr;
     }
     .step-sq-btn {
       width: 40px;
@@ -776,6 +783,7 @@
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       margin-top: 8px;
+      direction: ltr;
     }
     .preset-btn {
       height: 34px;
@@ -800,6 +808,9 @@
       font-weight: 800;
     }
 
+    /* ==========================================================================
+       10. BREAKDOWN DETAILS
+       ========================================================================== */
     details.breakdown-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -833,7 +844,7 @@
     .breakdown-row:last-child { border-bottom: none; }
 
     /* ==========================================================================
-       10. REFERENCE TABLE TAB
+       11. REFERENCE TABLE TAB
        ========================================================================== */
     .table-controls {
       display: flex;
@@ -854,6 +865,7 @@
       border-radius: 10px;
       background: var(--bg-input);
       border: 1px solid var(--border-soft);
+      direction: ltr;
     }
     .step-chip {
       height: 32px;
@@ -966,7 +978,7 @@
     }
 
     /* ==========================================================================
-       11. FIXED BOTTOM NAVIGATION BAR WITH SMOOTH ACTIVE INDICATOR
+       12. FIXED BOTTOM NAVIGATION BAR WITH SLIDING INDICATOR
        ========================================================================== */
     .bottom-nav {
       position: fixed;
@@ -995,7 +1007,7 @@
       top: 0;
       left: 0;
       width: 33.333333%;
-      height: 2.5px;
+      height: 3px;
       background: var(--accent-cyan);
       border-radius: 0 0 4px 4px;
       will-change: transform;
@@ -2484,9 +2496,10 @@
     function goToTab(idx, animate = true) {
       const clamped = Math.max(0, Math.min(2, idx));
       state.activeTabIdx = clamped;
+      elPagerViewport.scrollLeft = 0;
       elPagerTrack.classList.toggle('dragging', !animate);
       elNavIndicator.classList.toggle('dragging', !animate);
-      elPagerTrack.style.transform = `translate3d(-${clamped * (100 / 3)}%, 0, 0)`;
+      elPagerTrack.style.transform = `translate3d(-${clamped * 100}%, 0, 0)`;
       elNavIndicator.style.transform = `translate3d(${clamped * 100}%, 0, 0)`;
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -3070,6 +3083,7 @@
       renderReferenceTable();
       updateMoreSensorUI();
       calculateAndRenderMore();
+      goToTab(state.activeTabIdx, false);
     }
 
     /**
