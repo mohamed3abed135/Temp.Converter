@@ -1,4 +1,4 @@
-const CACHE_NAME = 'temp-conv-v2';
+const CACHE_NAME = 'temp-conv-v4';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -12,7 +12,6 @@ self.addEventListener('install', (e) => {
             .catch(() => {})
         )
       );
-      // Cache icon.png if present without failing install if missing
       fetch('./icon.png', { cache: 'no-store' })
         .then((res) => { if (res.ok) cache.put('./icon.png', res); })
         .catch(() => {});
@@ -37,7 +36,6 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
 
-  // Network-first with cache: 'no-store' so pull-to-refresh always bypasses HTTP browser cache
   e.respondWith(
     fetch(e.request, { cache: 'no-store' })
       .then((networkRes) => {
