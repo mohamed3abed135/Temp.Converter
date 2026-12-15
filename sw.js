@@ -1,30 +1,57 @@
-const CACHE_NAME = 'temp-conv-auto';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
+const CACHE_NAME = 'temp-conv-v2';
+const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
-// تفعيل التحديث فوراً بدون انتظار
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
-});
-
-// مسح أي كاش قديم والسيطرة على التطبيق فوراً
-self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.all(
+        CORE_ASSETS.map((url) =>
+          fetch(url, { cache: 'no-store' })
+            .then((res) => { if (res.ok) return cache.put(url, res); })
+            .catch(() => {})
+        )
+      );
+      // Cache icon.png if present without failing install if missing
+      fetch('./icon.png', { cache: 'no-store' })
+        .then((res) => { if (res.ok) cache.put('./icon.png', res); })
+        .catch(() => {});
+    })
   );
 });
 
-// استراتيجية Network-First: يجيب الجديد من GitHub الأول، ولو مفيش نت يفتح من الكاش
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+
+  // Network-first with cache: 'no-store' so pull-to-refresh always bypasses HTTP browser cache
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-store' })
       .then((networkRes) => {
-        const resClone = networkRes.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+        if (networkRes && networkRes.ok) {
+          const resClone = networkRes.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+        }
         return networkRes;
       })
-      .catch(() => caches.match(e.request))
+      .catch(() =>
+        caches.match(e.request, { ignoreSearch: true }).then((cached) => {
+          if (cached) return cached;
+          if (e.request.mode === 'navigate') return caches.match('./index.html');
+        })
+      )
   );
 });
