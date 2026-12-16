@@ -1206,35 +1206,7 @@
     html[dir="rtl"] .ref-table {
       color: #090d16;
     }
-
-  
-    .install-subbar {
-      max-width: 760px;
-      margin: 8px auto 0;
-      padding: 0 12px;
-    }
-    .install-subbar-btn {
-      width: 100%;
-      height: 42px;
-      border-radius: 12px;
-      border: 1px solid var(--accent-cyan);
-      background: var(--accent-cyan-bg);
-      color: var(--accent-cyan);
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .install-subbar-btn:active {
-      transform: scale(0.98);
-    }
-
-  </style>
+</style>
 </head>
 <body>
 
@@ -1272,16 +1244,7 @@
       </div>
     </div>
   </header>
-
-  <!-- Install Button Directly Below Header -->
-  <div id="install-subbar" class="install-subbar">
-    <button type="button" id="btn-install-app-below" class="install-subbar-btn" aria-label="Install Application">
-      <span>⬇</span>
-      <span id="install-below-text">Install Application</span>
-    </button>
-  </div>
-
-  <!-- Smooth Horizontal Swipe Pager -->
+<!-- Smooth Horizontal Swipe Pager -->
   <main class="pager-viewport" id="pager-viewport">
     <div class="pager-track" id="pager-track">
 
@@ -2371,7 +2334,6 @@
         modeTempToOhm: 'Temp → Ω',
         copyBtn: 'Copy',
         installBtn: 'Install',
-        installBelowBtn: 'Install Application',
         installManualHint: 'Open browser menu (⋮ or ↑) and tap "Add to Home Screen" / "Install app"',
         installIosHint: 'Tap Share (↑) then "Add to Home Screen"',
         labelMeasMv: 'Measured Sensor Voltage (mV)',
@@ -2440,7 +2402,6 @@
         modeTempToOhm: 'حرارة → Ω',
         copyBtn: 'نسخ',
         installBtn: 'تثبيت',
-        installBelowBtn: 'تثبيت التطبيق (Install App)',
         installManualHint: 'افتح قائمة المتصفح (⋮ أو ↑) واختر "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق"',
         installIosHint: 'اضغط مشاركة (↑) ثم "إضافة إلى الشاشة الرئيسية"',
         labelMeasMv: 'الملي فولت المقاس من الحساس (mV)',
@@ -3251,8 +3212,6 @@
       document.getElementById('btn-lang-toggle').textContent = t.langBtn;
       const elInstallBtn = document.getElementById('btn-install-app');
       if (elInstallBtn) elInstallBtn.textContent = t.installBtn;
-      const elInstallBelowText = document.getElementById('install-below-text');
-      if (elInstallBelowText) elInstallBelowText.textContent = t.installBelowBtn;
       document.getElementById('nav-label-calc').textContent = t.navCalc;
       document.getElementById('nav-label-table').textContent = t.navTable;
       document.getElementById('nav-label-more').textContent = t.navMore;
@@ -3728,11 +3687,7 @@
       if (window.location.protocol === 'file:') return;
 
       let refreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refreshing) return;
-        refreshing = true;
-        window.location.reload();
-      });
+      // No forced reload loop on controllerchange
 
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
@@ -3760,8 +3715,7 @@
     // ============================================================================
     (function setupPWAInstallButton() {
       const btnInstallHdr = document.getElementById('btn-install-app');
-      const btnInstallBelow = document.getElementById('btn-install-app-below');
-      const wrapSubbar = document.getElementById('install-subbar');
+      if (!btnInstallHdr) return;
 
       let deferredPrompt = null;
 
@@ -3772,28 +3726,23 @@
         return Boolean(isStandaloneDisplay || isIosStandalone || wasInstalledFlag);
       }
 
-      function hideInstallButtons() {
-        if (btnInstallHdr) btnInstallHdr.classList.add('hidden');
-        if (wrapSubbar) wrapSubbar.classList.add('hidden');
-        if (btnInstallBelow) btnInstallBelow.classList.add('hidden');
+      function hideInstallBtn() {
+        btnInstallHdr.classList.add('hidden');
       }
 
       function refreshInstallVisibility() {
         if (isAppInstalled()) {
-          hideInstallButtons();
+          hideInstallBtn();
           return;
         }
-        if (wrapSubbar) wrapSubbar.classList.remove('hidden');
-        if (btnInstallBelow) btnInstallBelow.classList.remove('hidden');
-        if (btnInstallHdr && deferredPrompt) {
+        if (deferredPrompt) {
           btnInstallHdr.classList.remove('hidden');
         }
       }
 
       async function triggerInstall() {
-        const t = I18N[state.lang] || I18N.en;
         if (isAppInstalled()) {
-          hideInstallButtons();
+          hideInstallBtn();
           return;
         }
         if (deferredPrompt) {
@@ -3803,15 +3752,12 @@
             deferredPrompt = null;
             if (choice && choice.outcome === 'accepted') {
               localStorage.setItem('pwa_installed_flag', '1');
-              hideInstallButtons();
+              hideInstallBtn();
               showToast(state.lang === 'ar' ? 'تم تثبيت التطبيق بنجاح' : 'App installed');
             }
           } catch (err) {
             deferredPrompt = null;
-            showToast(t.installManualHint);
           }
-        } else {
-          showToast(t.installManualHint);
         }
       }
 
@@ -3824,7 +3770,7 @@
       window.addEventListener('appinstalled', () => {
         deferredPrompt = null;
         localStorage.setItem('pwa_installed_flag', '1');
-        hideInstallButtons();
+        hideInstallBtn();
         showToast(state.lang === 'ar' ? 'تم تثبيت التطبيق بنجاح' : 'App installed');
       });
 
@@ -3834,15 +3780,13 @@
           mq.addEventListener('change', (ev) => {
             if (ev.matches) {
               localStorage.setItem('pwa_installed_flag', '1');
-              hideInstallButtons();
+              hideInstallBtn();
             }
           });
         }
       }
 
-      if (btnInstallHdr) btnInstallHdr.addEventListener('click', triggerInstall);
-      if (btnInstallBelow) btnInstallBelow.addEventListener('click', triggerInstall);
-
+      btnInstallHdr.addEventListener('click', triggerInstall);
       refreshInstallVisibility();
     })();
 
