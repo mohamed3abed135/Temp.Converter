@@ -295,11 +295,16 @@
       min-width: 0;
     }
     .tab-slide:not(.is-active) {
-      display: none !important;
+      height: 0 !important;
+      max-height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      overflow: hidden !important;
     }
     .pager-track.dragging .tab-slide:not(.is-active) {
-      display: block !important;
+      height: auto !important;
       max-height: calc(100vh - 120px) !important;
+      padding: 12px 12px 8px !important;
       overflow: hidden !important;
     }
     .pager-track.dragging .tab-slide {
