@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Temp. Converter">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#111827">
   <link rel="manifest" href="./manifest.json">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -16,58 +16,74 @@
   <title>Temp. Converter | Industrial Temperature Sensor Calibrator</title>
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & THEME VARIABLES (100% OFFLINE — ZERO EXTERNAL CDNS)
+       1. DESIGN TOKENS & THEME VARIABLES (SOFT, MUTED & 100% OFFLINE)
        ========================================================================== */
     :root {
-      --bg-page: #f1f5f9;
+      --bg-page: #f0f4f8;
+      --bg-page-grad:
+        radial-gradient(at 8% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+        radial-gradient(at 92% 8%, rgba(99, 102, 241, 0.10) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(20, 184, 166, 0.08) 0px, transparent 52%);
       --bg-card: #ffffff;
-      --bg-elevated: #f8fafc;
-      --bg-input: #f8fafc;
-      --bg-header: rgba(255, 255, 255, 0.94);
-      --bg-readout: linear-gradient(145deg, #0f172a 0%, #0b1120 60%, #070b14 100%);
-      --border-main: #cbd5e1;
-      --border-soft: #e2e8f0;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent-cyan: #0891b2;
-      --accent-cyan-bg: rgba(8, 145, 178, 0.12);
-      --accent-amber: #d97706;
-      --accent-amber-bg: rgba(217, 119, 6, 0.14);
-      --accent-emerald: #059669;
-      --accent-emerald-bg: rgba(5, 150, 105, 0.14);
-      --accent-blue: #2563eb;
-      --accent-blue-bg: rgba(37, 99, 235, 0.14);
-      --accent-rose: #e11d48;
-      --accent-rose-bg: rgba(225, 29, 72, 0.12);
-      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg-elevated: #edf2f7;
+      --bg-input: #f5f8fc;
+      --bg-header: rgba(255, 255, 255, 0.88);
+      --bg-readout: linear-gradient(135deg, #2b6cb0 0%, #3b5998 52%, #1d7a8a 100%);
+      --border-main: #c6d2e0;
+      --border-soft: #dde5ef;
+      --text-primary: #1a2536;
+      --text-secondary: #3e5068;
+      --text-muted: #62748b;
+      --accent-cyan: #0e7c9e;
+      --accent-cyan-bg: rgba(14, 124, 158, 0.12);
+      --accent-indigo: #4658a6;
+      --accent-indigo-bg: rgba(70, 88, 166, 0.12);
+      --accent-amber: #c97a16;
+      --accent-amber-bg: rgba(201, 122, 22, 0.14);
+      --accent-emerald: #178a6a;
+      --accent-emerald-bg: rgba(23, 138, 106, 0.13);
+      --accent-blue: #2e67b2;
+      --accent-blue-bg: rgba(46, 103, 178, 0.13);
+      --accent-rose: #c93b5b;
+      --accent-rose-bg: rgba(201, 59, 91, 0.11);
+      --shadow-card: 0 3px 12px rgba(26, 37, 54, 0.06);
+      --shadow-readout: 0 8px 22px rgba(43, 108, 176, 0.22);
+      --shadow-glow-btn: 0 3px 10px rgba(46, 103, 178, 0.24);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
     html[data-theme="dark"] {
-      --bg-page: #070b14;
-      --bg-card: #0f172a;
-      --bg-elevated: #151e32;
-      --bg-input: #090f1d;
-      --bg-header: rgba(11, 17, 32, 0.94);
-      --bg-readout: linear-gradient(145deg, #132038 0%, #0c1426 60%, #080d1a 100%);
-      --border-main: #26344d;
-      --border-soft: #1e293b;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-cyan: #22d3ee;
-      --accent-cyan-bg: rgba(34, 211, 238, 0.14);
-      --accent-amber: #fbbf24;
-      --accent-amber-bg: rgba(251, 191, 36, 0.15);
-      --accent-emerald: #34d399;
-      --accent-emerald-bg: rgba(52, 211, 153, 0.15);
-      --accent-blue: #60a5fa;
-      --accent-blue-bg: rgba(96, 165, 250, 0.15);
-      --accent-rose: #fb7185;
-      --accent-rose-bg: rgba(251, 113, 133, 0.15);
-      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --bg-page: #111827;
+      --bg-page-grad:
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 52%),
+        radial-gradient(at 100% 8%, rgba(99, 102, 241, 0.11) 0px, transparent 50%),
+        radial-gradient(at 50% 96%, rgba(20, 184, 166, 0.08) 0px, transparent 54%);
+      --bg-card: #1c2638;
+      --bg-elevated: #25324a;
+      --bg-input: #141c2b;
+      --bg-header: rgba(22, 30, 46, 0.90);
+      --bg-readout: linear-gradient(135deg, #275d8c 0%, #384e82 52%, #1f6b73 100%);
+      --border-main: rgba(148, 163, 184, 0.25);
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --text-primary: #edf2f7;
+      --text-secondary: #c4d0e0;
+      --text-muted: #8b9bb4;
+      --accent-cyan: #54b2cf;
+      --accent-cyan-bg: rgba(84, 178, 207, 0.16);
+      --accent-indigo: #8a9ee0;
+      --accent-indigo-bg: rgba(138, 158, 224, 0.16);
+      --accent-amber: #e2a44b;
+      --accent-amber-bg: rgba(226, 164, 75, 0.17);
+      --accent-emerald: #48b896;
+      --accent-emerald-bg: rgba(72, 184, 150, 0.16);
+      --accent-blue: #6098d8;
+      --accent-blue-bg: rgba(96, 152, 216, 0.17);
+      --accent-rose: #df6c82;
+      --accent-rose-bg: rgba(223, 108, 130, 0.16);
+      --shadow-card: 0 5px 16px rgba(3, 7, 18, 0.26);
+      --shadow-readout: 0 10px 26px rgba(24, 52, 82, 0.32);
+      --shadow-glow-btn: 0 3px 12px rgba(39, 93, 140, 0.28);
     }
 
     /* ==========================================================================
@@ -82,6 +98,8 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg-page);
+      background-image: var(--bg-page-grad);
+      background-attachment: fixed;
       color: var(--text-primary);
       font-family: var(--font-sans);
       min-height: 100vh;
@@ -90,7 +108,7 @@
     }
 
     body {
-      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
       user-select: none;
     }
 
@@ -126,33 +144,35 @@
        ========================================================================== */
     .toast {
       position: fixed;
-      top: 60px;
+      top: 62px;
       left: 50%;
-      transform: translate(-50%, -10px);
+      transform: translate(-50%, -10px) scale(0.97);
       z-index: 100;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       width: 90%;
-      max-width: 360px;
+      max-width: 340px;
     }
     .toast.show {
       opacity: 1;
-      transform: translate(-50%, 0);
+      transform: translate(-50%, 0) scale(1);
     }
     .toast-inner {
-      background: rgba(15, 23, 42, 0.96);
-      color: #ffffff;
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 13px;
+      background: rgba(24, 32, 48, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #e8edf5;
+      border: 1px solid rgba(111, 168, 196, 0.35);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
       text-align: center;
     }
 
@@ -165,8 +185,8 @@
       z-index: 40;
       height: 54px;
       background: var(--bg-header);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
     }
     .header-inner {
@@ -182,12 +202,12 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
     }
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       overflow: hidden;
       display: flex;
@@ -196,14 +216,14 @@
       flex-shrink: 0;
       direction: ltr;
       unicode-bidi: isolate;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
     .brand-icon svg {
       direction: ltr;
       display: block;
     }
     .brand-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -211,11 +231,12 @@
     }
     .brand-badge {
       font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--accent-cyan-bg);
-      color: var(--accent-cyan);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-indigo-bg);
+      color: var(--accent-indigo);
+      border: 1px solid var(--border-soft);
     }
     .header-actions {
       display: flex;
@@ -225,25 +246,25 @@
     }
     .hdr-btn {
       height: 34px;
-      padding: 0 10px;
+      padding: 0 11px;
       border-radius: 10px;
-      border: 1px solid var(--border-main);
+      border: 1px solid var(--border-soft);
       background: var(--bg-elevated);
       color: var(--text-primary);
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
     .hdr-btn:active { transform: scale(0.95); }
     .hdr-btn.icon-only { width: 34px; padding: 0; }
 
     /* ==========================================================================
-       5. SMOOTH HARDWARE-ACCELERATED SWIPE PAGER
+       5. SMOOTH HARDWARE-ACCELERATED SWIPE PAGER (COMPACT, NO EMPTY TAIL)
        ========================================================================== */
     .pager-viewport {
       position: relative;
@@ -262,7 +283,7 @@
       width: 100%;
       direction: ltr !important;
       will-change: transform;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .pager-track.dragging {
       transition: none !important;
@@ -271,8 +292,21 @@
       flex: 0 0 100%;
       width: 100%;
       max-width: 100%;
-      padding: 12px;
+      padding: 12px 12px 8px;
       min-width: 0;
+    }
+    .tab-slide:not(.is-active) {
+      height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      overflow: hidden !important;
+      visibility: hidden;
+    }
+    .pager-track.dragging .tab-slide {
+      height: auto !important;
+      padding: 12px 12px 8px !important;
+      overflow: visible !important;
+      visibility: visible !important;
     }
     html[dir="rtl"] .tab-slide {
       direction: rtl;
@@ -294,12 +328,12 @@
     }
 
     /* ==========================================================================
-       6. SENSOR SELECTORS (TAB 1/2 & TAB 3 ALL SENSORS)
+       6. SENSOR SELECTORS (CALM, MUTED ACTIVE TONES)
        ========================================================================== */
     .sensor-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      gap: 7px;
     }
     .more-sensor-grid {
       display: grid;
@@ -315,10 +349,10 @@
       height: 44px;
     }
     .sensor-btn {
-      height: 50px;
-      padding: 4px 3px;
+      height: 48px;
+      padding: 4px;
       border-radius: 12px;
-      border: 2px solid var(--border-soft);
+      border: 1.5px solid var(--border-soft);
       background: var(--bg-card);
       color: var(--text-secondary);
       display: flex;
@@ -327,7 +361,7 @@
       justify-content: center;
       gap: 2px;
       cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
       overflow: hidden;
     }
     .more-sensor-grid .sensor-btn {
@@ -380,15 +414,15 @@
       align-items: center;
       gap: 6px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
     .sensor-detail-bar {
-      padding: 7px 10px;
-      border-radius: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-soft);
       color: var(--text-secondary);
@@ -406,7 +440,7 @@
       border-radius: 10px;
       background: var(--bg-input);
       border: 1px solid var(--border-soft);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .wiring-btn {
       height: 32px;
@@ -415,19 +449,22 @@
       background: transparent;
       color: var(--text-muted);
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
     .wiring-btn.active {
       background: var(--accent-emerald);
-      color: #070b14;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .wiring-btn.active {
+      color: #0e141c;
     }
     .wiring-status-box {
       padding: 9px 11px;
       border-radius: 10px;
       background: var(--accent-emerald-bg);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      border: 1px solid rgba(100, 173, 148, 0.28);
       color: var(--accent-emerald);
       font-size: 11.5px;
       font-weight: 700;
@@ -437,27 +474,60 @@
     }
 
     /* ==========================================================================
-       7. PRIMARY READOUT CARD
+       7. PRIMARY READOUT CARD (MUTED SLATE-BLUE GRADIENT)
        ========================================================================== */
+    /* Sensor-matched readout card themes */
+    .readout-card.theme-K,
+    .readout-card.theme-tc {
+      background: linear-gradient(135deg, #8f5614 0%, #a86c22 52%, #7d4e1b 100%);
+      box-shadow: 0 8px 22px rgba(168, 108, 34, 0.24);
+    }
+    .readout-card.theme-S {
+      background: linear-gradient(135deg, #166e56 0%, #1d8267 52%, #195e5c 100%);
+      box-shadow: 0 8px 22px rgba(23, 138, 106, 0.24);
+    }
+    .readout-card.theme-PT100,
+    .readout-card.theme-rtd {
+      background: linear-gradient(135deg, #275896 0%, #3460a3 52%, #245a7d 100%);
+      box-shadow: 0 8px 22px rgba(46, 103, 178, 0.24);
+    }
+    html[data-theme="dark"] .readout-card.theme-K,
+    html[data-theme="dark"] .readout-card.theme-tc {
+      background: linear-gradient(135deg, #6e481a 0%, #82561f 52%, #5e3e19 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
+    }
+    html[data-theme="dark"] .readout-card.theme-S {
+      background: linear-gradient(135deg, #1c5948 0%, #246b57 52%, #1c4e4d 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
+    }
+    html[data-theme="dark"] .readout-card.theme-PT100,
+    html[data-theme="dark"] .readout-card.theme-rtd {
+      background: linear-gradient(135deg, #275282 0%, #325991 52%, #224c6b 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
+    }
+
     .readout-card {
+      position: relative;
+      overflow: hidden;
       background: var(--bg-readout);
-      color: #ffffff;
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-readout);
+      transition: background 0.22s ease, box-shadow 0.22s ease;
     }
     .readout-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .readout-subtitle {
       font-size: 11.5px;
-      font-weight: 700;
-      color: #22d3ee;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.85);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -465,9 +535,9 @@
     .copy-mini-btn {
       height: 28px;
       padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #1e293b;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.10);
       color: #e2e8f0;
       font-size: 11px;
       font-weight: 700;
@@ -476,8 +546,12 @@
       gap: 5px;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
-    .copy-mini-btn:active { background: #334155; }
+    .copy-mini-btn:active {
+      background: rgba(255, 255, 255, 0.20);
+      transform: scale(0.95);
+    }
     .readout-main-row {
       display: flex;
       align-items: baseline;
@@ -486,21 +560,21 @@
       flex-wrap: wrap;
     }
     .primary-value {
-      font-size: 32px;
+      font-size: 33px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: #f8fafc;
       line-height: 1.15;
     }
     .secondary-value {
       font-size: 13px;
-      font-weight: 700;
-      color: #cbd5e1;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.82);
     }
     .readout-metrics {
       margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
@@ -510,20 +584,23 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      background: rgba(0, 0, 0, 0.14);
+      padding: 6px 8px;
+      border-radius: 9px;
     }
     .metric-label {
-      color: #94a3b8;
+      color: rgba(203, 213, 225, 0.80);
       font-size: 10px;
       font-weight: 600;
     }
     .metric-val {
-      color: #f8fafc;
+      color: #f1f5f9;
       font-weight: 700;
       font-size: 11.5px;
     }
-    .metric-val.amber { color: #fbbf24; }
-    .metric-val.cyan { color: #22d3ee; }
-    .metric-val.emerald { color: #34d399; }
+    .metric-val.amber { color: #e2c28d; }
+    .metric-val.cyan { color: #a5cbe0; }
+    .metric-val.emerald { color: #9ad1be; }
 
     /* ==========================================================================
        8. MODE SWITCHER & NUMERIC INPUT CONTROLS
@@ -543,15 +620,19 @@
       border-radius: 9px;
       background: transparent;
       color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.16s ease, color 0.16s ease;
     }
     .seg-btn.active {
-      background: #0891b2;
+      background: var(--accent-blue);
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(8, 145, 178, 0.3);
+      box-shadow: var(--shadow-glow-btn);
+    }
+    html[data-theme="dark"] .seg-btn.active {
+      background: #334e78;
+      color: #eef3fb;
     }
 
     .input-meta-row {
@@ -568,9 +649,12 @@
       color: var(--text-secondary);
     }
     .range-hint {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
     .input-row {
@@ -580,13 +664,13 @@
       direction: ltr;
     }
     .sign-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      border: 1px solid var(--border-main);
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      border: 1px solid var(--border-soft);
       background: var(--bg-elevated);
       color: var(--accent-amber);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
@@ -602,19 +686,21 @@
     }
     .main-input {
       width: 100%;
-      height: 52px;
-      border-radius: 14px;
-      border: 2px solid var(--border-main);
+      height: 50px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-main);
       background: var(--bg-input);
       color: var(--text-primary);
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
-      padding: 0 84px 0 14px;
+      padding: 0 82px 0 14px;
       outline: none;
       user-select: text;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .main-input:focus {
       border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px var(--accent-cyan-bg);
     }
     .input-suffix {
       position: absolute;
@@ -624,22 +710,21 @@
       gap: 4px;
     }
     .unit-tag {
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 700;
       padding: 4px 8px;
       border-radius: 8px;
-      background: var(--bg-elevated);
+      background: var(--accent-cyan-bg);
       color: var(--accent-cyan);
-      border: 1px solid var(--border-soft);
     }
     .clear-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       border: none;
       background: var(--bg-elevated);
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -656,16 +741,20 @@
       direction: ltr;
     }
     .nudge-btn {
-      height: 36px;
+      height: 35px;
       border-radius: 10px;
       border: 1px solid var(--border-soft);
       background: var(--bg-elevated);
       color: var(--text-secondary);
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
     }
-    .nudge-btn:active { transform: scale(0.95); }
+    .nudge-btn:active {
+      transform: scale(0.95);
+      background: var(--accent-cyan-bg);
+      color: var(--accent-cyan);
+    }
 
     .alert-box {
       margin-top: 8px;
@@ -674,7 +763,7 @@
       background: var(--accent-rose-bg);
       border: 1px solid var(--accent-rose);
       color: var(--accent-rose);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -689,7 +778,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .panel-title-wrap {
       display: flex;
@@ -708,14 +797,14 @@
     .dot.blue { background: var(--accent-blue); }
     .panel-title {
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-primary);
     }
     .pill-badge {
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 10.5px;
+      font-weight: 700;
       padding: 3px 8px;
-      border-radius: 8px;
+      border-radius: 999px;
       background: var(--accent-amber-bg);
       color: var(--accent-amber);
       white-space: nowrap;
@@ -741,12 +830,15 @@
       background: transparent;
       color: var(--text-muted);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
     }
     .mini-switch-btn.active {
       background: var(--accent-amber);
-      color: #0f172a;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .mini-switch-btn.active {
+      color: #141923;
     }
 
     .amb-row {
@@ -759,11 +851,11 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      border: 1px solid var(--border-main);
+      border: 1px solid var(--border-soft);
       background: var(--bg-elevated);
       color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -776,7 +868,7 @@
       border: 1px solid var(--border-main);
       background: var(--bg-input);
       color: var(--text-primary);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       text-align: center;
       padding: 0 8px;
@@ -788,30 +880,30 @@
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      gap: 5px;
       margin-top: 8px;
       direction: ltr;
     }
     .preset-btn {
-      height: 34px;
+      height: 33px;
       border-radius: 9px;
       border: 1px solid var(--border-soft);
       background: var(--bg-elevated);
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
     .preset-btn.active {
-      background: var(--accent-amber);
+      background: var(--accent-amber-bg);
       border-color: var(--accent-amber);
-      color: #0f172a;
+      color: var(--accent-amber);
       font-weight: 800;
     }
     .preset-btn.emerald-active {
-      background: var(--accent-emerald);
+      background: var(--accent-emerald-bg);
       border-color: var(--accent-emerald);
-      color: #0f172a;
+      color: var(--accent-emerald);
       font-weight: 800;
     }
 
@@ -823,11 +915,12 @@
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       overflow: hidden;
+      box-shadow: var(--shadow-card);
     }
     details.breakdown-card summary {
       padding: 11px 14px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-secondary);
       cursor: pointer;
       display: flex;
@@ -881,13 +974,17 @@
       border-radius: 7px;
       background: transparent;
       color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
     }
     .step-chip.active {
-      background: #0891b2;
+      background: var(--accent-blue);
       color: #ffffff;
+    }
+    html[data-theme="dark"] .step-chip.active {
+      background: #334e78;
+      color: #eef3fb;
     }
 
     .search-wrap {
@@ -901,7 +998,7 @@
       border: 1px solid var(--border-main);
       background: var(--bg-input);
       color: var(--text-primary);
-      font-size: 13px;
+      font-size: 12.5px;
       padding: 0 32px 0 12px;
       outline: none;
       user-select: text;
@@ -936,7 +1033,7 @@
     table.ref-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 12.5px;
       text-align: start;
     }
     table.ref-table thead {
@@ -944,12 +1041,12 @@
       top: 0;
       z-index: 5;
       background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-main);
+      border-bottom: 1px solid var(--border-soft);
     }
     table.ref-table th {
-      padding: 10px 10px;
-      font-size: 12px;
-      font-weight: 800;
+      padding: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--text-secondary);
       text-align: start;
     }
@@ -962,17 +1059,16 @@
     table.ref-table tbody tr:hover { background: var(--accent-cyan-bg); }
     table.ref-table tbody tr.zero-row { background: var(--accent-amber-bg); }
     table.ref-table td {
-      padding: 11px 10px;
+      padding: 10px;
     }
     .use-pill {
       display: inline-block;
       padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      background: var(--accent-indigo-bg);
       font-size: 11px;
-      font-weight: 800;
-      color: var(--text-primary);
+      font-weight: 700;
+      color: var(--accent-indigo);
     }
     .table-footer {
       padding: 8px 12px;
@@ -985,7 +1081,7 @@
     }
 
     /* ==========================================================================
-       12. FIXED BOTTOM NAVIGATION BAR WITH SLIDING INDICATOR
+       12. FIXED BOTTOM NAVIGATION BAR (CALM INDICATOR)
        ========================================================================== */
     .bottom-nav {
       position: fixed;
@@ -994,16 +1090,16 @@
       right: 0;
       z-index: 40;
       background: var(--bg-header);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-soft);
       padding-bottom: env(safe-area-inset-bottom, 0px);
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.10);
     }
     .bottom-nav-inner {
       position: relative;
       max-width: 760px;
-      height: 58px;
+      height: 56px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1016,7 +1112,7 @@
       width: 33.333333%;
       height: 3px;
       background: var(--accent-cyan);
-      border-radius: 0 0 4px 4px;
+      border-radius: 0 0 999px 999px;
       will-change: transform;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1113,7 +1209,7 @@
       <!-- ====================================================================
            SLIDE 0: CALCULATOR (Type K, Type S, Pt100)
            ==================================================================== -->
-      <div class="tab-slide" data-slide-idx="0">
+      <div class="tab-slide is-active" data-slide-idx="0">
         <section id="view-calc" class="stack">
 
           <div class="sensor-grid" role="tablist" aria-label="Sensor Type">
@@ -1128,7 +1224,7 @@
             </button>
           </div>
 
-          <div class="readout-card">
+          <div id="calc-readout-card" class="readout-card theme-K">
             <div class="readout-top">
               <span id="result-subtitle" class="readout-subtitle">Compensated Temp (with CJC)</span>
               <button type="button" id="btn-copy-result" class="copy-mini-btn">
@@ -1505,7 +1601,7 @@
 
           <div id="more-sensor-detail" class="sensor-detail-bar">Type J • (+) Iron (Fe) / (-) Constantan (CuNi) • -210 to 1200°C • NIST ITS-90</div>
 
-          <div class="readout-card">
+          <div id="more-readout-card" class="readout-card theme-tc">
             <div class="readout-top">
               <span id="more-result-subtitle" class="readout-subtitle">Compensated Temp (with CJC)</span>
               <button type="button" id="more-btn-copy" class="copy-mini-btn">
@@ -2496,6 +2592,9 @@
       elPagerTrack.style.transform = `translate3d(-${clamped * 100}%, 0, 0)`;
       elNavIndicator.style.transform = `translate3d(${clamped * 100}%, 0, 0)`;
 
+      document.querySelectorAll('.tab-slide').forEach(slide => {
+        slide.classList.toggle('is-active', parseInt(slide.dataset.slideIdx, 10) === clamped);
+      });
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.dataset.tabIdx, 10) === clamped);
       });
@@ -2864,6 +2963,11 @@
         if (btn.dataset.sensor === state.sensor) btn.classList.add('active-' + state.sensor);
       });
 
+      const calcReadout = document.getElementById('calc-readout-card');
+      if (calcReadout) {
+        calcReadout.className = 'readout-card theme-' + state.sensor;
+      }
+
       const detailText = state.lang === 'ar' ? meta.detailAr : meta.detailEn;
       document.getElementById('tbl-sensor-detail').textContent = detailText;
 
@@ -2946,6 +3050,11 @@
           btn.classList.add(meta.isTC ? 'active-tc' : 'active-rtd');
         }
       });
+
+      const moreReadout = document.getElementById('more-readout-card');
+      if (moreReadout) {
+        moreReadout.className = 'readout-card ' + (meta.isTC ? 'theme-tc' : 'theme-rtd');
+      }
 
       document.getElementById('more-sensor-detail').textContent = state.lang === 'ar' ? meta.detailAr : meta.detailEn;
 
