@@ -481,42 +481,57 @@
     /* ==========================================================================
        7. PRIMARY READOUT CARD (MUTED SLATE-BLUE GRADIENT)
        ========================================================================== */
-    /* Sensor-matched readout card themes */
-    .readout-card.theme-K,
-    .readout-card.theme-tc {
-      background: linear-gradient(135deg, #8f5614 0%, #a86c22 52%, #7d4e1b 100%);
-      box-shadow: 0 8px 22px rgba(168, 108, 34, 0.24);
-    }
-    .readout-card.theme-S {
-      background: linear-gradient(135deg, #166e56 0%, #1d8267 52%, #195e5c 100%);
-      box-shadow: 0 8px 22px rgba(23, 138, 106, 0.24);
-    }
+    /* Balanced 50/50 IEC wire gradients (equal weight left color & right color, smooth middle blend) */
+    .readout-card.theme-K { background: linear-gradient(110deg, #2d7a4f 0%, #2d7a4f 34%, #e6ece9 66%, #e6ece9 100%); }
+    html[data-theme="dark"] .readout-card.theme-K { background: linear-gradient(110deg, #245e3e 0%, #245e3e 34%, #d1dbd5 66%, #d1dbd5 100%); }
+
+    .readout-card.theme-S,
+    .readout-card.theme-R { background: linear-gradient(110deg, #c2621b 0%, #c2621b 34%, #f2eae3 66%, #f2eae3 100%); }
+    html[data-theme="dark"] .readout-card.theme-S,
+    html[data-theme="dark"] .readout-card.theme-R { background: linear-gradient(110deg, #964c15 0%, #964c15 34%, #ded4cc 66%, #ded4cc 100%); }
+
+    .readout-card.theme-J { background: linear-gradient(110deg, #1e293b 0%, #1e293b 34%, #e5ebf0 66%, #e5ebf0 100%); }
+    html[data-theme="dark"] .readout-card.theme-J { background: linear-gradient(110deg, #18202e 0%, #18202e 34%, #ced6df 66%, #ced6df 100%); }
+
+    .readout-card.theme-T { background: linear-gradient(110deg, #6e4527 0%, #6e4527 34%, #efe8e2 66%, #efe8e2 100%); }
+    html[data-theme="dark"] .readout-card.theme-T { background: linear-gradient(110deg, #54351e 0%, #54351e 34%, #d9cfc7 66%, #d9cfc7 100%); }
+
+    .readout-card.theme-E { background: linear-gradient(110deg, #5b3b8c 0%, #5b3b8c 34%, #ece7f2 66%, #ece7f2 100%); }
+    html[data-theme="dark"] .readout-card.theme-E { background: linear-gradient(110deg, #452e69 0%, #452e69 34%, #d3cde0 66%, #d3cde0 100%); }
+
+    .readout-card.theme-N { background: linear-gradient(110deg, #a8486c 0%, #a8486c 34%, #f3e7ec 66%, #f3e7ec 100%); }
+    html[data-theme="dark"] .readout-card.theme-N { background: linear-gradient(110deg, #7d3651 0%, #7d3651 34%, #dcccd2 66%, #dcccd2 100%); }
+
+    .readout-card.theme-B { background: linear-gradient(110deg, #4b5563 0%, #4b5563 34%, #eaedf2 66%, #eaedf2 100%); }
+    html[data-theme="dark"] .readout-card.theme-B { background: linear-gradient(110deg, #374151 0%, #374151 34%, #cfd5de 66%, #cfd5de 100%); }
+
+    .readout-card.theme-L { background: linear-gradient(110deg, #9e3535 0%, #9e3535 34%, #2e598a 66%, #2e598a 100%); }
+    html[data-theme="dark"] .readout-card.theme-L { background: linear-gradient(110deg, #7a2929 0%, #7a2929 34%, #23446e 66%, #23446e 100%); }
+
+    .readout-card.theme-U { background: linear-gradient(110deg, #9e3535 0%, #9e3535 34%, #734929 66%, #734929 100%); }
+    html[data-theme="dark"] .readout-card.theme-U { background: linear-gradient(110deg, #7a2929 0%, #7a2929 34%, #57371f 66%, #57371f 100%); }
+
+    .readout-card.theme-C,
+    .readout-card.theme-D,
+    .readout-card.theme-G,
+    .readout-card.theme-A { background: linear-gradient(110deg, #8a4332 0%, #8a4332 34%, #e7ebf0 66%, #e7ebf0 100%); }
+    html[data-theme="dark"] .readout-card.theme-C,
+    html[data-theme="dark"] .readout-card.theme-D,
+    html[data-theme="dark"] .readout-card.theme-G,
+    html[data-theme="dark"] .readout-card.theme-A { background: linear-gradient(110deg, #693225 0%, #693225 34%, #cdd3dd 66%, #cdd3dd 100%); }
+
     .readout-card.theme-PT100,
-    .readout-card.theme-rtd {
-      background: linear-gradient(135deg, #275896 0%, #3460a3 52%, #245a7d 100%);
-      box-shadow: 0 8px 22px rgba(46, 103, 178, 0.24);
-    }
-    html[data-theme="dark"] .readout-card.theme-K,
-    html[data-theme="dark"] .readout-card.theme-tc {
-      background: linear-gradient(135deg, #6e481a 0%, #82561f 52%, #5e3e19 100%);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
-    }
-    html[data-theme="dark"] .readout-card.theme-S {
-      background: linear-gradient(135deg, #1c5948 0%, #246b57 52%, #1c4e4d 100%);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
-    }
+    .readout-card.theme-rtd { background: linear-gradient(110deg, #275896 0%, #275896 34%, #245a7d 66%, #245a7d 100%); }
     html[data-theme="dark"] .readout-card.theme-PT100,
-    html[data-theme="dark"] .readout-card.theme-rtd {
-      background: linear-gradient(135deg, #275282 0%, #325991 52%, #224c6b 100%);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
-    }
+    html[data-theme="dark"] .readout-card.theme-rtd { background: linear-gradient(110deg, #275282 0%, #275282 34%, #224c6b 66%, #224c6b 100%); }
 
     .readout-card {
       position: relative;
       overflow: hidden;
       background: var(--bg-readout);
       color: #f1f5f9;
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      border: none !important;
+      outline: none !important;
       border-radius: 18px;
       padding: 15px 16px;
       box-shadow: var(--shadow-readout);
@@ -531,8 +546,9 @@
     }
     .readout-subtitle {
       font-size: 11.5px;
-      font-weight: 600;
-      color: rgba(226, 232, 240, 0.85);
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.30);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -541,9 +557,9 @@
       height: 28px;
       padding: 0 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      background: rgba(255, 255, 255, 0.10);
-      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.42);
+      color: #f8fafc;
       font-size: 11px;
       font-weight: 700;
       display: inline-flex;
@@ -568,8 +584,9 @@
       font-size: 33px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #f8fafc;
+      color: #ffffff;
       line-height: 1.15;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
     }
     .secondary-value {
       font-size: 13px;
@@ -1606,7 +1623,7 @@
 
           <div id="more-sensor-detail" class="sensor-detail-bar">Type J • (+) Iron (Fe) / (-) Constantan (CuNi) • -210 to 1200°C • NIST ITS-90</div>
 
-          <div id="more-readout-card" class="readout-card theme-tc">
+          <div id="more-readout-card" class="readout-card theme-J">
             <div class="readout-top">
               <span id="more-result-subtitle" class="readout-subtitle">Compensated Temp (with CJC)</span>
               <button type="button" id="more-btn-copy" class="copy-mini-btn">
@@ -3061,7 +3078,7 @@
 
       const moreReadout = document.getElementById('more-readout-card');
       if (moreReadout) {
-        moreReadout.className = 'readout-card ' + (meta.isTC ? 'theme-tc' : 'theme-rtd');
+        moreReadout.className = 'readout-card ' + (meta.isTC ? ('theme-' + state.moreSensor) : 'theme-rtd');
       }
 
       document.getElementById('more-sensor-detail').textContent = state.lang === 'ar' ? meta.detailAr : meta.detailEn;
