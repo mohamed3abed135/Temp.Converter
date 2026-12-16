@@ -102,13 +102,12 @@
       background-attachment: fixed;
       color: var(--text-primary);
       font-family: var(--font-sans);
-      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     body {
-      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
       user-select: none;
     }
 
@@ -296,11 +295,12 @@
       min-width: 0;
     }
     .tab-slide:not(.is-active) {
-      height: 0 !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
+      display: none !important;
+    }
+    .pager-track.dragging .tab-slide:not(.is-active) {
+      display: block !important;
+      max-height: calc(100vh - 120px) !important;
       overflow: hidden !important;
-      visibility: hidden;
     }
     .pager-track.dragging .tab-slide {
       height: auto !important;
@@ -2598,6 +2598,9 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.dataset.tabIdx, 10) === clamped);
       });
+      if (clamped === 0) {
+        window.scrollTo(0, 0);
+      }
     }
 
     (function setupSwipePager() {
