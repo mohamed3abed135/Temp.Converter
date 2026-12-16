@@ -1206,6 +1206,31 @@
     html[dir="rtl"] .ref-table {
       color: #090d16;
     }
+
+    .install-subbar {
+      max-width: 760px;
+      margin: 8px auto 0;
+      padding: 0 12px;
+    }
+    .install-subbar-btn {
+      width: 100%;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-cyan);
+      background: var(--accent-cyan-bg);
+      color: var(--accent-cyan);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .install-subbar-btn:active {
+      transform: scale(0.98);
+    }
+
 </style>
 </head>
 <body>
@@ -1245,6 +1270,14 @@
     </div>
   </header>
 <!-- Smooth Horizontal Swipe Pager -->
+    <!-- Install Button Directly Below Header -->
+  <div id="install-subbar" class="install-subbar">
+    <button type="button" id="btn-install-app-below" class="install-subbar-btn" aria-label="Install Application">
+      <span>⬇</span>
+      <span>Install Application</span>
+    </button>
+  </div>
+
   <main class="pager-viewport" id="pager-viewport">
     <div class="pager-track" id="pager-track">
 
@@ -3714,35 +3747,48 @@
     // 8. PWA MOBILE INSTALL BUTTON & AUTO-HIDE WHEN INSTALLED
     // ============================================================================
     (function setupPWAInstallButton() {
-      const btnInstallHdr = document.getElementById('btn-install-app');
-      if (!btnInstallHdr) return;
+      const wrapSubbar = document.getElementById('install-subbar');
+      const btnInstallBelow = document.getElementById('btn-install-app-below');
+      if (!wrapSubbar || !btnInstallBelow) return;
 
       let deferredPrompt = null;
 
-      function isAppInstalled() {
-        const isStandaloneDisplay = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
-        const isIosStandalone = window.navigator.standalone === true;
-        const wasInstalledFlag = localStorage.getItem('pwa_installed_flag') === '1';
-        return Boolean(isStandaloneDisplay || isIosStandalone || wasInstalledFlag);
+      function isInsideApplication() {
+        const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        const isIosApp = window.navigator.standalone === true;
+        return Boolean(isStandalone || isIosApp);
       }
 
-      function hideInstallBtn() {
-        btnInstallHdr.classList.add('hidden');
-      }
-
-      function refreshInstallVisibility() {
-        if (isAppInstalled()) {
-          hideInstallBtn();
-          return;
-        }
-        if (deferredPrompt) {
-          btnInstallHdr.classList.remove('hidden');
+      function syncSubbarVisibility() {
+        if (isInsideApplication()) {
+          wrapSubbar.classList.add('hidden');
+        } else {
+          wrapSubbar.classList.remove('hidden');
         }
       }
 
-      async function triggerInstall() {
-        if (isAppInstalled()) {
-          hideInstallBtn();
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        syncSubbarVisibility();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        wrapSubbar.classList.add('hidden');
+        showToast(state.lang === 'ar' ? 'تم تثبيت التطبيق بنجاح' : 'App installed');
+      });
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(display-mode: standalone)');
+        if (mq.addEventListener) {
+          mq.addEventListener('change', syncSubbarVisibility);
+        }
+      }
+
+      btnInstallBelow.addEventListener('click', async () => {
+        if (isInsideApplication()) {
+          wrapSubbar.classList.add('hidden');
           return;
         }
         if (deferredPrompt) {
@@ -3751,43 +3797,16 @@
             const choice = await deferredPrompt.userChoice;
             deferredPrompt = null;
             if (choice && choice.outcome === 'accepted') {
-              localStorage.setItem('pwa_installed_flag', '1');
-              hideInstallBtn();
+              wrapSubbar.classList.add('hidden');
               showToast(state.lang === 'ar' ? 'تم تثبيت التطبيق بنجاح' : 'App installed');
             }
           } catch (err) {
             deferredPrompt = null;
           }
         }
-      }
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        refreshInstallVisibility();
       });
 
-      window.addEventListener('appinstalled', () => {
-        deferredPrompt = null;
-        localStorage.setItem('pwa_installed_flag', '1');
-        hideInstallBtn();
-        showToast(state.lang === 'ar' ? 'تم تثبيت التطبيق بنجاح' : 'App installed');
-      });
-
-      if (window.matchMedia) {
-        const mq = window.matchMedia('(display-mode: standalone)');
-        if (mq.addEventListener) {
-          mq.addEventListener('change', (ev) => {
-            if (ev.matches) {
-              localStorage.setItem('pwa_installed_flag', '1');
-              hideInstallBtn();
-            }
-          });
-        }
-      }
-
-      btnInstallHdr.addEventListener('click', triggerInstall);
-      refreshInstallVisibility();
+      syncSubbarVisibility();
     })();
 
     if (document.readyState === 'loading') {
