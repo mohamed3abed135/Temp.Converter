@@ -308,11 +308,16 @@
       padding: 12px 12px 8px !important;
       overflow: hidden !important;
     }
-    .pager-track.dragging .tab-slide {
+    .pager-track.dragging .tab-slide.is-active {
       height: auto !important;
       padding: 12px 12px 8px !important;
       overflow: visible !important;
       visibility: visible !important;
+    }
+    .hdr-btn.install-btn {
+      background: var(--accent-cyan-bg);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
     }
     html[dir="rtl"] .tab-slide {
       direction: rtl;
@@ -1160,6 +1165,49 @@
       color: var(--accent-cyan);
       font-weight: 800;
     }
+  
+    /* Arabic (RTL) readability override: black/dark text when interface is Arabic, English stays untouched */
+    html[lang="ar"] .readout-card,
+    html[dir="rtl"] .readout-card {
+      color: #0f172a;
+    }
+    html[lang="ar"] .readout-subtitle,
+    html[dir="rtl"] .readout-subtitle {
+      color: #0f172a;
+      text-shadow: none;
+    }
+    html[lang="ar"] .primary-value,
+    html[dir="rtl"] .primary-value {
+      color: #090d16;
+      text-shadow: none;
+    }
+    html[lang="ar"] .secondary-value,
+    html[dir="rtl"] .secondary-value {
+      color: #111827;
+    }
+    html[lang="ar"] .metric-label,
+    html[dir="rtl"] .metric-label {
+      color: #111827;
+    }
+    html[lang="ar"] .metric-val,
+    html[dir="rtl"] .metric-val {
+      color: #090d16;
+    }
+    html[lang="ar"] .copy-mini-btn,
+    html[dir="rtl"] .copy-mini-btn {
+      background: rgba(255, 255, 255, 0.72);
+      color: #090d16;
+      border-color: rgba(15, 23, 42, 0.25);
+    }
+    html[lang="ar"] .card,
+    html[dir="rtl"] .card,
+    html[lang="ar"] .sensor-detail-bar,
+    html[dir="rtl"] .sensor-detail-bar,
+    html[lang="ar"] .ref-table,
+    html[dir="rtl"] .ref-table {
+      color: #090d16;
+    }
+
   </style>
 </head>
 <body>
@@ -1184,6 +1232,7 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" id="btn-install-app" class="hdr-btn install-btn hidden" aria-label="Install App">Install</button>
         <button type="button" id="btn-lang-toggle" class="hdr-btn" aria-label="Switch Language">عربي</button>
         <button type="button" id="btn-theme-toggle" class="hdr-btn icon-only" aria-label="Toggle Theme">
           <svg id="icon-sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -2287,6 +2336,8 @@
         modeOhmToTemp: 'Ω → Temp',
         modeTempToOhm: 'Temp → Ω',
         copyBtn: 'Copy',
+        installBtn: 'Install',
+        installIosHint: 'Tap Share (↑) then "Add to Home Screen"',
         labelMeasMv: 'Measured Sensor Voltage (mV)',
         labelMeasOhm: 'Measured RTD Resistance (Ω)',
         labelTargetTemp: 'Target Temperature (°C)',
@@ -2352,6 +2403,8 @@
         modeOhmToTemp: 'Ω → حرارة',
         modeTempToOhm: 'حرارة → Ω',
         copyBtn: 'نسخ',
+        installBtn: 'تثبيت',
+        installIosHint: 'اضغط مشاركة (↑) ثم "إضافة إلى الشاشة الرئيسية"',
         labelMeasMv: 'الملي فولت المقاس من الحساس (mV)',
         labelMeasOhm: 'المقاومة المقاسة من الحساس (Ω)',
         labelTargetTemp: 'درجة الحرارة المستهدفة (°C)',
@@ -3158,6 +3211,8 @@
       document.getElementById('icon-moon').classList.toggle('hidden', state.theme === 'dark');
 
       document.getElementById('btn-lang-toggle').textContent = t.langBtn;
+      const elInstallBtn = document.getElementById('btn-install-app');
+      if (elInstallBtn) elInstallBtn.textContent = t.installBtn;
       document.getElementById('nav-label-calc').textContent = t.navCalc;
       document.getElementById('nav-label-table').textContent = t.navTable;
       document.getElementById('nav-label-more').textContent = t.navMore;
@@ -3630,6 +3685,7 @@
     // ============================================================================
     (function setupAutoUpdateSW() {
       if (!('serviceWorker' in navigator)) return;
+      if (window.location.protocol === 'file:') return;
 
       let refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -3641,8 +3697,6 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
           .then((reg) => {
-            reg.update().catch(() => {});
-
             if (reg.waiting) {
               reg.waiting.postMessage({ type: 'SKIP_WAITING' });
             }
@@ -3656,15 +3710,83 @@
                 }
               });
             });
-
-            document.addEventListener('visibilitychange', () => {
-              if (document.visibilityState === 'visible') {
-                reg.update().catch(() => {});
-              }
-            });
           })
           .catch(() => {});
       });
+    })();
+
+    // ============================================================================
+    // 8. PWA MOBILE INSTALL BUTTON & AUTO-HIDE WHEN INSTALLED
+    // ============================================================================
+    (function setupPWAInstallButton() {
+      const btnInstall = document.getElementById('btn-install-app');
+      if (!btnInstall) return;
+
+      let deferredPrompt = null;
+
+      function isAppInstalled() {
+        const isStandaloneDisplay = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        const isIosStandalone = window.navigator.standalone === true;
+        const wasInstalledFlag = localStorage.getItem('pwa_installed_flag') === '1';
+        return Boolean(isStandaloneDisplay || isIosStandalone || wasInstalledFlag);
+      }
+
+      function refreshInstallVisibility() {
+        if (isAppInstalled()) {
+          btnInstall.classList.add('hidden');
+          return;
+        }
+        const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+        if (deferredPrompt || isIos) {
+          btnInstall.classList.remove('hidden');
+        }
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        refreshInstallVisibility();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        localStorage.setItem('pwa_installed_flag', '1');
+        btnInstall.classList.add('hidden');
+        showToast(state.lang === 'ar' ? 'تم تثبيت التطبيق بنجاح' : 'App installed');
+      });
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(display-mode: standalone)');
+        if (mq.addEventListener) {
+          mq.addEventListener('change', (ev) => {
+            if (ev.matches) {
+              localStorage.setItem('pwa_installed_flag', '1');
+              btnInstall.classList.add('hidden');
+            }
+          });
+        }
+      }
+
+      btnInstall.addEventListener('click', async () => {
+        const t = I18N[state.lang] || I18N.en;
+        if (deferredPrompt) {
+          try {
+            deferredPrompt.prompt();
+            const choice = await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            if (choice && choice.outcome === 'accepted') {
+              localStorage.setItem('pwa_installed_flag', '1');
+              btnInstall.classList.add('hidden');
+            }
+          } catch (err) {
+            deferredPrompt = null;
+          }
+        } else {
+          showToast(t.installIosHint);
+        }
+      });
+
+      refreshInstallVisibility();
     })();
 
     if (document.readyState === 'loading') {
