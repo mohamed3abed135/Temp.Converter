@@ -1454,9 +1454,9 @@
       --rc-glow: rgba(234, 88, 12, 0.24);
     }
     #view-calc:has(.sensor-btn.active-PT100) .readout-card {
-      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 55%, #1e3a8a 100%);
-      --rc-border: rgba(96, 165, 250, 0.52);
-      --rc-glow: rgba(37, 99, 235, 0.26);
+      background: linear-gradient(135deg, #1e3a8a 0%, #172e6d 55%, #0f1f4d 100%);
+      --rc-border: rgba(96, 165, 250, 0.38);
+      --rc-glow: rgba(30, 58, 138, 0.26);
     }
 
     /* Tab 3: All 12 Thermocouples (IEC 60584 Master Left / White Right) */
@@ -1498,9 +1498,9 @@
     }
     /* Tab 3: All 12 RTDs (Solid Blue like Pt100) */
     #view-more:has(.sensor-btn.active-rtd) .readout-card {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%);
-      --rc-border: #60a5fa;
-      --rc-glow: rgba(37, 99, 235, 0.3);
+      background: linear-gradient(135deg, #1e3a8a 0%, #172e6d 55%, #0f1f4d 100%);
+      --rc-border: rgba(96, 165, 250, 0.38);
+      --rc-glow: rgba(30, 58, 138, 0.26);
     }
 
     /* Glossy 3D Copy Button inside Readout Card */
@@ -1623,25 +1623,25 @@
         inset 0 1px 0 rgba(255, 237, 213, 0.45);
     }
 
-    /* Pt100 & All RTDs = Blue */
+    /* Pt100 & All RTDs = Calmer Deep Blue */
     .sensor-btn.active-PT100,
     .sensor-btn.active-rtd {
-      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 52%, #1d4ed8 100%);
-      border-color: #bfdbfe;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 52%, #1e3a8a 100%);
+      border-color: #60a5fa;
       color: #ffffff;
-      text-shadow: 0 1px 2px rgba(10, 25, 60, 0.45);
+      text-shadow: 0 1px 2px rgba(10, 20, 48, 0.55);
       box-shadow:
-        0 4px 0 #1e3a8a,
-        0 8px 18px rgba(37, 99, 235, 0.4),
-        inset 0 1px 0 rgba(239, 246, 255, 0.6);
+        0 4px 0 #0f1f4d,
+        0 8px 18px rgba(30, 64, 175, 0.34),
+        inset 0 1px 0 rgba(191, 219, 254, 0.45);
     }
     .sensor-btn.active-PT100:active,
     .sensor-btn.active-rtd:active {
       transform: translateY(2px);
       box-shadow:
-        0 2px 0 #1e3a8a,
-        0 4px 10px rgba(37, 99, 235, 0.32),
-        inset 0 1px 0 rgba(239, 246, 255, 0.45);
+        0 2px 0 #0f1f4d,
+        0 4px 10px rgba(30, 64, 175, 0.28),
+        inset 0 1px 0 rgba(191, 219, 254, 0.35);
     }
 
     /* Tab 3 Thermocouple Active Keys — Master Colors */
