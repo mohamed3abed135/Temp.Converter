@@ -1236,6 +1236,602 @@
       transform: scale(0.98);
     }
 
+    /* ==========================================================================
+       13. ORIGINAL STANDARD PALETTE, CLEAN GLOSSY READOUT & COLOR-MATCHED 3D
+       ========================================================================== */
+    :root {
+      /* Preserve exact original v3 color tokens */
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-input: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border-main: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-cyan: #0891b2;
+      --accent-cyan-bg: rgba(8, 145, 178, 0.12);
+      --accent-amber: #d97706;
+      --accent-amber-bg: rgba(217, 119, 6, 0.14);
+      --accent-emerald: #059669;
+      --accent-emerald-bg: rgba(5, 150, 105, 0.14);
+      --accent-blue: #2563eb;
+      --accent-blue-bg: rgba(37, 99, 235, 0.14);
+      --accent-rose: #e11d48;
+      --accent-rose-bg: rgba(225, 29, 72, 0.12);
+      --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --btn3d-bg: linear-gradient(180deg, #ffffff 0%, #eef2f6 100%);
+      --btn3d-border: #cbd5e1;
+      --btn3d-lip: #94a3b8;
+      --btn3d-text: #0f172a;
+      --btn3d-hi: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      /* Preserve exact original v3 dark color tokens */
+      --bg-page: #070b14;
+      --bg-card: #0f172a;
+      --bg-elevated: #151e32;
+      --bg-input: #090f1d;
+      --bg-header: rgba(11, 17, 32, 0.94);
+      --border-main: #26344d;
+      --border-soft: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-cyan-bg: rgba(34, 211, 238, 0.14);
+      --accent-amber: #fbbf24;
+      --accent-amber-bg: rgba(251, 191, 36, 0.15);
+      --accent-emerald: #34d399;
+      --accent-emerald-bg: rgba(52, 211, 153, 0.15);
+      --accent-blue: #60a5fa;
+      --accent-blue-bg: rgba(96, 165, 250, 0.15);
+      --accent-rose: #fb7185;
+      --accent-rose-bg: rgba(251, 113, 133, 0.15);
+      --shadow-card: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --btn3d-bg: linear-gradient(180deg, #1f2b44 0%, #151e32 100%);
+      --btn3d-border: #2c3c5a;
+      --btn3d-lip: #090f1d;
+      --btn3d-text: #f8fafc;
+      --btn3d-hi: rgba(255, 255, 255, 0.14);
+    }
+
+    body {
+      background-image: none;
+    }
+
+    html[data-theme="dark"] body {
+      background-image: none;
+    }
+
+    .card {
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .app-header {
+      border-bottom: 1px solid var(--border-main);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand-badge {
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* ---------- Glossy Compensated Temperature Readout Card ---------- */
+    .readout-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #1b2f52 0%, #0d1830 48%, #070e1d 100%);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.46),
+        0 0 22px rgba(34, 211, 238, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -3px 0 rgba(2, 6, 18, 0.65);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    /* Clean edges — remove bright rim/sheen lines */
+    .readout-card::before,
+    .readout-card::after {
+      display: none;
+    }
+
+    .readout-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .readout-subtitle {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .primary-value {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Sensor-type IEC 60584 smooth silk gradient readout (Left = + Master, Right = - Soft White) */
+    .readout-card {
+      --rc-master: #1d4ed8;
+      --rc-master-dark: #1e3a8a;
+      --rc-glow: rgba(37, 99, 235, 0.22);
+      background: linear-gradient(
+        108deg,
+        var(--rc-master-dark) 0%,
+        var(--rc-master) 42%,
+        color-mix(in srgb, var(--rc-master) 42%, #e6ebe8) 68%,
+        #dde4e0 86%,
+        #e6ece8 100%
+      );
+      border: none;
+      padding: 16px 18px;
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.38),
+        0 0 18px var(--rc-glow);
+    }
+    .readout-card .readout-subtitle {
+      display: inline;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: #ffffff;
+      opacity: 1;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    }
+    .readout-card .readout-main-row {
+      margin-top: 6px;
+    }
+    .readout-card .primary-value {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: #ffffff;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.38);
+    }
+    .readout-card .secondary-value {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .readout-card .metric-label {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .readout-card .metric-val {
+      color: #ffffff;
+    }
+    /* Crisp metallic-slate 3D Copy button on the soft white right side */
+    .readout-card .copy-mini-btn {
+      background: linear-gradient(180deg, #4b5563 0%, #374151 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow:
+        0 3px 0 #1f2937,
+        0 4px 10px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .readout-card .copy-mini-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1f2937, 0 2px 5px rgba(15, 23, 42, 0.2);
+    }
+    /* Readout metrics row stays readable across split background */
+    #view-more .readout-metrics {
+      background: rgba(15, 23, 42, 0.82);
+      border-radius: 10px;
+      padding: 8px 10px;
+      border-top: none;
+    }
+
+    /* Tab 1: Type K (Green / White), Type S (Orange / White), Pt100 (Solid Blue) */
+    #view-calc:has(.sensor-btn.active-K) .readout-card {
+      --rc-master: #15803d;
+      --rc-master-dark: #14532d;
+      --rc-border: rgba(74, 222, 128, 0.45);
+      --rc-glow: rgba(22, 163, 74, 0.24);
+    }
+    #view-calc:has(.sensor-btn.active-S) .readout-card {
+      --rc-master: #c2410c;
+      --rc-master-dark: #9a3412;
+      --rc-border: rgba(251, 146, 60, 0.48);
+      --rc-glow: rgba(234, 88, 12, 0.24);
+    }
+    #view-calc:has(.sensor-btn.active-PT100) .readout-card {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 55%, #1e3a8a 100%);
+      --rc-border: rgba(96, 165, 250, 0.52);
+      --rc-glow: rgba(37, 99, 235, 0.26);
+    }
+
+    /* Tab 3: All 12 Thermocouples (IEC 60584 Master Left / White Right) */
+    #view-more:has([data-more-sensor="J"].active-tc) .readout-card {
+      --rc-master: #1e293b; --rc-master-dark: #0f172a; --rc-border: #64748b; --rc-glow: rgba(15, 23, 42, 0.35);
+    }
+    #view-more:has([data-more-sensor="T"].active-tc) .readout-card {
+      --rc-master: #92400e; --rc-master-dark: #78350f; --rc-border: #d97706; --rc-glow: rgba(146, 64, 14, 0.3);
+    }
+    #view-more:has([data-more-sensor="E"].active-tc) .readout-card {
+      --rc-master: #7c3aed; --rc-master-dark: #5b21b6; --rc-border: #a78bfa; --rc-glow: rgba(124, 58, 237, 0.3);
+    }
+    #view-more:has([data-more-sensor="N"].active-tc) .readout-card {
+      --rc-master: #db2777; --rc-master-dark: #9d174d; --rc-border: #f472b6; --rc-glow: rgba(219, 39, 119, 0.3);
+    }
+    #view-more:has([data-more-sensor="R"].active-tc) .readout-card {
+      --rc-master: #ea580c; --rc-master-dark: #c2410c; --rc-border: #fb923c; --rc-glow: rgba(234, 88, 12, 0.3);
+    }
+    #view-more:has([data-more-sensor="B"].active-tc) .readout-card {
+      --rc-master: #64748b; --rc-master-dark: #475569; --rc-border: #94a3b8; --rc-glow: rgba(100, 116, 139, 0.3);
+    }
+    #view-more:has([data-more-sensor="C"].active-tc) .readout-card {
+      --rc-master: #854d0e; --rc-master-dark: #713f12; --rc-border: #ca8a04; --rc-glow: rgba(133, 77, 14, 0.3);
+    }
+    #view-more:has([data-more-sensor="D"].active-tc) .readout-card {
+      --rc-master: #7c2d12; --rc-master-dark: #5c1f0a; --rc-border: #c2410c; --rc-glow: rgba(124, 45, 18, 0.3);
+    }
+    #view-more:has([data-more-sensor="A"].active-tc) .readout-card {
+      --rc-master: #475569; --rc-master-dark: #334155; --rc-border: #94a3b8; --rc-glow: rgba(71, 85, 105, 0.3);
+    }
+    #view-more:has([data-more-sensor="G"].active-tc) .readout-card {
+      --rc-master: #15803d; --rc-master-dark: #166534; --rc-border: #4ade80; --rc-glow: rgba(21, 128, 61, 0.3);
+    }
+    #view-more:has([data-more-sensor="L"].active-tc) .readout-card {
+      --rc-master: #0369a1; --rc-master-dark: #075985; --rc-border: #38bdf8; --rc-glow: rgba(3, 105, 161, 0.3);
+    }
+    #view-more:has([data-more-sensor="U"].active-tc) .readout-card {
+      --rc-master: #9a3412; --rc-master-dark: #7c2d12; --rc-border: #fb923c; --rc-glow: rgba(154, 52, 18, 0.3);
+    }
+    /* Tab 3: All 12 RTDs (Solid Blue like Pt100) */
+    #view-more:has(.sensor-btn.active-rtd) .readout-card {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%);
+      --rc-border: #60a5fa;
+      --rc-glow: rgba(37, 99, 235, 0.3);
+    }
+
+    /* Glossy 3D Copy Button inside Readout Card */
+    .copy-mini-btn {
+      position: relative;
+      overflow: hidden;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 210, 255, 0.45);
+      background: linear-gradient(180deg, #334e75 0%, #1c2e4a 52%, #132036 100%);
+      color: #f8fbff;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow:
+        0 3px 0 #070d1a,
+        0 5px 12px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    }
+    .copy-mini-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 50% 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .copy-mini-btn:hover { filter: brightness(1.1); }
+    .copy-mini-btn:active {
+      transform: translateY(2px);
+      background: linear-gradient(180deg, #274063 0%, #14223a 100%);
+      box-shadow:
+        0 1px 0 #070d1a,
+        0 2px 6px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* ---------- Color-Matched 3D Buttons (All Controls) ---------- */
+    .hdr-btn,
+    .sensor-btn,
+    .sign-btn,
+    .nudge-btn,
+    .step-sq-btn,
+    .preset-btn,
+    .use-pill {
+      background: var(--btn3d-bg);
+      border: 1px solid var(--btn3d-border);
+      color: var(--btn3d-text);
+      box-shadow:
+        0 3px 0 var(--btn3d-lip),
+        0 5px 12px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 var(--btn3d-hi);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hdr-btn:hover,
+    .sensor-btn:hover,
+    .sign-btn:hover,
+    .nudge-btn:hover,
+    .step-sq-btn:hover,
+    .preset-btn:hover,
+    .use-pill:hover {
+      filter: brightness(1.07);
+    }
+
+    .hdr-btn:active,
+    .sensor-btn:active,
+    .sign-btn:active,
+    .nudge-btn:active,
+    .step-sq-btn:active,
+    .preset-btn:active,
+    .use-pill:active {
+      transform: translateY(2px) scale(0.99);
+      box-shadow:
+        0 1px 0 var(--btn3d-lip),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 var(--btn3d-hi);
+    }
+
+    /* Sensor Type 3D Active Keys — Matched to IEC 60584 Master Colors */
+    .sensor-btn {
+      border-width: 1.5px;
+      border-radius: 13px;
+    }
+    /* Type K = Green (Master of Green/White) */
+    .sensor-btn.active-K {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 52%, #15803d 100%);
+      border-color: #86efac;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(5, 46, 22, 0.45);
+      box-shadow:
+        0 4px 0 #14532d,
+        0 8px 18px rgba(22, 163, 74, 0.36),
+        inset 0 1px 0 rgba(220, 252, 231, 0.6);
+    }
+    .sensor-btn.active-K:active {
+      transform: translateY(2px);
+      box-shadow:
+        0 2px 0 #14532d,
+        0 4px 10px rgba(22, 163, 74, 0.3),
+        inset 0 1px 0 rgba(220, 252, 231, 0.45);
+    }
+
+    /* Type S = Orange (Master of Orange/White) */
+    .sensor-btn.active-S {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 52%, #ea580c 100%);
+      border-color: #fed7aa;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(67, 20, 7, 0.45);
+      box-shadow:
+        0 4px 0 #9a3412,
+        0 8px 18px rgba(234, 88, 12, 0.36),
+        inset 0 1px 0 rgba(255, 237, 213, 0.6);
+    }
+    .sensor-btn.active-S:active {
+      transform: translateY(2px);
+      box-shadow:
+        0 2px 0 #9a3412,
+        0 4px 10px rgba(234, 88, 12, 0.3),
+        inset 0 1px 0 rgba(255, 237, 213, 0.45);
+    }
+
+    /* Pt100 & All RTDs = Blue */
+    .sensor-btn.active-PT100,
+    .sensor-btn.active-rtd {
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 52%, #1d4ed8 100%);
+      border-color: #bfdbfe;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(10, 25, 60, 0.45);
+      box-shadow:
+        0 4px 0 #1e3a8a,
+        0 8px 18px rgba(37, 99, 235, 0.4),
+        inset 0 1px 0 rgba(239, 246, 255, 0.6);
+    }
+    .sensor-btn.active-PT100:active,
+    .sensor-btn.active-rtd:active {
+      transform: translateY(2px);
+      box-shadow:
+        0 2px 0 #1e3a8a,
+        0 4px 10px rgba(37, 99, 235, 0.32),
+        inset 0 1px 0 rgba(239, 246, 255, 0.45);
+    }
+
+    /* Tab 3 Thermocouple Active Keys — Master Colors */
+    .sensor-btn.active-tc {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+    [data-more-sensor="J"].active-tc {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 52%, #0f172a 100%);
+      border-color: #94a3b8; box-shadow: 0 4px 0 #020617, inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    [data-more-sensor="T"].active-tc {
+      background: linear-gradient(180deg, #b45309 0%, #92400e 52%, #78350f 100%);
+      border-color: #fcd34d; box-shadow: 0 4px 0 #451a03, inset 0 1px 0 rgba(255,255,255,0.38);
+    }
+    [data-more-sensor="E"].active-tc {
+      background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 52%, #6d28d9 100%);
+      border-color: #ddd6fe; box-shadow: 0 4px 0 #4c1d95, inset 0 1px 0 rgba(255,255,255,0.42);
+    }
+    [data-more-sensor="N"].active-tc {
+      background: linear-gradient(180deg, #ec4899 0%, #db2777 52%, #be185d 100%);
+      border-color: #fbcfe8; box-shadow: 0 4px 0 #831843, inset 0 1px 0 rgba(255,255,255,0.42);
+    }
+    [data-more-sensor="R"].active-tc {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 52%, #ea580c 100%);
+      border-color: #fed7aa; box-shadow: 0 4px 0 #9a3412, inset 0 1px 0 rgba(255,255,255,0.48);
+    }
+    [data-more-sensor="B"].active-tc {
+      background: linear-gradient(180deg, #94a3b8 0%, #64748b 52%, #475569 100%);
+      border-color: #e2e8f0; box-shadow: 0 4px 0 #334155, inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    [data-more-sensor="C"].active-tc {
+      background: linear-gradient(180deg, #a16207 0%, #854d0e 52%, #713f12 100%);
+      border-color: #fde047; box-shadow: 0 4px 0 #422006, inset 0 1px 0 rgba(255,255,255,0.38);
+    }
+    [data-more-sensor="D"].active-tc {
+      background: linear-gradient(180deg, #9a3412 0%, #7c2d12 52%, #5c1f0a 100%);
+      border-color: #fdba74; box-shadow: 0 4px 0 #431407, inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    [data-more-sensor="A"].active-tc {
+      background: linear-gradient(180deg, #64748b 0%, #475569 52%, #334155 100%);
+      border-color: #cbd5e1; box-shadow: 0 4px 0 #1e293b, inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    [data-more-sensor="G"].active-tc {
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 52%, #166534 100%);
+      border-color: #86efac; box-shadow: 0 4px 0 #14532d, inset 0 1px 0 rgba(255,255,255,0.42);
+    }
+    [data-more-sensor="L"].active-tc {
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 52%, #075985 100%);
+      border-color: #7dd3fc; box-shadow: 0 4px 0 #0c4a6e, inset 0 1px 0 rgba(255,255,255,0.42);
+    }
+    [data-more-sensor="U"].active-tc {
+      background: linear-gradient(180deg, #c2410c 0%, #9a3412 52%, #7c2d12 100%);
+      border-color: #fdba74; box-shadow: 0 4px 0 #431407, inset 0 1px 0 rgba(255,255,255,0.38);
+    }
+
+    /* Segmented Mode Switch (mV -> Temp / Temp -> mV) */
+    .segmented,
+    .wiring-segmented,
+    .mini-switch,
+    .step-bar {
+      background: var(--bg-input);
+      border: 1px solid var(--border-main);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .seg-btn,
+    .wiring-btn,
+    .mini-switch-btn,
+    .step-chip {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active,
+    .step-chip.active {
+      background: linear-gradient(180deg, #22d3ee 0%, #06b6d4 52%, #0891b2 100%);
+      border: 1px solid #a5f3fc;
+      color: #04212b;
+      box-shadow:
+        0 3px 0 #0e7490,
+        0 5px 14px rgba(6, 182, 212, 0.35),
+        inset 0 1px 0 rgba(236, 254, 255, 0.72);
+    }
+    .seg-btn.active:active,
+    .step-chip.active:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0e7490, 0 2px 6px rgba(6, 182, 212, 0.28);
+    }
+
+    .wiring-btn.active,
+    .preset-btn.emerald-active {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 52%, #059669 100%);
+      border: 1px solid #a7f3d0;
+      color: #032218;
+      box-shadow:
+        0 3px 0 #065f46,
+        0 5px 12px rgba(16, 185, 129, 0.32),
+        inset 0 1px 0 rgba(236, 253, 245, 0.7);
+    }
+    .wiring-btn.active:active,
+    .preset-btn.emerald-active:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #065f46;
+    }
+
+    .mini-switch-btn.active,
+    .preset-btn.active {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 52%, #d97706 100%);
+      border: 1px solid #fde68a;
+      color: #1c1002;
+      box-shadow:
+        0 3px 0 #92400e,
+        0 5px 12px rgba(245, 158, 11, 0.32),
+        inset 0 1px 0 rgba(255, 251, 235, 0.72);
+    }
+    .mini-switch-btn.active:active,
+    .preset-btn.active:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #92400e;
+    }
+
+    /* Warm Amber 3D Sign Button (±) */
+    .sign-btn {
+      color: var(--accent-amber);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    html[data-theme="dark"] .sign-btn {
+      background: linear-gradient(180deg, #3a2f1d 0%, #241c12 100%);
+      border-color: rgba(251, 191, 36, 0.5);
+      box-shadow:
+        0 3px 0 #120d07,
+        0 5px 12px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(254, 243, 199, 0.25);
+    }
+
+    /* Clear Button (✕) */
+    .clear-btn {
+      background: var(--btn3d-bg);
+      border: 1px solid var(--btn3d-border);
+      color: var(--accent-rose);
+      box-shadow:
+        0 2px 0 var(--btn3d-lip),
+        inset 0 1px 0 var(--btn3d-hi);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+    .clear-btn:active {
+      transform: translateY(1.5px);
+      box-shadow: 0 0.5px 0 var(--btn3d-lip);
+    }
+
+    /* Input fields crisp recessed look */
+    .main-input,
+    .amb-input,
+    .search-input {
+      border-color: var(--border-main);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .main-input:focus,
+    .amb-input:focus,
+    .search-input:focus {
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.18),
+        0 0 0 3px rgba(34, 211, 238, 0.22);
+    }
+
+    /* CJC Header single-line friendly spacing */
+    .panel-head {
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    .panel-title {
+      white-space: nowrap;
+    }
+
+    /* Bottom Navigation Enhanced */
+    .bottom-nav {
+      border-top: 1px solid var(--border-main);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .nav-indicator {
+      height: 3.5px;
+      background: linear-gradient(90deg, #06b6d4, #38bdf8, #06b6d4);
+      box-shadow: 0 2px 10px rgba(34, 211, 238, 0.65);
+    }
+    .nav-btn.active {
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.35);
+    }
+    .install-subbar-btn { box-shadow: 0 3px 0 #0e7490, 0 5px 12px rgba(8,145,178,0.22), inset 0 1px 0 rgba(255,255,255,0.28); transition: transform 0.08s ease, box-shadow 0.08s ease; }
+    .install-subbar-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0e7490; }
+
 </style>
 </head>
 <body>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'temp-conv-v7';
+const CACHE_NAME = 'temp-conv-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
