@@ -594,9 +594,12 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
     }
     .secondary-value {
-      font-size: 13px;
-      font-weight: 600;
-      color: rgba(226, 232, 240, 0.82);
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.42);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
     .readout-metrics {
       margin-top: 10px;
@@ -611,7 +614,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      background: rgba(0, 0, 0, 0.14);
+      background: rgba(15, 23, 42, 0.42);
       padding: 6px 8px;
       border-radius: 9px;
     }
@@ -1165,47 +1168,49 @@
       font-weight: 800;
     }
   
-    /* Arabic (RTL) readability override: black/dark text when interface is Arabic, English stays untouched */
-    html[lang="ar"] .readout-card,
-    html[dir="rtl"] .readout-card {
-      color: #0f172a;
-    }
-    html[lang="ar"] .readout-subtitle,
-    html[dir="rtl"] .readout-subtitle {
-      color: #0f172a;
-      text-shadow: none;
-    }
-    html[lang="ar"] .primary-value,
-    html[dir="rtl"] .primary-value {
-      color: #090d16;
-      text-shadow: none;
-    }
-    html[lang="ar"] .secondary-value,
-    html[dir="rtl"] .secondary-value {
-      color: #111827;
-    }
-    html[lang="ar"] .metric-label,
-    html[dir="rtl"] .metric-label {
-      color: #111827;
-    }
-    html[lang="ar"] .metric-val,
-    html[dir="rtl"] .metric-val {
-      color: #090d16;
-    }
-    html[lang="ar"] .copy-mini-btn,
-    html[dir="rtl"] .copy-mini-btn {
-      background: rgba(255, 255, 255, 0.72);
-      color: #090d16;
-      border-color: rgba(15, 23, 42, 0.25);
-    }
-    html[lang="ar"] .card,
-    html[dir="rtl"] .card,
-    html[lang="ar"] .sensor-detail-bar,
-    html[dir="rtl"] .sensor-detail-bar,
-    html[lang="ar"] .ref-table,
-    html[dir="rtl"] .ref-table {
-      color: #090d16;
-    }
+    /* Arabic (RTL) gradient mirror: keep dark wire color behind the start-aligned primary value so white text stays crisp in both light & dark modes */
+    html[dir="rtl"] .readout-card.theme-K { background: linear-gradient(250deg, #2d7a4f 0%, #2d7a4f 34%, #e6ece9 66%, #e6ece9 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-K { background: linear-gradient(250deg, #245e3e 0%, #245e3e 34%, #d1dbd5 66%, #d1dbd5 100%); }
+
+    html[dir="rtl"] .readout-card.theme-S,
+    html[dir="rtl"] .readout-card.theme-R { background: linear-gradient(250deg, #c2621b 0%, #c2621b 34%, #f2eae3 66%, #f2eae3 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-S,
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-R { background: linear-gradient(250deg, #964c15 0%, #964c15 34%, #ded4cc 66%, #ded4cc 100%); }
+
+    html[dir="rtl"] .readout-card.theme-J { background: linear-gradient(250deg, #1e293b 0%, #1e293b 34%, #e5ebf0 66%, #e5ebf0 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-J { background: linear-gradient(250deg, #18202e 0%, #18202e 34%, #ced6df 66%, #ced6df 100%); }
+
+    html[dir="rtl"] .readout-card.theme-T { background: linear-gradient(250deg, #6e4527 0%, #6e4527 34%, #efe8e2 66%, #efe8e2 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-T { background: linear-gradient(250deg, #54351e 0%, #54351e 34%, #d9cfc7 66%, #d9cfc7 100%); }
+
+    html[dir="rtl"] .readout-card.theme-E { background: linear-gradient(250deg, #5b3b8c 0%, #5b3b8c 34%, #ece7f2 66%, #ece7f2 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-E { background: linear-gradient(250deg, #452e69 0%, #452e69 34%, #d3cde0 66%, #d3cde0 100%); }
+
+    html[dir="rtl"] .readout-card.theme-N { background: linear-gradient(250deg, #a8486c 0%, #a8486c 34%, #f3e7ec 66%, #f3e7ec 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-N { background: linear-gradient(250deg, #7d3651 0%, #7d3651 34%, #dcccd2 66%, #dcccd2 100%); }
+
+    html[dir="rtl"] .readout-card.theme-B { background: linear-gradient(250deg, #4b5563 0%, #4b5563 34%, #eaedf2 66%, #eaedf2 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-B { background: linear-gradient(250deg, #374151 0%, #374151 34%, #cfd5de 66%, #cfd5de 100%); }
+
+    html[dir="rtl"] .readout-card.theme-L { background: linear-gradient(250deg, #9e3535 0%, #9e3535 34%, #2e598a 66%, #2e598a 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-L { background: linear-gradient(250deg, #7a2929 0%, #7a2929 34%, #23446e 66%, #23446e 100%); }
+
+    html[dir="rtl"] .readout-card.theme-U { background: linear-gradient(250deg, #9e3535 0%, #9e3535 34%, #734929 66%, #734929 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-U { background: linear-gradient(250deg, #7a2929 0%, #7a2929 34%, #57371f 66%, #57371f 100%); }
+
+    html[dir="rtl"] .readout-card.theme-C,
+    html[dir="rtl"] .readout-card.theme-D,
+    html[dir="rtl"] .readout-card.theme-G,
+    html[dir="rtl"] .readout-card.theme-A { background: linear-gradient(250deg, #8a4332 0%, #8a4332 34%, #e7ebf0 66%, #e7ebf0 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-C,
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-D,
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-G,
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-A { background: linear-gradient(250deg, #693225 0%, #693225 34%, #cdd3dd 66%, #cdd3dd 100%); }
+
+    html[dir="rtl"] .readout-card.theme-PT100,
+    html[dir="rtl"] .readout-card.theme-rtd { background: linear-gradient(250deg, #275896 0%, #275896 34%, #245a7d 66%, #245a7d 100%); }
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-PT100,
+    html[dir="rtl"][data-theme="dark"] .readout-card.theme-rtd { background: linear-gradient(250deg, #275282 0%, #275282 34%, #224c6b 66%, #224c6b 100%); }
 
     .install-subbar {
       max-width: 760px;
@@ -1255,7 +1260,6 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="btn-install-app" class="hdr-btn install-btn hidden" aria-label="Install App">Install</button>
         <button type="button" id="btn-lang-toggle" class="hdr-btn" aria-label="Switch Language">عربي</button>
         <button type="button" id="btn-theme-toggle" class="hdr-btn icon-only" aria-label="Toggle Theme">
           <svg id="icon-sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1274,7 +1278,7 @@
   <div id="install-subbar" class="install-subbar">
     <button type="button" id="btn-install-app-below" class="install-subbar-btn" aria-label="Install Application">
       <span>⬇</span>
-      <span>Install Application</span>
+      <span id="install-subbar-text">Install Application</span>
     </button>
   </div>
 
@@ -1329,7 +1333,7 @@
             <div class="input-row">
               <button type="button" id="btn-sign-toggle" class="sign-btn num-ltr" aria-label="Toggle Plus Minus Sign">±</button>
               <div class="input-wrap">
-                <input type="number" inputmode="decimal" step="any" id="main-input" value="10.000" class="main-input num-ltr">
+                <input type="text" inputmode="decimal" autocomplete="off" id="main-input" value="10.000" class="main-input num-ltr">
                 <div class="input-suffix">
                   <span id="main-input-unit" class="unit-tag num-ltr">mV</span>
                   <button type="button" id="btn-clear-input" class="clear-btn" aria-label="Clear Input">✕</button>
@@ -1708,7 +1712,7 @@
             <div class="input-row">
               <button type="button" id="more-sign-toggle" class="sign-btn num-ltr" aria-label="Toggle Sign">±</button>
               <div class="input-wrap">
-                <input type="number" inputmode="decimal" step="any" id="more-main-input" value="10.000" class="main-input num-ltr">
+                <input type="text" inputmode="decimal" autocomplete="off" id="more-main-input" value="10.000" class="main-input num-ltr">
                 <div class="input-suffix">
                   <span id="more-input-unit" class="unit-tag num-ltr">mV</span>
                   <button type="button" id="more-clear-input" class="clear-btn" aria-label="Clear Input">✕</button>
@@ -2159,16 +2163,18 @@
       };
     }
 
-    // Nickel Ni120 RTD (US / Minco α = 0.00672: -80°C to 260°C)
+    // Nickel Ni120 RTD (US / Minco NA Curve α = 0.00672: -80°C to 260°C)
     const RTD_NI120 = (() => {
-      const R0 = 120, A = 5.80195e-3, B = 7.99492e-6, C = 1.07855e-8;
-      const fwd = (T) => R0 * (1 + A * T + B * T * T + C * Math.pow(T, 3));
-      const deriv = (T) => R0 * (A + 2 * B * T + 3 * C * T * T);
+      const tbl = createTableTC([
+        [-80, 66.60], [-60, 79.62], [-40, 92.76], [-20, 106.15],
+        [0, 120.00], [50, 157.75], [100, 200.64], [150, 248.95],
+        [200, 303.45], [250, 366.53], [260, 380.31]
+      ]);
       return {
-        R0, tMin: -80, tMax: 260, rMin: fwd(-80), rMax: fwd(260),
-        tempToOhm: fwd,
-        derivOhmPerC: deriv,
-        ohmToTemp(R) { return solveMonotonicInverse(fwd, deriv, R, -80, 260); }
+        R0: 120, tMin: tbl.tMin, tMax: tbl.tMax, rMin: tbl.eMin, rMax: tbl.eMax,
+        tempToOhm: tbl.tempToMv,
+        derivOhmPerC: tbl.derivMvPerC,
+        ohmToTemp: tbl.mvToTemp
       };
     })();
 
@@ -2367,8 +2373,15 @@
         modeTempToOhm: 'Temp → Ω',
         copyBtn: 'Copy',
         installBtn: 'Install',
+        installAppFull: 'Install Application',
         installManualHint: 'Open browser menu (⋮ or ↑) and tap "Add to Home Screen" / "Install app"',
         installIosHint: 'Tap Share (↑) then "Add to Home Screen"',
+        errAmbRange: (amb, min, max) => `Ambient (${amb}) out of range (${min}..${max}°C)`,
+        errTotalEmf: (val, name, min, max) => `Total EMF (${val} mV) exceeds ${name} range (${min}..${max} mV)`,
+        errTempRange: (val, name, min, max) => `Temp (${val}°C) outside ${name} range (${min}..${max}°C)`,
+        errNetRes: (val, name, min, max) => `Net Resistance (${val} Ω) outside ${name} range (${min}..${max} Ω)`,
+        tblRef0C: '0°C Ref',
+        tblRefAmb: 'CJC (T_amb)',
         labelMeasMv: 'Measured Sensor Voltage (mV)',
         labelMeasOhm: 'Measured RTD Resistance (Ω)',
         labelTargetTemp: 'Target Temperature (°C)',
@@ -2435,8 +2448,15 @@
         modeTempToOhm: 'حرارة → Ω',
         copyBtn: 'نسخ',
         installBtn: 'تثبيت',
+        installAppFull: 'تثبيت التطبيق',
         installManualHint: 'افتح قائمة المتصفح (⋮ أو ↑) واختر "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق"',
         installIosHint: 'اضغط مشاركة (↑) ثم "إضافة إلى الشاشة الرئيسية"',
+        errAmbRange: (amb, min, max) => `حرارة الجو (${amb}) خارج المدى (${min}..${max}°C)`,
+        errTotalEmf: (val, name, min, max) => `إجمالي الجهد (${val} mV) خارج مدى ${name} (${min}..${max} mV)`,
+        errTempRange: (val, name, min, max) => `الحرارة (${val}°C) خارج مدى ${name} (${min}..${max}°C)`,
+        errNetRes: (val, name, min, max) => `المقاومة الصافية (${val} Ω) خارج مدى ${name} (${min}..${max} Ω)`,
+        tblRef0C: 'مرجع 0°C',
+        tblRefAmb: 'تعويض الجو',
         labelMeasMv: 'الملي فولت المقاس من الحساس (mV)',
         labelMeasOhm: 'المقاومة المقاسة من الحساس (Ω)',
         labelTargetTemp: 'درجة الحرارة المستهدفة (°C)',
@@ -2555,6 +2575,7 @@
 
     function savePersistedState() {
       try {
+        const parsedAmb = parseFloat(elAmbientInput.value);
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           lang: state.lang,
           theme: state.theme,
@@ -2563,7 +2584,7 @@
           cjcEnabled: state.cjcEnabled,
           moreCjcEnabled: state.moreCjcEnabled,
           ambientUnit: state.ambientUnit,
-          ambientValue: parseFloat(elAmbientInput.value) || 20.0,
+          ambientValue: Number.isFinite(parsedAmb) ? parsedAmb : 20.0,
           rtdWiring: state.rtdWiring,
           moreRtdWiring: state.moreRtdWiring,
           wireResistance: parseFloat(elWireResInput.value) || 0,
@@ -2616,8 +2637,7 @@
         const m = parseFloat(elMismatchInput.value);
         return Number.isNaN(m) ? 0 : m;
       }
-      const k = parseFloat(elTblWireResInput.value);
-      return Number.isNaN(k) ? 0 : k;
+      return 0;
     }
 
     function getMoreEffectiveRtdOffset() {
@@ -2633,12 +2653,12 @@
     }
 
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, durationMs = 2000) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       toast.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), durationMs);
     }
 
     function copyTextToClipboard(text) {
@@ -2679,7 +2699,7 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.dataset.tabIdx, 10) === clamped);
       });
-      if (clamped === 0) {
+      if (animate) {
         window.scrollTo(0, 0);
       }
     }
@@ -2821,10 +2841,11 @@
 
         if (cfg.cjcEnabled && (tAmbC < model.tMin || tAmbC > model.tMax)) {
           cfg.alertEl.classList.remove('hidden');
-          cfg.alertMsgEl.textContent = `Ambient (${ambStr}) out of range (${model.tMin}..${model.tMax}°C)`;
+          cfg.alertMsgEl.textContent = t.errAmbRange(ambStr, model.tMin, model.tMax);
           cfg.primaryEl.textContent = t.outOfRange;
           if (cfg.secondaryEl) cfg.secondaryEl.textContent = '---';
           if (cfg.metricsEl) cfg.metricsEl.innerHTML = '';
+          if (cfg.breakdownEl) cfg.breakdownEl.innerHTML = '';
           return;
         }
 
@@ -2834,10 +2855,11 @@
           const eTotal = rawVal + eCjc;
           if (eTotal < model.eMin || eTotal > model.eMax) {
             cfg.alertEl.classList.remove('hidden');
-            cfg.alertMsgEl.textContent = `Total EMF (${fmt(eTotal, 3)} mV) exceeds ${meta.name} range (${model.eMin.toFixed(2)}..${model.eMax.toFixed(2)} mV)`;
+            cfg.alertMsgEl.textContent = t.errTotalEmf(fmt(eTotal, 3), meta.name, model.eMin.toFixed(2), model.eMax.toFixed(2));
             cfg.primaryEl.textContent = t.outOfRange;
             if (cfg.secondaryEl) cfg.secondaryEl.textContent = `${model.eMin.toFixed(2)}..${model.eMax.toFixed(2)} mV`;
             if (cfg.metricsEl) cfg.metricsEl.innerHTML = '';
+            if (cfg.breakdownEl) cfg.breakdownEl.innerHTML = '';
             return;
           }
           const tempC = model.mvToTemp(eTotal);
@@ -2871,10 +2893,11 @@
         } else {
           if (rawVal < model.tMin || rawVal > model.tMax) {
             cfg.alertEl.classList.remove('hidden');
-            cfg.alertMsgEl.textContent = `Temp (${rawVal}°C) outside ${meta.name} range (${model.tMin}..${model.tMax}°C)`;
+            cfg.alertMsgEl.textContent = t.errTempRange(rawVal, meta.name, model.tMin, model.tMax);
             cfg.primaryEl.textContent = t.outOfRange;
             if (cfg.secondaryEl) cfg.secondaryEl.textContent = '---';
             if (cfg.metricsEl) cfg.metricsEl.innerHTML = '';
+            if (cfg.breakdownEl) cfg.breakdownEl.innerHTML = '';
             return;
           }
           const eIdeal0C = model.tempToMv(rawVal);
@@ -2914,10 +2937,11 @@
           const rNet = rawVal - rOffset;
           if (rNet < model.rMin || rNet > model.rMax) {
             cfg.alertEl.classList.remove('hidden');
-            cfg.alertMsgEl.textContent = `Net Resistance (${fmt(rNet, 2)} Ω) outside ${meta.name} range (${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω)`;
+            cfg.alertMsgEl.textContent = t.errNetRes(fmt(rNet, 2), meta.name, model.rMin.toFixed(1), model.rMax.toFixed(1));
             cfg.primaryEl.textContent = t.outOfRange;
             if (cfg.secondaryEl) cfg.secondaryEl.textContent = `${model.rMin.toFixed(1)}..${model.rMax.toFixed(1)} Ω`;
             if (cfg.metricsEl) cfg.metricsEl.innerHTML = '';
+            if (cfg.breakdownEl) cfg.breakdownEl.innerHTML = '';
             return;
           }
           const tempC = model.ohmToTemp(rNet);
@@ -2950,10 +2974,11 @@
         } else {
           if (rawVal < model.tMin || rawVal > model.tMax) {
             cfg.alertEl.classList.remove('hidden');
-            cfg.alertMsgEl.textContent = `Temp (${rawVal}°C) outside ${meta.name} range (${model.tMin}..${model.tMax}°C)`;
+            cfg.alertMsgEl.textContent = t.errTempRange(rawVal, meta.name, model.tMin, model.tMax);
             cfg.primaryEl.textContent = t.outOfRange;
             if (cfg.secondaryEl) cfg.secondaryEl.textContent = '---';
             if (cfg.metricsEl) cfg.metricsEl.innerHTML = '';
+            if (cfg.breakdownEl) cfg.breakdownEl.innerHTML = '';
             return;
           }
           const rElement = model.tempToOhm(rawVal);
@@ -3111,13 +3136,13 @@
           : 'mV (vs 0°C)';
       } else {
         const wiringLabel = state.rtdWiring === '2W' ? t.wiring2W : (state.rtdWiring === '3W' ? t.wiring3W : t.wiring4W);
-        const appliedOffset = state.tableRtdOffsetMode === 'OFFSET' ? rtdOffset : 0;
+        const appliedOffset = (state.tableRtdOffsetMode === 'OFFSET' && state.rtdWiring !== '4W') ? rtdOffset : 0;
         document.getElementById('tbl-rtd-std').classList.toggle('active', state.tableRtdOffsetMode === 'STD');
         document.getElementById('tbl-rtd-off').classList.toggle('active', state.tableRtdOffsetMode === 'OFFSET');
-        document.getElementById('tbl-rtd-lead-pill').textContent = state.tableRtdOffsetMode === 'OFFSET'
+        document.getElementById('tbl-rtd-lead-pill').textContent = (state.tableRtdOffsetMode === 'OFFSET' && state.rtdWiring !== '4W')
           ? `${wiringLabel} • Offset: ${appliedOffset >= 0 ? '+' : ''}${fmt(appliedOffset, 2)} Ω`
           : `${wiringLabel} • Standard Element (0.00 Ω)`;
-        document.getElementById('tbl-rtd-offset-editor').classList.toggle('hidden', state.tableRtdOffsetMode !== 'OFFSET');
+        document.getElementById('tbl-rtd-offset-editor').classList.toggle('hidden', state.tableRtdOffsetMode !== 'OFFSET' || state.rtdWiring === '4W');
         document.getElementById('tbl-rtd-offset-label').textContent = `${wiringLabel} Offset (Ω)`;
         document.getElementById('th-tbl-sig').textContent = appliedOffset !== 0 ? 'R + Offset (Ω)' : 'R (Ω)';
       }
@@ -3243,8 +3268,8 @@
       document.getElementById('icon-moon').classList.toggle('hidden', state.theme === 'dark');
 
       document.getElementById('btn-lang-toggle').textContent = t.langBtn;
-      const elInstallBtn = document.getElementById('btn-install-app');
-      if (elInstallBtn) elInstallBtn.textContent = t.installBtn;
+      const elInstallSubText = document.getElementById('install-subbar-text');
+      if (elInstallSubText) elInstallSubText.textContent = t.installAppFull;
       document.getElementById('nav-label-calc').textContent = t.navCalc;
       document.getElementById('nav-label-table').textContent = t.navTable;
       document.getElementById('nav-label-more').textContent = t.navMore;
@@ -3282,6 +3307,8 @@
       });
 
       document.getElementById('tbl-cjc-title').textContent = t.tblCjcTitle;
+      document.getElementById('tbl-ref-0c').textContent = t.tblRef0C;
+      document.getElementById('tbl-ref-amb').textContent = t.tblRefAmb;
       document.getElementById('tbl-rtd-title').textContent = t.tblRtdTitle;
       document.getElementById('tbl-rtd-std').textContent = t.tblRtdStd;
       document.getElementById('tbl-rtd-off').textContent = t.tblRtdOff;
@@ -3432,6 +3459,7 @@
     document.getElementById('btn-sign-toggle').addEventListener('click', () => {
       const raw = elMainInput.value.trim();
       if (!raw || raw === '0') { elMainInput.value = '-'; elMainInput.focus(); return; }
+      if (raw === '-') { elMainInput.value = ''; elMainInput.focus(); return; }
       const num = parseFloat(raw);
       if (!Number.isNaN(num)) { elMainInput.value = (-num).toString(); calculateAndRender(); }
     });
@@ -3605,6 +3633,12 @@
     document.getElementById('reference-tbody').addEventListener('click', (e) => {
       const row = e.target.closest('.ref-row');
       if (!row) return;
+      const meta = SENSOR_META[state.sensor];
+      if (state.mode === 'MEAS_TO_TEMP' && meta.isTC) {
+        state.cjcEnabled = (state.tableRefMode === 'AMB');
+        savePersistedState();
+        updateSensorUI();
+      }
       elMainInput.value = state.mode === 'MEAS_TO_TEMP' ? row.dataset.sig : row.dataset.t;
       goToTab(0, true);
       calculateAndRender();
@@ -3646,6 +3680,7 @@
     document.getElementById('more-sign-toggle').addEventListener('click', () => {
       const raw = elMoreMainInput.value.trim();
       if (!raw || raw === '0') { elMoreMainInput.value = '-'; elMoreMainInput.focus(); return; }
+      if (raw === '-') { elMoreMainInput.value = ''; elMoreMainInput.focus(); return; }
       const num = parseFloat(raw);
       if (!Number.isNaN(num)) { elMoreMainInput.value = (-num).toString(); calculateAndRenderMore(); }
     });
@@ -3699,7 +3734,7 @@
       elMoreAmbientInput.value = (state.ambientUnit === 'C' ? state.ambientValue : cToF(state.ambientValue)).toFixed(1);
       elWireResInput.value = state.wireResistance.toFixed(2);
       elMismatchInput.value = state.rtdMismatch.toFixed(2);
-      elTblWireResInput.value = (state.rtdWiring === '3W' ? state.rtdMismatch : state.wireResistance).toFixed(2);
+      elTblWireResInput.value = (state.rtdWiring === '4W' ? 0 : (state.rtdWiring === '3W' ? state.rtdMismatch : state.wireResistance)).toFixed(2);
       elMoreWireInput.value = state.moreWireResistance.toFixed(2);
       elMoreMismatchInput.value = state.moreRtdMismatch.toFixed(2);
       elMainInput.value = SENSOR_META[state.sensor].defaultMeas;
@@ -3803,6 +3838,9 @@
           } catch (err) {
             deferredPrompt = null;
           }
+        } else {
+          const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
+          showToast(isIos ? I18N[state.lang].installIosHint : I18N[state.lang].installManualHint, 4200);
         }
       });
 
